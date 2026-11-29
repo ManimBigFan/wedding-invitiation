@@ -1,201 +1,22 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#143c32" />
-    <meta
-      name="description"
-      content="2027년 3월 28일 오전 11시 30분, 이기훈과 한승미의 결혼식에 초대합니다."
-    />
-    <title>이기훈 · 한승미 결혼합니다</title>
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Noto+Sans+KR:wght@300;400;500;600;700&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=5" />
-  </head>
-  <body>
-    <div class="intro" id="intro" aria-hidden="true">
-      <div class="intro__card">
-        <span class="intro__eyebrow">Wedding Invitation</span>
-        <span class="intro__names">이기훈 · 한승미</span>
-        <span class="intro__note">with love</span>
-      </div>
-    </div>
-
-    <button
-      class="music-toggle"
-      id="music-toggle"
-      type="button"
-      aria-label="배경음악 재생"
-      aria-pressed="false"
-    >
-      <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="music-toggle__label">Music</span>
-    </button>
-    <audio id="background-music" preload="none" loop>
-      <source
-        src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg.mp3"
-        type="audio/mpeg"
-      />
-    </audio>
-
-    <main class="site">
-      <header class="cover" aria-labelledby="cover-title">
-        <span class="cover__outline" aria-hidden="true"></span>
-
-        <div class="cover__top">
-          <span>Wedding Invitation</span>
-          <span class="cover__issue">Seoul</span>
-        </div>
-
-        <div class="cover__center">
-          <p class="cover__note">with love,</p>
-          <h1 class="cover__title" id="cover-title">
-            <span>Getting</span>
-            <span>Married.</span>
-          </h1>
-          <img
-            class="cover__illustration"
-            src="assets/wedding-couple.png"
-            alt=""
-            aria-hidden="true"
-          />
-          <p class="cover__names">이기훈 <b>&amp;</b> 한승미</p>
-        </div>
-
-        <div class="cover__bottom">
-          <div class="cover__detail">
-            <small>Date &amp; Time</small>
-            <strong>2027년 3월 28일<br />오전 11시 30분</strong>
-          </div>
-          <div class="cover__detail">
-            <small>Venue</small>
-            <strong>더채플앳청담</strong>
-          </div>
-        </div>
-      </header>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          이기훈 · 한승미 &nbsp; / &nbsp; <em>Wedding Invitation</em> &nbsp; / &nbsp; 더채플앳청담 &nbsp; / &nbsp;
-          이기훈 · 한승미 &nbsp; / &nbsp; <em>Wedding Invitation</em> &nbsp; / &nbsp; 더채플앳청담 &nbsp; / &nbsp;
-        </div>
-      </div>
-
-      <section class="section section--light" id="invitation" aria-labelledby="invitation-title">
-        <div class="section__inner reveal">
-          <div class="section__head">
-            <p class="section__eyebrow">Invitation</p>
-            <span class="section__number">01</span>
-          </div>
-          <h2 class="section__title" id="invitation-title">
-            한 방향을 바라보며<br />
-            함께 <em>걷겠습니다.</em>
-          </h2>
-          <p class="invitation__copy">
-            서로의 하루를 가장 가까이에서 바라보며<br />
-            평생을 함께 걷기로 약속했습니다.<br />
-            저희의 새로운 시작을 축복해 주시면<br />
-            더없는 기쁨으로 간직하겠습니다.
-          </p>
-          <div class="invitation__signature">이기훈 · 한승미 드림</div>
-        </div>
-      </section>
-
-      <section class="section section--light" aria-labelledby="gallery-title">
-        <div class="section__inner reveal">
-          <div class="section__head">
-            <p class="section__eyebrow">Our Moments</p>
-            <span class="section__number">02</span>
-          </div>
-          <h2 class="section__title" id="gallery-title">우리의 순간</h2>
-
-          <div class="gallery" aria-label="사진 갤러리">
-            <figure class="gallery__main">
-              <div class="gallery__image">
-                <img
-                  src="assets/our-moment.jpg"
-                  alt="함께 누워 행복하게 웃고 있는 이기훈과 한승미"
-                />
-              </div>
-              <figcaption class="gallery__caption">
-                <span>Our moment</span>
-                <span>01</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--paper" aria-labelledby="location-title">
-        <div class="section__inner reveal">
-          <div class="section__head">
-            <p class="section__eyebrow">Location</p>
-            <span class="section__number">03</span>
-          </div>
-          <h2 class="section__title" id="location-title">오시는 길</h2>
-
-          <div class="venue">
-            <h3 class="venue__name">더채플앳청담</h3>
-            <p class="venue__address" id="venue-address">서울특별시 강남구 선릉로 757</p>
-          </div>
-
-          <div class="map" aria-label="더채플앳청담 위치 안내">
-            <div class="map__pin" aria-hidden="true"></div>
-            <span class="map__label">더채플앳청담</span>
-          </div>
-
-          <div class="actions">
-            <button class="action" id="copy-address" type="button">주소 복사</button>
-            <a
-              class="action"
-              href="https://map.naver.com/p/search/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EC%B2%AD%EB%8B%B4"
-              target="_blank"
-              rel="noreferrer"
-            >네이버 지도</a>
-            <a
-              class="action"
-              href="https://map.kakao.com/?q=%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EC%B2%AD%EB%8B%B4"
-              target="_blank"
-              rel="noreferrer"
-            >카카오맵</a>
-          </div>
-
-          <ul class="directions">
-            <li>
-              <span class="directions__label">Subway</span>
-              <span class="directions__text">7호선·수인분당선 강남구청역 3-1번 출구에서 도보 약 8분</span>
-            </li>
-            <li>
-              <span class="directions__label">Car</span>
-              <span class="directions__text">내비게이션에 ‘더채플앳청담’ 또는 도로명 주소를 검색해 주세요.</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <p class="footer__note">with love,</p>
-        <p class="footer__names">이기훈 · 한승미</p>
-        <p class="footer__music">
-          Music · Erik Satie, Gymnopédie No. 1
-          <a
-            href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg"
-            target="_blank"
-            rel="noreferrer"
-          >Public Domain</a>
-        </p>
-      </footer>
-    </main>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="script.js?v=5"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이기훈 · 한승미의 결혼식에 초대합니다</title>
+  <meta name="description" content="이기훈과 한승미의 결혼식에 초대합니다. 2027년 3월 28일 일요일 오전 11시 30분, 더채플앳청담.">
+  <meta property="og:title" content="이기훈 · 한승미, 결혼합니다">
+  <meta property="og:description" content="2027. 03. 28. 일요일 오전 11시 30분 · 더채플앳청담">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gihun-seungmi-270328.kr/assets/our-moment.jpg">
+  <meta property="og:image:alt" content="함께 웃고 있는 기훈과 승미">
+  <link rel="canonical" href="https://gihun-seungmi-270328.kr/rustic/">
+  <script>
+    window.location.replace("./rustic/" + window.location.search + window.location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url=./rustic/">
+</head>
+<body>
+  <a href="./rustic/">이기훈 · 한승미의 청첩장 열기</a>
+</body>
 </html>
