@@ -170,7 +170,7 @@
     '--front-visible', '--back-visible', '--postmark-opacity', '--postmark-scale',
     '--flap-angle', '--lid-order', '--envelope-x', '--envelope-y', '--envelope-angle',
     '--envelope-opacity', '--photo-x', '--photo-y', '--photo-angle', '--photo-scale',
-    '--photo-clip', '--print-silver', '--line-one-opacity', '--line-one-y',
+    '--photo-clip', '--expand-visibility', '--print-silver', '--line-one-opacity', '--line-one-y',
     '--line-two-opacity', '--line-two-y'
   ];
 
@@ -191,7 +191,7 @@
   const phase = (start, end, value) => ease(clamp((value - start) / (end - start)));
 
   function selectStory() {
-    const next = Boolean(story && stage && enabled && window.innerHeight >= 640 && window.CSS?.supports?.('overflow', 'clip'));
+    const next = Boolean(story && stage && enabled && window.innerHeight >= 640 && window.CSS?.supports?.('overflow', 'clip') && window.CSS.supports('height', '100svh'));
     if (next !== storyAnimated || !next) {
       storyAnimated = next;
       story?.classList.toggle('is-animated', next);
@@ -243,6 +243,7 @@
       '--photo-scale': (.64 + .39 * lift - .03 * settle).toFixed(3),
       '--photo-clip': `${(8 * (1 - lift)).toFixed(1)}%`,
       '--print-silver': (1 - develop).toFixed(3),
+      '--expand-visibility': progress > .80 ? 'visible' : 'hidden',
       '--line-one-opacity': lineOne.toFixed(3),
       '--line-one-y': `${(110 * (1 - lineOne)).toFixed(1)}%`,
       '--line-two-opacity': lineTwo.toFixed(3),

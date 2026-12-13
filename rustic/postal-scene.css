@@ -1,4 +1,4 @@
-/* The paper objects sit on a dark desk. Without animation the developed print
+/* The envelope is white paper with a wine-colored lining. The developed print
    and the complete note remain together in ordinary document flow. */
 .letter-story {
   display: none;
@@ -6,57 +6,36 @@
 [data-design="letter"] .letter-story {
   display: block;
   position: relative;
-  background: #38272b;
+  background: var(--paper);
 }
 @supports (overflow: clip) {
   [data-design="letter"] .invitation-page { overflow: clip; }
 }
 .letter-stage {
-  --desk-cream: #f9efde;
-  --desk-copper: #d7b496;
+  --desk-cream: var(--ink);
+  --desk-copper: var(--wine);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: 49px 26px 53px;
   color: var(--desk-cream);
-  background:
-    radial-gradient(ellipse at 17% 22%, #69494b 0%, transparent 55%),
-    linear-gradient(148deg, #493035 0%, #39282b 52%, #2c2023 100%);
-}
-.letter-stage::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 13px;
-  border: 1px solid #d2ac892e;
-  pointer-events: none;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
 }
 .letter-story__heading {
   position: relative;
   z-index: 5;
-  padding: 0 2px;
-  text-align: left;
+  text-align: center;
 }
 .letter-story__heading .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: var(--desk-copper);
-  font: italic 18px/1.25 var(--english);
-  letter-spacing: .04em;
-}
-.letter-story__heading .eyebrow::after {
-  content: "";
-  width: 33px;
-  height: 1px;
-  background: currentColor;
-  opacity: .7;
+  color: var(--wine);
+  text-transform: uppercase;
 }
 .letter-story__heading h2 {
   margin: 13px 0 0;
   color: var(--desk-cream);
   font-family: var(--serif);
-  font-size: clamp(25px, 6.6vw, 34px);
+  font-size: clamp(20px, 5.4vw, 24px);
   font-weight: 400;
   letter-spacing: -.05em;
   line-height: 1.5;
@@ -78,35 +57,37 @@
 .letter-story .story-photo {
   position: relative;
   margin: 0;
-  padding: 10px 10px 12px;
+  padding: 10px 10px 2px;
   color: #563f39;
-  background: #f6efdf;
-  border: 1px solid #fffcf3;
-  box-shadow: 0 13px 33px #20141863, 0 1px 3px #23141836;
+  background: #fff;
+  border: 1px solid #e7e1dd;
+  box-shadow: 0 10px 27px #534a471c, 0 2px 3px #534a4712;
 }
 .letter-story .story-photo img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
   filter: saturate(.9) sepia(.05);
 }
 .letter-story .story-photo figcaption {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  padding: 13px 5px 0;
+  padding: 3px 5px 0;
   gap: 8px;
 }
 .letter-story .story-photo figcaption span {
   font: italic 24px/1 var(--english);
 }
-.letter-story .story-photo figcaption small {
-  font: 10px/1.3 var(--english);
-  font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: .12em;
+.enlarge-print {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 2px 0 6px;
+  color: var(--wine); background: transparent; border: 0;
+  font: 12px/1.5 var(--serif);
 }
+.enlarge-print svg { width: 15px; height: 15px; }
 .letter-story__copy {
   position: relative;
   z-index: 5;
@@ -125,7 +106,7 @@
 /* Only a supported, sufficiently tall window receives the reversible sequence.
    Every optical change follows distance scrolled, including development. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .letter-story.is-animated { height: 235vh; height: 235svh; }
+  .letter-story.is-animated { height: 205vh; height: 205svh; }
   .letter-story.is-animated .letter-stage {
     position: sticky;
     top: 64px;
@@ -135,7 +116,7 @@
   .is-animated .letter-story__heading {
     position: absolute;
     top: clamp(27px, 5.2svh, 48px);
-    left: 31px;
+    left: 26px;
     right: 26px;
     opacity: var(--heading-opacity, 1);
     transform: translateY(var(--heading-y, 0px));
@@ -155,7 +136,7 @@
     height: 56%;
     left: 0;
     top: 27%;
-    color: #e4bb955e;
+    color: #98464f2a;
     fill: none;
     stroke: currentColor;
     stroke-width: .7;
@@ -179,9 +160,9 @@
     display: block;
     overflow: hidden;
     color: #513a35;
-    background: linear-gradient(137deg, #fffaeb 0%, #f1e6d2 54%, #e4d6bd 100%);
-    border: 1px solid #fff6e3;
-    box-shadow: 0 16px 27px #1c101946, 2px 3px 4px #1c101946;
+    background: linear-gradient(137deg, #fff 0%, #f8f6f3 54%, #f0ebe7 100%);
+    border: 1px solid #e6dfdb;
+    box-shadow: 0 16px 27px #534a4724, 2px 3px 4px #534a4724;
     transform: perspective(950px) rotateZ(var(--packet-tilt, -7deg)) rotateY(var(--front-turn, 0deg));
     visibility: var(--front-visible, visible);
   }
@@ -189,8 +170,8 @@
     content: "";
     position: absolute;
     inset: 7px;
-    border: 1px solid #bca6838c;
-    box-shadow: inset 0 0 0 2px #f6ecd7, inset 0 0 0 3px #beac8d52;
+    border: 1px solid #bdaba780;
+    box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #d6c9c777;
     pointer-events: none;
   }
   .packet-stamp {
@@ -199,7 +180,7 @@
     right: 6%;
     width: 17%;
     padding: 4px 4px 3px;
-    background: #fcf6e8;
+    background: #fff;
     outline: 1px dashed #ac967b;
     outline-offset: 1px;
     transform: rotate(3deg);
@@ -209,8 +190,8 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: .91;
-    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
     object-position: 55% 78%;
     filter: grayscale(1) sepia(.12);
   }
@@ -224,11 +205,11 @@
   }
   .packet-cancel {
     position: absolute;
-    right: 3%;
-    top: 23%;
+    right: 5%;
+    top: 32%;
     width: 34%;
     height: auto;
-    color: #6d5144;
+    color: var(--wine);
     fill: none;
     stroke: currentColor;
     stroke-width: 1;
@@ -285,8 +266,8 @@
   }
   .packet-back {
     z-index: 0;
-    border: 1px solid #e1cfad;
-    background: repeating-linear-gradient(34deg, #583639 0 5px, #604043 5px 6px);
+    border: 1px solid #e2dbd7;
+    background: repeating-linear-gradient(34deg, #903f49 0 5px, #9d525b 5px 6px);
     box-shadow: 0 13px 26px #1b111a55, 1px 2px 3px #20171b66;
   }
   .packet-lid {
@@ -310,11 +291,11 @@
     -webkit-backface-visibility: hidden;
   }
   .flap-outside {
-    background: linear-gradient(175deg, #fff8e9 0%, #e5d6bb 85%, #b7a081);
+    background: linear-gradient(175deg, #fff 0%, #f1eeea 85%, #b7a081);
     box-shadow: inset 0 1px #fff9e9;
   }
   .flap-lining {
-    background: #e6d6b8;
+    background: #e4ddd9;
     transform: rotateY(180deg);
   }
   .flap-lining::before {
@@ -332,15 +313,15 @@
     clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
     background:
       linear-gradient(148deg, transparent 50%, #aa927414 50.3%, transparent 51%),
-      linear-gradient(32deg, #eddfc8 0%, #f8efdd 49.5%, #f3e6d0 50.3%, #e5d5b9 100%);
-    border: 1px solid #d9c6a5;
+      linear-gradient(32deg, #f6f4f2 0%, #fdfdfc 49.5%, #faf8f7 50.3%, #ece9e5 100%);
+    border: 1px solid #dcd5d1;
   }
   .packet-pocket svg {
     display: block;
     width: 100%;
     height: 100%;
     fill: none;
-    stroke: #aa9275b3;
+    stroke: #b7a8a3b0;
     stroke-width: .75;
   }
   .is-animated .story-photo {
@@ -353,6 +334,7 @@
       rotate(var(--photo-angle, 0deg)) scale(var(--photo-scale, .64));
     clip-path: inset(0 0 var(--photo-clip, 8%) 0);
   }
+  .is-animated .story-photo .enlarge-print {visibility: var(--expand-visibility, hidden)}
   .is-animated .story-photo img {
     filter: grayscale(var(--print-silver, 1)) sepia(.05) saturate(.9);
   }
@@ -362,7 +344,7 @@
     left: 22px;
     right: 22px;
     margin: 0;
-    font-size: clamp(16px, 4.4vw, 21px);
+    font-size: clamp(15px, 4vw, 17px);
   }
   .is-animated .story-line--one span {
     opacity: var(--line-one-opacity, 0);
@@ -395,7 +377,7 @@
   .letter-story__progress span {
     display: block;
     height: 100%;
-    background: #dcbd9a;
+    background: #98464f99;
     transform: scaleX(var(--story-progress, 0));
     transform-origin: left;
   }
@@ -406,7 +388,7 @@
   .is-animated .letter-story__art { inset: 126px 0 130px; }
   .is-animated .postal-packet { width: min(82%, 342px, 51svh); }
   .is-animated .letter-story__copy { bottom: 43px; font-size: 16px; }
-  .is-animated .story-photo figcaption { padding-top: 9px; }
+  .is-animated .story-photo figcaption { padding-top: 2px; }
   .is-animated .story-photo figcaption span { font-size: 21px; }
 }
 @media print {

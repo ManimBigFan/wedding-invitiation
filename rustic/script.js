@@ -142,8 +142,8 @@
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Gihun and Seungmi//Wedding Invitation//KO', 'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT', 'UID:gihun-seungmi-20270328@wedding-invitation', `DTSTAMP:${icsDate(new Date())}`,
       `DTSTART:${icsDate(weddingDate)}`,
-      'SUMMARY:이기훈 · 한승미 결혼식', 'LOCATION:더채플앳청담 - 서울특별시 강남구 선릉로 757',
-      'DESCRIPTION:2027년 3월 28일 일요일 오전 11시 30분\\n더채플앳청담', 'END:VEVENT', 'END:VCALENDAR', ''
+      'SUMMARY:이기훈 · 한승미 결혼식', 'LOCATION:더채플앳청담 6층 채플홀 - 서울특별시 강남구 선릉로 757',
+      'DESCRIPTION:2027년 3월 28일 일요일 오전 11시 30분\\n더채플앳청담 6층 채플홀', 'END:VEVENT', 'END:VCALENDAR', ''
     ].map(foldCalendarLine).join('\r\n');
     const url = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
     const anchor = document.createElement('a');
@@ -165,13 +165,14 @@
 
   photoOpeners.forEach(opener => opener.addEventListener('click', () => {
     if (typeof dialog.showModal !== 'function') {
-      window.open(opener.querySelector('img').src, '_blank', 'noopener');
+      window.open(opener.closest('figure').querySelector('img').src, '_blank', 'noopener');
       return;
     }
     photoOpener = opener;
-    dialog.dataset.monochrome = String(document.documentElement.dataset.design === 'letter');
-    photoColor.setAttribute('aria-pressed', 'false');
-    photoColor.textContent = '원본 색감 보기';
+    const isMono = document.documentElement.dataset.design === 'letter' && !opener.classList.contains('enlarge-print');
+    dialog.dataset.monochrome = String(isMono);
+    photoColor.setAttribute('aria-pressed', String(!isMono));
+    photoColor.textContent = isMono ? '원본 색감 보기' : '흑백으로 보기';
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
@@ -181,6 +182,7 @@
     const showColor = dialog.dataset.monochrome === 'true';
     dialog.dataset.monochrome = String(!showColor);
     photoColor.setAttribute('aria-pressed', String(showColor));
+    photoColor.textContent = showColor ? '흑백으로 보기' : '원본 색감 보기';
   });
   closePhoto.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
