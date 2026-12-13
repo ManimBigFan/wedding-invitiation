@@ -12,42 +12,28 @@
   <meta property="og:image:alt" content="함께 웃고 있는 기훈과 승미">
   <title>이기훈 · 한승미의 결혼식에 초대합니다</title>
   <script>try{var design=new URLSearchParams(location.search).get('design');if(['letter','photo','emboss'].includes(design))document.documentElement.dataset.design=design;}catch(e){}</script>
-  <script>
-    // Opt in before the first paint; without JavaScript the invitation stays visible.
-    try {
-      var introRoot = document.documentElement;
-      var introNavigation = performance.getEntriesByType('navigation')[0];
-      if (introRoot.dataset.design === 'letter' && (!location.hash || location.hash === '#top') &&
-          !matchMedia('(prefers-reduced-motion: reduce)').matches && introNavigation?.type !== 'back_forward') {
-        introRoot.setAttribute('data-auto-envelope', '');
-        var introState = { timer: null, started: performance.now(), listeners: [] };
-        introState.cancel = function () {
-          clearTimeout(introState.timer);
-          introRoot.removeAttribute('data-auto-envelope');
-          introState.listeners.forEach(function (item) { window.removeEventListener(item[0], introState.cancel, item[1]); });
-          introState.listeners = [];
-          if (window.__weddingEnvelopeIntro === introState) delete window.__weddingEnvelopeIntro;
-        };
-        window.__weddingEnvelopeIntro = introState;
-        ['pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'].forEach(function (type) {
-          var options = { passive: true, capture: true };
-          window.addEventListener(type, introState.cancel, options);
-          introState.listeners.push([type, options]);
-        });
-        // A slow stylesheet or a failed enhancement can never hold the cover closed.
-        introState.timer = setTimeout(introState.cancel, 1900);
-      }
-    } catch (error) { document.documentElement.removeAttribute('data-auto-envelope'); }
-  </script>
+  <link rel="preload" as="image" href="../assets/our-moment.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="art/names.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=13">
-  <link rel="stylesheet" href="stationery.css?v=14">
-  <link rel="stylesheet" href="cover.css?v=14">
-  <link rel="stylesheet" href="postal-scene.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="stationery.css?v=15">
+  <link rel="stylesheet" href="cover.css?v=15">
+  <link rel="stylesheet" href="postal-scene.css?v=15">
+  <script>
+    // Set the starting arrangement before paint. Without JS the finished grid is visible.
+    try {
+      const html = document.documentElement;
+      if (html.dataset.design === 'letter' && !document.hidden &&
+          (!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        html.dataset.stamps = 'loose';
+        window.setTimeout(() => html.removeAttribute('data-stamps'), 2200);
+      }
+    } catch {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#invitation">초대의 글로 건너뛰기</a>
@@ -60,23 +46,43 @@
 
   <main class="invitation-page" id="top">
     <header class="hero hero--letter post-cover" aria-labelledby="letter-title">
-      <div class="envelope-intro" aria-hidden="true">
-        <p class="eyebrow envelope-caption">A LETTER FOR YOU</p>
-        <span class="envelope-back"></span>
-        <span class="envelope-front"><span class="post-envelope-address">소중한 당신께</span></span>
-        <span class="envelope-flap"></span>
-        <p class="envelope-from">기훈과 승미 드림</p>
-      </div>
-      <div class="letter-card post-edition">
+      <div class="post-edition">
         <p class="spring-line" lang="en">Our fifth spring</p>
-        <figure class="portrait-stamp">
-          <div class="stamp-paper">
-            <img class="stamp-photo" src="../assets/our-moment.jpg" alt="나란히 누워 웃는 기훈과 승미의 사진 우표" width="1536" height="1152" fetchpriority="high">
-            <div class="stamp-legend" aria-hidden="true">
-              <span>SEOUL</span><img src="art/heart.svg" alt="" width="14" height="12"><span>2027</span>
-            </div>
-          </div>
-        </figure>
+        <div class="stamp-sheet" role="group" aria-label="기훈과 승미의 사진 우표">
+          <span class="postage keepsake spring" aria-hidden="true">
+            <span class="stamp-paper"><span class="stamp-window">
+              <img class="stem" src="../assets/postal-botanical.svg" alt="">
+              <span class="city">Seoul</span>
+            </span></span>
+          </span>
+          <button class="postage portrait-groom silver" data-open-photo type="button" aria-label="승미를 바라보는 기훈의 사진 크게 보기">
+            <span class="stamp-paper"><span class="stamp-window">
+              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="승미를 바라보는 기훈" width="1536" height="1152">
+            </span></span>
+          </button>
+          <button class="postage portrait-bride silver" data-open-photo type="button" aria-label="승미의 미소가 담긴 사진 크게 보기">
+            <span class="stamp-paper"><span class="stamp-window">
+              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="웃고 있는 승미" width="1536" height="1152">
+            </span></span>
+          </button>
+          <button class="postage hands" data-open-photo type="button" aria-label="두 사람이 손을 뻗은 사진 크게 보기">
+            <span class="stamp-paper"><span class="stamp-window">
+              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="나란히 뻗은 두 사람의 손" width="1536" height="1152">
+            </span></span>
+          </button>
+          <span class="postage keepsake wedding-date" aria-hidden="true">
+            <span class="stamp-paper"><span class="stamp-window">
+              <span class="date-label">March</span>
+              <span class="stamp-day">28</span>
+              <span class="date-label">2027</span>
+            </span></span>
+          </span>
+          <button class="postage couple" data-open-photo type="button" aria-label="나란히 누운 두 사람의 사진 크게 보기">
+            <span class="stamp-paper"><span class="stamp-window">
+              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="나란히 누워 웃는 기훈과 승미" width="1536" height="1152" fetchpriority="high">
+            </span></span>
+          </button>
+        </div>
         <div class="cover-title">
           <p lang="en">The wedding of</p>
           <h1 id="letter-title"><img src="art/names.svg" alt="Gihun &amp; Seungmi" width="378" height="59" fetchpriority="high"></h1>
@@ -86,7 +92,7 @@
           <time datetime="2027-03-28T11:30:00+09:00">2027년 3월 28일 일요일 오전 11시 30분</time>
           <a href="#location">더채플앳청담 6층 채플홀</a>
         </div>
-        <a class="cover-next" href="#promise-story"><span>우리의 편지 읽기</span>
+        <a class="cover-next" href="#invitation"><span>초대의 글</span>
           <svg aria-hidden="true" viewBox="0 0 22 17"><path d="M3 5l8 7 8-7"/></svg>
         </a>
       </div>
@@ -110,73 +116,10 @@
       <div class="emboss-bottom"><p class="hero__names">이기훈 <span>·</span> 한승미</p><div class="hero__details"><p class="hero__date">2027. 03. 28.</p><p>일요일 오전 11시 30분</p><p class="hero__venue">더채플앳청담</p></div><a class="button button--outline" href="#invitation">초대의 글 <span aria-hidden="true">↓</span></a></div>
     </header>
 
-    <section class="letter-story" id="promise-story" aria-labelledby="promise-title">
-      <div class="letter-stage">
-        <div class="letter-story__heading">
-          <p class="eyebrow" lang="en">A letter for you</p>
-          <h2 id="promise-title">소중한 당신께</h2>
-        </div>
-
-        <div class="letter-story__art">
-          <svg class="postal-current" viewBox="0 0 480 180" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="1" d="M-12 109 C45 163 87 158 140 100 S237 33 291 88 S402 143 492 52"/>
-            <path pathLength="1" d="M-12 118 C45 172 87 167 140 109 S237 42 291 97 S402 152 492 61"/>
-            <path pathLength="1" d="M-12 127 C45 181 87 176 140 118 S237 51 291 106 S402 161 492 70"/>
-          </svg>
-          <div class="postal-packet">
-            <div class="packet-recto" aria-hidden="true">
-              <div class="packet-stamp">
-                <img src="../assets/our-moment.jpg" width="1536" height="1152" alt="" loading="lazy">
-                <span>03.28 · 2027</span>
-              </div>
-              <svg class="packet-cancel" viewBox="0 0 146 72" aria-hidden="true">
-                <circle cx="37" cy="36" r="31"/><circle cx="37" cy="36" r="27"/>
-                <path d="M15 29h44M15 44h44M67 23q10-7 20 0t20 0t20 0t20 0M67 32q10-7 20 0t20 0t20 0t20 0M67 41q10-7 20 0t20 0t20 0t20 0M67 50q10-7 20 0t20 0t20 0t20 0"/>
-                <text x="37" y="23">SEOUL</text><text x="37" y="39">2027.03.28</text><text x="37" y="55">WITH LOVE</text>
-              </svg>
-              <div class="packet-address"><span>받는 분</span><strong>소중한 당신께</strong></div>
-              <p class="packet-sender">이기훈 · 한승미 드림</p>
-            </div>
-            <div class="packet-verso">
-              <div class="packet-back packet-paper" aria-hidden="true"></div>
-              <div class="packet-lid packet-paper" aria-hidden="true">
-                <div class="packet-hinge">
-                  <span class="flap-outside"></span>
-                  <span class="flap-lining"></span>
-                </div>
-              </div>
-              <figure class="story-photo">
-                <img src="../assets/our-moment.jpg" width="1536" height="1152" loading="lazy" alt="나란히 누워 손을 뻗고 웃는 기훈과 승미">
-                <figcaption><span>With love,</span>
-                  <button type="button" class="enlarge-print" data-open-photo aria-label="두 사람의 사진 크게 보기">사진 크게 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
-                </figcaption>
-              </figure>
-              <div class="packet-pocket packet-paper" aria-hidden="true">
-                <svg viewBox="0 0 300 200" preserveAspectRatio="none">
-                  <path d="M0 0 150 106 300 0M0 200l114-108m186 108L186 92"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="letter-story__copy">
-          <p class="story-line story-line--one"><span>우리의 가장 소중한 소식을</span></p>
-          <p class="story-line story-line--two"><span>당신에게 전합니다.</span></p>
-        </div>
-        <p class="letter-story__hint" aria-hidden="true">편지를 따라 내려주세요 <span>↓</span></p>
-        <div class="letter-story__progress" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
-
     <section class="section invitation-section" id="invitation" aria-labelledby="invitation-title">
-      <div class="paper-fold">
-      <div class="paper-panel paper-panel--upper">
       <p class="eyebrow">INVITATION</p>
       <h2 id="invitation-title">초대의 글</h2>
       <span class="letter-flower" aria-hidden="true"></span>
-      </div>
-      <div class="paper-panel paper-panel--lower">
       <p class="invitation-copy">함께하는 다섯 번째 봄,<br>저희 두 사람의 새로운 시작을<br>축복해 주시면 감사하겠습니다.</p>
       <p class="signature" id="letter-signature">
         <span class="signature-print">이기훈 · 한승미 <span>드림</span></span>
@@ -236,8 +179,6 @@
           </g>
         </svg>
       </p>
-      </div>
-      </div>
     </section>
 
     <section class="section moments-section" id="our-moment" aria-labelledby="moments-title">
@@ -324,7 +265,7 @@
     <details class="design-archive">
       <summary>청첩장 시안 보기</summary>
       <nav class="design-switcher" aria-label="청첩장 시안 선택">
-        <a href="?design=letter" data-design-link="letter">편지</a>
+        <a href="?design=letter" data-design-link="letter">우표</a>
         <a href="?design=photo" data-design-link="photo">사진</a>
         <a href="?design=emboss" data-design-link="emboss">여백</a>
       </nav>
@@ -368,9 +309,9 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
   <script src="config.js?v=11"></script>
   <script src="guest-upload.js?v=11"></script>
-  <script src="interactions.js?v=14"></script>
+  <script src="interactions.js?v=15"></script>
 </body>
 </html>

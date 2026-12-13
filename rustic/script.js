@@ -24,6 +24,8 @@
     document.dispatchEvent(new CustomEvent('wedding:designchange', { detail: selected }));
   }
 
+  // Preserve bookmarks to the retired transition.
+  if (location.hash === '#promise-story') history.replaceState(history.state, '', '#invitation');
   applyDesign(new URLSearchParams(location.search).get('design'));
   const designArchive = document.querySelector('.design-archive');
   links.forEach(link => link.addEventListener('click', event => {
@@ -164,12 +166,18 @@
   let previousOverflow = '';
 
   photoOpeners.forEach(opener => opener.addEventListener('click', () => {
+    const selectedImage = opener.querySelector('img');
+    const fullSource = opener.dataset.full || selectedImage.currentSrc || selectedImage.src;
     if (typeof dialog.showModal !== 'function') {
-      window.open(opener.closest('figure').querySelector('img').src, '_blank', 'noopener');
+      window.open(fullSource, '_blank', 'noopener');
       return;
     }
     photoOpener = opener;
-    const isMono = document.documentElement.dataset.design === 'letter' && !opener.classList.contains('enlarge-print');
+    const photo = dialog.querySelector('img');
+    if (photo.src !== fullSource) photo.src = fullSource;
+    photo.alt = selectedImage.alt;
+    const isMono = document.documentElement.dataset.design === 'letter'
+      && (opener.classList.contains('silver') || opener.id === 'open-photo');
     dialog.dataset.monochrome = String(isMono);
     photoColor.setAttribute('aria-pressed', String(!isMono));
     photoColor.textContent = isMono ? '원본 색감 보기' : '흑백으로 보기';

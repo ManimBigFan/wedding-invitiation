@@ -1,401 +1,133 @@
-/* The envelope is white paper with a wine-colored lining. The developed print
-   and the complete note remain together in ordinary document flow. */
-.letter-story {
-  display: none;
-}
-[data-design="letter"] .letter-story {
-  display: block;
-  position: relative;
-  background: var(--paper);
-}
-@supports (overflow: clip) {
-  [data-design="letter"] .invitation-page { overflow: clip; }
-}
-.letter-stage {
-  --desk-cream: var(--ink);
-  --desk-copper: var(--wine);
-  position: relative;
+/* Separate paper edges let each stamp land at its own angle.
+   The original photo is never changed, and there is no print on the photos. */
+.stamp-sheet {
+  width: min(96%, 390px);
+  width: min(96%, 390px, 43svh);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 16px 5.7%;
+  gap: clamp(11px,2.15svh,20px) 5.7%;
+  margin: auto 0;
+  padding: 40px 0 42px;
+  padding: clamp(26px,4.4svh,42px) 0 clamp(26px,4.8svh,47px);
   isolation: isolate;
-  overflow: hidden;
-  padding: 49px 26px 53px;
-  color: var(--desk-cream);
-  background: var(--paper);
-  border-top: 1px solid var(--line);
 }
-.letter-story__heading {
-  position: relative;
-  z-index: 5;
-  text-align: center;
-}
-.letter-story__heading .eyebrow {
-  color: var(--wine);
-  text-transform: uppercase;
-}
-.letter-story__heading h2 {
-  margin: 13px 0 0;
-  color: var(--desk-cream);
-  font-family: var(--serif);
-  font-size: clamp(20px, 5.4vw, 24px);
-  font-weight: 400;
-  letter-spacing: -.05em;
-  line-height: 1.5;
-}
-.letter-story__art {
-  position: relative;
-  margin: 38px auto 32px;
-}
-.postal-packet {
-  position: relative;
-  width: 95%;
-  max-width: 365px;
-  margin: auto;
-}
-.packet-recto, .packet-paper, .postal-current, .letter-story__hint,
-.letter-story__progress {
-  display: none;
-}
-.letter-story .story-photo {
-  position: relative;
-  margin: 0;
-  padding: 10px 10px 2px;
-  color: #563f39;
-  background: #fff;
-  border: 1px solid #e7e1dd;
-  box-shadow: 0 10px 27px #534a471c, 0 2px 3px #534a4712;
-}
-.letter-story .story-photo img {
+.postage {
+  -webkit-appearance: none; appearance: none;
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  filter: saturate(.9) sepia(.05);
-}
-.letter-story .story-photo figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 3px 5px 0;
-  gap: 8px;
-}
-.letter-story .story-photo figcaption span {
-  font: italic 24px/1 var(--english);
-}
-.enlarge-print {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px; padding: 0 2px 0 6px;
-  color: var(--wine); background: transparent; border: 0;
-  font: 12px/1.5 var(--serif);
-}
-.enlarge-print svg { width: 15px; height: 15px; }
-.letter-story__copy {
   position: relative;
-  z-index: 5;
-  margin-top: 36px;
-  color: var(--desk-cream);
-  text-align: center;
-  font: 400 17px/1.9 var(--serif);
-  letter-spacing: -.02em;
+  aspect-ratio: 10 / 13;
+  align-self: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(.25px .65px .6px #42251761) drop-shadow(1px 4px 5px #5135231d);
+  user-select: none;
 }
-.letter-story .story-line {
+@supports not (aspect-ratio: 10/13) {
+  .postage::after {display:block; content:""; padding-top:130%}
+}
+.stamp-paper {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: #fffefa;
+  -webkit-mask: url('art/perforations.svg') center / 100% 100% no-repeat;
+  mask: url('art/perforations.svg') center / 100% 100% no-repeat;
+  transition: transform .25s ease;
+}
+.stamp-window {
   overflow: hidden;
-  padding: 1px 0;
+  display: block;
+  position: absolute;
+  inset: 6.1% 7.9%;
+  background: #f5eee6;
 }
-.letter-story .story-line span { display: block; }
-
-/* Only a supported, sufficiently tall window receives the reversible sequence.
-   Every optical change follows distance scrolled, including development. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  .letter-story.is-animated { height: 205vh; height: 205svh; }
-  .letter-story.is-animated .letter-stage {
-    position: sticky;
-    top: 64px;
-    height: min(800px, calc(100svh - 64px));
-    padding: 0;
-  }
-  .is-animated .letter-story__heading {
-    position: absolute;
-    top: clamp(27px, 5.2svh, 48px);
-    left: 26px;
-    right: 26px;
-    opacity: var(--heading-opacity, 1);
-    transform: translateY(var(--heading-y, 0px));
-  }
-  .is-animated .letter-story__art {
-    position: absolute;
-    inset: 143px 0 143px;
-    margin: 0;
-    display: grid;
-    place-items: center;
-    isolation: isolate;
-  }
-  .is-animated .postal-current {
-    position: absolute;
-    display: block;
-    width: 100%;
-    height: 56%;
-    left: 0;
-    top: 27%;
-    color: #98464f2a;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: .7;
-    opacity: var(--wave-opacity, 0);
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: var(--wave-offset, 1);
-  }
-  .is-animated .postal-packet {
-    width: min(83%, 362px, 52svh);
-    aspect-ratio: 1.50;
-    margin: 0;
-  }
-  .is-animated .packet-recto,
-  .is-animated .packet-verso {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .is-animated .packet-recto {
-    display: block;
-    overflow: hidden;
-    color: #513a35;
-    background: linear-gradient(137deg, #fff 0%, #f8f6f3 54%, #f0ebe7 100%);
-    border: 1px solid #e6dfdb;
-    box-shadow: 0 16px 27px #534a4724, 2px 3px 4px #534a4724;
-    transform: perspective(950px) rotateZ(var(--packet-tilt, -7deg)) rotateY(var(--front-turn, 0deg));
-    visibility: var(--front-visible, visible);
-  }
-  .packet-recto::before {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    border: 1px solid #bdaba780;
-    box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #d6c9c777;
-    pointer-events: none;
-  }
-  .packet-stamp {
-    position: absolute;
-    top: 8%;
-    right: 6%;
-    width: 17%;
-    padding: 4px 4px 3px;
-    background: #fff;
-    outline: 1px dashed #ac967b;
-    outline-offset: 1px;
-    transform: rotate(3deg);
-    box-shadow: 1px 2px 4px #5f463b26;
-  }
-  .packet-stamp img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    object-position: 55% 78%;
-    filter: grayscale(1) sepia(.12);
-  }
-  .packet-stamp span {
-    display: block;
-    margin-top: 3px;
-    color: #5b4740;
-    font: 7px/1 var(--english);
-    letter-spacing: .035em;
-    text-align: center;
-  }
-  .packet-cancel {
-    position: absolute;
-    right: 5%;
-    top: 32%;
-    width: 34%;
-    height: auto;
-    color: var(--wine);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1;
-    overflow: visible;
-    opacity: var(--postmark-opacity, 0);
-    transform: rotate(-13deg) scale(var(--postmark-scale, 1.4));
-    transform-origin: 44% 50%;
-  }
-  .packet-cancel text {
-    fill: currentColor;
-    stroke: none;
-    text-anchor: middle;
-    font: 6.5px var(--english);
-    letter-spacing: .6px;
-  }
-  .packet-address {
-    position: absolute;
-    left: 9%;
-    right: 26%;
-    top: 43%;
-    text-align: left;
-  }
-  .packet-address span {
-    display: block;
-    color: #70594b;
-    font: 10px/1.4 var(--serif);
-    letter-spacing: .09em;
-  }
-  .packet-address strong {
-    display: block;
-    margin-top: 4px;
-    font: 400 clamp(18px, 4.8vw, 24px)/1.45 var(--serif);
-    letter-spacing: -.04em;
-  }
-  .packet-sender {
-    position: absolute;
-    left: 9%;
-    bottom: 12%;
-    color: #725748;
-    font: 10px/1.4 var(--serif);
-    letter-spacing: .03em;
-  }
-  .is-animated .packet-verso {
-    transform: perspective(950px) rotateZ(var(--packet-tilt, -7deg)) rotateY(var(--back-turn, 180deg));
-    visibility: var(--back-visible, hidden);
-  }
-  .is-animated .packet-paper {
-    position: absolute;
-    display: block;
-    inset: 0;
-    transform: translate3d(var(--envelope-x, 0px), var(--envelope-y, 0px), 0) rotate(var(--envelope-angle, 0deg));
-    opacity: var(--envelope-opacity, 1);
-    pointer-events: none;
-  }
-  .packet-back {
-    z-index: 0;
-    border: 1px solid #e2dbd7;
-    background: repeating-linear-gradient(34deg, #903f49 0 5px, #9d525b 5px 6px);
-    box-shadow: 0 13px 26px #1b111a55, 1px 2px 3px #20171b66;
-  }
-  .packet-lid {
-    z-index: var(--lid-order, 5);
-  }
-  .packet-hinge {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 57%;
-    transform-origin: center top;
-    transform: perspective(850px) rotateX(var(--flap-angle, 0deg));
-    transform-style: preserve-3d;
-  }
-  .flap-outside, .flap-lining {
-    position: absolute;
-    inset: 0;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .flap-outside {
-    background: linear-gradient(175deg, #fff 0%, #f1eeea 85%, #b7a081);
-    box-shadow: inset 0 1px #fff9e9;
-  }
-  .flap-lining {
-    background: #e4ddd9;
-    transform: rotateY(180deg);
-  }
-  .flap-lining::before {
-    content: "";
-    position: absolute;
-    inset: 2px 5px 5px;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    background:
-      linear-gradient(0deg, transparent, #23192066),
-      repeating-linear-gradient(34deg, #684145 0 5px, #976c635e 5px 6px),
-      #694247;
-  }
-  .packet-pocket {
-    z-index: 4;
-    clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
-    background:
-      linear-gradient(148deg, transparent 50%, #aa927414 50.3%, transparent 51%),
-      linear-gradient(32deg, #f6f4f2 0%, #fdfdfc 49.5%, #faf8f7 50.3%, #ece9e5 100%);
-    border: 1px solid #dcd5d1;
-  }
-  .packet-pocket svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: #b7a8a3b0;
-    stroke-width: .75;
-  }
-  .is-animated .story-photo {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    top: 50%;
-    width: 100%;
-    transform: translate(-50%, -50%) translate3d(var(--photo-x, 0px), var(--photo-y, 0px), 0)
-      rotate(var(--photo-angle, 0deg)) scale(var(--photo-scale, .64));
-    clip-path: inset(0 0 var(--photo-clip, 8%) 0);
-  }
-  .is-animated .story-photo .enlarge-print {visibility: var(--expand-visibility, hidden)}
-  .is-animated .story-photo img {
-    filter: grayscale(var(--print-silver, 1)) sepia(.05) saturate(.9);
-  }
-  .is-animated .letter-story__copy {
-    position: absolute;
-    bottom: 53px;
-    left: 22px;
-    right: 22px;
-    margin: 0;
-    font-size: clamp(15px, 4vw, 17px);
-  }
-  .is-animated .story-line--one span {
-    opacity: var(--line-one-opacity, 0);
-    transform: translateY(var(--line-one-y, 110%));
-  }
-  .is-animated .story-line--two span {
-    opacity: var(--line-two-opacity, 0);
-    transform: translateY(var(--line-two-y, 110%));
-  }
-  .is-animated .letter-story__hint {
-    position: absolute;
-    display: block;
-    bottom: 43px;
-    left: 18px;
-    right: 18px;
-    color: var(--desk-copper);
-    opacity: var(--hint-opacity, 1);
-    font: 11px/1.7 var(--serif);
-    text-align: center;
-  }
-  .letter-story__hint span { margin-left: 7px; }
-  .is-animated .letter-story__progress {
-    display: block;
-    position: absolute;
-    bottom: 13px;
-    left: 13px;
-    right: 13px;
-    height: 1px;
-  }
-  .letter-story__progress span {
-    display: block;
-    height: 100%;
-    background: #98464f99;
-    transform: scaleX(var(--story-progress, 0));
-    transform-origin: left;
-  }
+.stamp-photo {
+  position: absolute;
+  left: var(--cx,50%);
+  top: var(--cy,50%);
+  transform: translate(-50%,-50%) rotate(var(--angle,0deg));
+  width: var(--zoom,180%);
+  height: auto;
+  max-width: none;
 }
-@media screen and (prefers-reduced-motion: no-preference) and (max-height: 720px) {
-  .is-animated .letter-story__heading { top: 23px; }
-  .is-animated .letter-story__heading h2 { font-size: 25px; margin-top: 8px; line-height: 1.4; }
-  .is-animated .letter-story__art { inset: 126px 0 130px; }
-  .is-animated .postal-packet { width: min(82%, 342px, 51svh); }
-  .is-animated .letter-story__copy { bottom: 43px; font-size: 16px; }
-  .is-animated .story-photo figcaption { padding-top: 2px; }
-  .is-animated .story-photo figcaption span { font-size: 21px; }
+.stamp-photo:not([src$="/our-moment.jpg"]) {
+  inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none;
+}
+.silver .stamp-photo { filter: grayscale(1) contrast(.95) }
+button.postage {cursor: zoom-in}
+@media(hover:hover) and (pointer:fine) {
+  button.postage:hover .stamp-paper {transform: translateY(-3px)}
+}
+button.postage:active .stamp-paper {transform: scale(.97)}
+/* Photo crops in the four windows. */
+.spring {--tilt: -3.2deg; --delay: 20ms; --x: 51%; --y: 8%; --turn: -19deg}
+.portrait-groom {--tilt: 1.85deg; --delay: 175ms; --x: 4%; --y: 22%; --turn: 12deg;
+  --zoom: 335%; --angle: 180deg; --cx: 96%; --cy: 91.5%}
+.portrait-bride {--tilt: -3.4deg; --delay: 100ms; --x: -32%; --y: 22%; --turn: 20deg;
+  --zoom: 350%; --angle: 180deg; --cx: -8%; --cy: 95.5%}
+.hands {--tilt: 3.2deg; --delay: 295ms; --x: 30%; --y: -25%; --turn: 14deg;
+  --zoom: 357%; --cx: 66%; --cy: 98%}
+.wedding-date {--tilt: -2.6deg; --delay: 725ms; --x: 7%; --y: -10%; --turn: -12deg;
+  --lift: 1.19; --press: .94; --duration: 405ms; z-index: 1}
+.couple {--tilt: 3.6deg; --delay: 380ms; --x: -32%; --y: -16%; --turn: -15deg;
+  --zoom: 183%; --cx: 50%; --cy: 50%}
+.keepsake .stamp-window {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  container-type: inline-size;
+}
+.spring .stamp-window {color:var(--wine);background:#f4eee6; gap:3%}
+.spring .stamp-window::before {
+  content:""; position:absolute; inset:4%; border:.6px solid #b58f7e;
+}
+.stem {width:72%; height:68%;object-fit:contain}
+.city { text-transform: uppercase; font: 9px/1.2 var(--type); font-size:11cqw; letter-spacing:.18em; padding-left:.18em; }
+.wedding-date .stamp-window {background:#883740; color:#fffaf0; gap:6%}
+.date-label {font:10px/1 var(--type);font-size:12.5cqw;text-transform:uppercase;letter-spacing:.16em;padding-left:.16em}
+.stamp-day {
+  display: grid;
+  position: relative;
+  place-items:center;
+  width:78%;
+  aspect-ratio: 23.5/20;
+  font: 25px/.95 var(--english);
+  font-size: 32cqw;
+  padding: 0 0 6%;
+}
+.stamp-day::before {
+  position: absolute; inset:0; content:""; background: currentColor;
+  -webkit-mask: url('art/heart.svg') center / contain no-repeat;
+  mask: url('art/heart.svg') center / contain no-repeat;
+}
+@media(max-height:740px) {
+  .stamp-sheet {width:min(95%,285px); width:min(95%,44svh); padding-block:23px 27px; gap:13px 5%}
+}
+@media(max-height:625px) {
+  .stamp-sheet {width:min(91%,239px); padding-block:18px 20px; gap:10px 5%}
 }
 @media print {
-  [data-design="letter"] .letter-story, .letter-stage {
-    color: #432d30;
-    background: #fff;
+  .postage {filter:none}
+  .stamp-paper, .stamp-window {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+
+/* The capture is a loose gathering of stamps. Each takes a different route
+   to its cell, then the wedding date lands with a short press. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-stamps] .postage {
+    --loose: translate(var(--x),var(--y)) rotate(var(--turn)) scale(var(--lift,1.055));
+    --rest: translate(0,0) rotate(var(--tilt)) scale(1);
+    transform: var(--loose);
   }
-  .letter-story__heading h2, .letter-story__copy { color: #432d30; }
-  .letter-story__heading .eyebrow { color: #765949; }
+  [data-stamps=landing] .postage {
+    animation: settle-stamp var(--duration,610ms) var(--delay) both;
+  }
+  @keyframes settle-stamp {
+    0% {transform:var(--loose); animation-timing-function:cubic-bezier(.35,0,.15,1)}
+    70% {transform:translate(0,1px) rotate(var(--tilt)) scale(var(--press,.975)); animation-timing-function:cubic-bezier(.22,.72,.25,1)}
+    100% {transform:var(--rest)}
+  }
 }

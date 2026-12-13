@@ -114,23 +114,16 @@
 [data-design=letter] .button--outline:hover {background: #faf7f6; border-color: var(--wine); color: var(--wine)}
 [data-design=letter] .section .button:not(.map-links .button),
 [data-design=letter] .closing .button {max-width: 290px; margin-inline: auto}
-[data-design=letter] .section.invitation-section {padding: 65px 5% 85px}
-[data-design=letter] .invitation-section::before {display:none}
-[data-design=letter] .paper-fold {filter: drop-shadow(0 6px 12px #564a4020)}
-[data-design=letter] .paper-panel {border: 1px solid #ece8e5; background: #fff; box-shadow: none}
-[data-design=letter] .paper-panel--upper {padding: 54px 9px 39px; border-bottom: 0}
-[data-design=letter] .paper-panel--lower {padding: 40px 9px 47px; border-top: 0}
-[data-design=letter] .paper-panel--upper::after {height: 18px; opacity: calc(.55 * var(--fold-shade,.04))}
-[data-design=letter] .paper-panel--lower::before {height: 14px; border-color:#c6bbb8}
+[data-design=letter] .section.invitation-section {padding: 77px 5% 84px}
 [data-design=letter] .letter-flower {
   background: var(--wine); margin-top: 23px;
   width: 24px; height: 21px;
   -webkit-mask-image: url("art/heart.svg"); mask-image: url("art/heart.svg");
 }
-[data-design=letter] .invitation-copy {font-size: clamp(14px, 4vw, 17px); letter-spacing: -.03em; line-height: 2.25;}
+[data-design=letter] .invitation-copy {margin-top: 32px; font-size: clamp(14px, 4vw, 17px); letter-spacing: -.03em; line-height: 2.25;}
 [data-design=letter] .signature {margin-top: 34px}
 [data-design=letter] .written-signature {width: min(65%, 171px); color: var(--ink)}
-/* The developed photograph in the envelope doubles as the gallery in this edition. */
+/* The cover stamps open the original. Keep previous photo links reachable. */
 [data-design=letter] .moments-section:not(:target) {display: none}
 [data-design=letter] .ceremony-heading h2,
 [data-design=letter] .location-section > h2,
@@ -195,5 +188,5 @@
   [data-design=letter] .invitation-nav {padding-inline: 12px}
 }
 @media print {
-  .invitation-nav, .design-archive, .cover-next, .enlarge-print {display: none}
+  .invitation-nav, .design-archive, .cover-next {display: none}
 }
