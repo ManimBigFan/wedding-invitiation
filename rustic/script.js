@@ -118,7 +118,7 @@
     const getPart = type => Number(localDate.find(part => part.type === type).value);
     const today = Date.UTC(getPart('year'), getPart('month') - 1, getPart('day'));
     const days = Math.round((weddingDay - today) / 86400000);
-    if (days > 0) countdown.innerHTML = `기훈과 승미의 결혼식까지 <strong>${days}</strong>일`;
+    if (days > 0) countdown.innerHTML = `결혼식까지 <strong>${days}</strong>일`;
     else if (days === 0) countdown.textContent = '오늘, 저희 결혼합니다.';
     else countdown.textContent = '함께해 주셔서 감사합니다.';
   }
@@ -159,44 +159,101 @@
   });
 
   const dialog = document.getElementById('photo-dialog');
-  const photoOpeners = document.querySelectorAll('[data-open-photo]');
+  const album = [...document.querySelectorAll('.stamp-sheet button[data-open-photo]')];
+  const stage = dialog.querySelector('.album-stage');
+  const counter = document.getElementById('photo-number');
   const closePhoto = document.getElementById('close-photo');
   const photoColor = document.getElementById('photo-color');
+  const ordinal = n => String(n).padStart(2, '0');
   let photoOpener;
-  let previousOverflow = '';
+  let previousOverflow;
+  let currentPhoto = 0;
+  let pendingPrint;
+  let swipe;
 
-  photoOpeners.forEach(opener => opener.addEventListener('click', () => {
-    const selectedImage = opener.querySelector('img');
-    const fullSource = opener.dataset.full || selectedImage.currentSrc || selectedImage.src;
-    if (typeof dialog.showModal !== 'function') {
-      window.open(fullSource, '_blank', 'noopener');
-      return;
+  function chooseColor(color) {
+    dialog.dataset.monochrome = String(!color);
+    photoColor.setAttribute('aria-pressed', String(color));
+    photoColor.textContent = color ? '흑백으로 보기' : '원본 색감 보기';
+  }
+
+  function showPrint(index) {
+    currentPhoto = (index + album.length) % album.length;
+    const button = album[currentPhoto];
+    const small = button.querySelector('img');
+    const full = new Image();
+    pendingPrint = full;
+    full.alt = small.alt;
+    full.draggable = false;
+    counter.textContent = ordinal(currentPhoto + 1) + ' / ' + ordinal(album.length);
+
+    // Reuse the cached thumbnail immediately and swap in the decoded original.
+    // A previous request may still finish after the guest has swiped away.
+    const preview = small.cloneNode(false);
+    preview.removeAttribute('class');
+    preview.removeAttribute('srcset');
+    preview.loading = 'eager';
+    stage.replaceChildren(preview);
+    full.onload = async () => {
+      if (pendingPrint !== full) return;
+      try { await full.decode?.(); } catch { /* Some webviews reject decode after load. */ }
+      if (pendingPrint !== full || !dialog.open || !full.naturalWidth) return;
+      stage.replaceChildren(full);
+    };
+    full.src = button.dataset.full;
+  }
+
+  document.querySelectorAll('[data-open-photo]').forEach(opener => {
+    opener.addEventListener('click', event => {
+      if (event.defaultPrevented || dialog.open) return;
+      const index = album.findIndex(button => button === opener || button.dataset.full === opener.dataset.full);
+      if (index < 0 || typeof dialog.showModal !== 'function') {
+        window.open(opener.dataset.full, '_blank', 'noopener');
+        return;
+      }
+      photoOpener = opener;
+      previousOverflow = document.body.style.overflow;
+      chooseColor(true);
+      showPrint(index);
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+      closePhoto.focus({ preventScroll: true });
+    });
+  });
+
+  photoColor.addEventListener('click', () => chooseColor(dialog.dataset.monochrome === 'true'));
+  document.getElementById('prev-photo').addEventListener('click', () => showPrint(currentPhoto - 1));
+  document.getElementById('next-photo').addEventListener('click', () => showPrint(currentPhoto + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showPrint(currentPhoto + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+
+  // A pinch or a zoomed viewport belongs to the browser, never to the album.
+  const zoomed = () => window.visualViewport?.scale > 1.01;
+  stage.addEventListener('pointerdown', event => {
+    swipe = event.isPrimary && event.button === 0 && !zoomed()
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+  });
+  dialog.addEventListener('pointercancel', () => { swipe = null; });
+  dialog.addEventListener('pointerup', event => {
+    const start = swipe;
+    swipe = null;
+    if (!start || start.id !== event.pointerId || zoomed()) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showPrint(currentPhoto + (dx < 0 ? 1 : -1));
     }
-    photoOpener = opener;
-    const photo = dialog.querySelector('img');
-    if (photo.src !== fullSource) photo.src = fullSource;
-    photo.alt = selectedImage.alt;
-    const isMono = document.documentElement.dataset.design === 'letter'
-      && (opener.classList.contains('silver') || opener.id === 'open-photo');
-    dialog.dataset.monochrome = String(isMono);
-    photoColor.setAttribute('aria-pressed', String(!isMono));
-    photoColor.textContent = isMono ? '원본 색감 보기' : '흑백으로 보기';
-    previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    dialog.showModal();
-    closePhoto.focus();
-  }));
-  photoColor.addEventListener('click', () => {
-    const showColor = dialog.dataset.monochrome === 'true';
-    dialog.dataset.monochrome = String(!showColor);
-    photoColor.setAttribute('aria-pressed', String(showColor));
-    photoColor.textContent = showColor ? '흑백으로 보기' : '원본 색감 보기';
   });
+
   closePhoto.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    swipe = null;
+    pendingPrint = null;
     document.body.style.overflow = previousOverflow;
     photoOpener?.focus({ preventScroll: true });
   });

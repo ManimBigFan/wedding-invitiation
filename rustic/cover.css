@@ -1,70 +1,53 @@
-/* The stamp is a separate piece of paper. All ink stays outside its photograph. */
-[data-design=letter] .hero--letter.post-cover {
-  isolation: isolate;
-  padding: 0;
+/* A mobile cover, set around the height of the photograph. */
+[data-design=letter] .post-cover {
+  background: #fff;
+  color: var(--ink);
   min-height: 0;
   width: 100%;
-  background: var(--paper);
-  color: var(--ink);
+  padding: 0;
 }
 .post-edition {
-  display: flex; flex-direction: column; align-items: center; width: 100%;
-  min-height: 666px;
-  min-height: clamp(580px, 100svh - 64px, 898px);
-  justify-content: center;
-  padding: 32px 20px 10px;
-  padding: clamp(24px, 5svh, 54px) 20px max(10px, env(safe-area-inset-bottom));
+  width: 100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-evenly;
+  min-height: min(875px, calc(100vh - var(--bar)));
+  min-height: min(900px, calc(100svh - var(--bar)));
+  padding: 17px 0 max(6px,env(safe-area-inset-bottom));
 }
-.spring-line {
-  color: var(--wine);
-  text-transform: uppercase;
-  font: italic 12px/1.5 var(--type);
-  letter-spacing: .145em;
-}
-.cover-title { width: min(87%, 325px) }
+.cover-title {width:100%; color:var(--wine); padding: 7px 0 10px}
 .cover-title p {
-  font: 13px/1.4 var(--type);
-  letter-spacing: .085em;
+  font: 500 10px/1.55 var(--sans);
   text-transform: uppercase;
+  letter-spacing:.33em;
+  padding-left:.33em;
 }
-.cover-title h1 {margin: 14px 0 0}
-.cover-title img {width: 100%; height: auto}
-.cover-details {
-  padding-top: clamp(23px, 3.8svh, 42px);
-  font: 400 clamp(13px, 3.55vw, 15px)/1.95 var(--serif);
-  letter-spacing: -.025em;
+.cover-title h1 {
+  font:400 min(11.65vw,56px)/1.1 var(--english);
+  letter-spacing:-.052em;
+  white-space:nowrap;
+  margin: 10px 0 0;
 }
-.couple-kr { font-size: 1.22em; font-weight: 500; letter-spacing: .115em; margin-bottom: 8px }
-.couple-kr span {display: inline-block; padding: 0 .25em; color: var(--wine)}
-.cover-details time {display: block}
-.cover-details a {display: inline-block; padding: 1px 8px 10px}
-.cover-next {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: auto;
-  padding: clamp(12px, 3.7svh, 36px) 18px 7px;
-  gap: 8px;
-  color: var(--wine);
-  font-size: 11.5px;
-  letter-spacing: .08em;
-}
-.cover-next svg {width: 19px; height: 13px; transition: transform .3s}
-.cover-next:hover svg {transform: translateY(3px)}
+.cover-title h1 i {font-size:.72em; vertical-align:.075em; margin:0 .025em; color:#ae6160}
+.cover-title h1 em {letter-spacing:-.055em}
+.cover-details {display:grid;gap:4px;justify-items:center;text-align:center;margin-top:10px}
+.couple-kr {font: 500 clamp(17px,4.75vw,22px)/1.55 var(--serif); letter-spacing:.13em; margin:0 0 8px .13em}
+.couple-kr span {padding:0 5px;color:var(--wine)}
+.cover-details a {font:400 clamp(13px,3.55vw,15px)/1.65 var(--serif);letter-spacing:-.015em}
+.cover-next {display:grid;place-items:center;min-height:44px;width:60px;color:var(--wine)}
+.cover-next svg {width:16px; height:24px}
 @media(max-height:740px) {
-  .post-edition {padding-block: 22px 8px}
-  .cover-title {width: min(85%, 286px)}
-  .cover-title h1 {margin-top: 9px}
-  .cover-details {padding-top: 18px}
-  .couple-kr {margin-bottom: 4px}
-  .cover-next {padding-top: 10px; gap: 5px}
+  .post-edition {padding-block:7px}
+  .cover-title h1 {font-size:min(11vw,44px);margin-top:6px}
+  .couple-kr {margin-bottom:4px}
+  .cover-details {margin-top:3px;gap:2px}
 }
-@media(max-height:625px) {
-  .post-edition {min-height: calc(100svh - 64px)}
-  .cover-title {max-width: 244px}
-  .cover-details {line-height: 1.7}
-}
-@media(min-width:600px) {
-  .post-edition {min-height: clamp(635px, 100svh - 88px, 872px)}
+@media(max-height:610px) {
+  .post-edition {padding-block:4px}
+  .cover-title {padding:5px 0 3px}
+  .cover-title h1 {font-size:min(11vw,38px)}
+  .cover-details a {font-size:13px}
+  .cover-next {min-height:32px}
+  .cover-next svg {height:18px}
 }

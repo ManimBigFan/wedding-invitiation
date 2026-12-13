@@ -8,38 +8,28 @@
   <meta property="og:title" content="이기훈 · 한승미, 결혼합니다">
   <meta property="og:description" content="2027. 03. 28. 일요일 오전 11시 30분 · 더채플앳청담">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://gihun-seungmi-270328.kr/assets/our-moment.jpg">
-  <meta property="og:image:alt" content="함께 웃고 있는 기훈과 승미">
+  <meta property="og:image" content="https://gihun-seungmi-270328.kr/rustic/photos/gihun-seungmi.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="꽃 사이에 나란히 앉은 기훈과 승미">
   <title>이기훈 · 한승미의 결혼식에 초대합니다</title>
   <script>try{var design=new URLSearchParams(location.search).get('design');if(['letter','photo','emboss'].includes(design))document.documentElement.dataset.design=design;}catch(e){}</script>
-  <link rel="preload" as="image" href="../assets/our-moment.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="art/names.svg">
+  <link rel="preload" as="image" href="photos/garden.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=15">
-  <link rel="stylesheet" href="stationery.css?v=15">
-  <link rel="stylesheet" href="cover.css?v=15">
-  <link rel="stylesheet" href="postal-scene.css?v=15">
-  <script>
-    // Set the starting arrangement before paint. Without JS the finished grid is visible.
-    try {
-      const html = document.documentElement;
-      if (html.dataset.design === 'letter' && !document.hidden &&
-          (!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-        html.dataset.stamps = 'loose';
-        window.setTimeout(() => html.removeAttribute('data-stamps'), 2200);
-      }
-    } catch {}
-  </script>
+  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="stationery.css?v=17">
+  <link rel="stylesheet" href="cover.css?v=17">
+  <link rel="stylesheet" href="postal-scene.css?v=17">
 </head>
 <body>
   <a class="skip-link" href="#invitation">초대의 글로 건너뛰기</a>
   <nav class="invitation-nav" aria-label="청첩장 바로가기">
-    <a href="#top">초대장</a>
-    <a href="#ceremony">예식 일시</a>
+    <a href="#top" aria-label="초대장"><svg class="bow" viewBox="0 0 64 46" aria-hidden="true"><path d="M31 18C20 6 8 2 5 9c-4 10 14 15 26 10C47 2 57 0 59 9c2 9-12 15-26 10M31 20C26 27 24 39 8 37c2-2 3-3 4-6-4 4-10 5-11 3m32-14c12 9 0 20 23 22l-3-6 9 1M31 20q-5-8 4-4l-1 5-5-1z"/><path d="M6 10c6 4 8 4 22 8m8 0c9-3 15-4 21-9M28 19C20 26 21 32 12 31m24-11c11 5 6 14 17 16" opacity=".74"/></svg></a>
+    <a href="#ceremony">예식 안내</a>
     <a href="#location">오시는 길</a>
     <a href="#wedding-snap">하객 사진</a>
   </nav>
@@ -47,27 +37,30 @@
   <main class="invitation-page" id="top">
     <header class="hero hero--letter post-cover" aria-labelledby="letter-title">
       <div class="post-edition">
-        <p class="spring-line" lang="en">Our fifth spring</p>
-        <div class="stamp-sheet" role="group" aria-label="기훈과 승미의 사진 우표">
-          <span class="postage keepsake spring" aria-hidden="true">
+        <div class="cover-title">
+          <p lang="en">Our fifth spring</p>
+          <h1 id="letter-title" lang="en">Gihun <i>&amp;</i> <em>Seungmi</em></h1>
+        </div>
+        <div class="stamp-album">
+          <div class="stamp-sheet" id="stamp-sheet" role="group" aria-label="기훈과 승미의 사진 우표">
+          <button class="postage slot-1 garden" data-rank="0" data-open-photo data-full="photos/garden.webp" type="button" aria-label="초록빛 정원에서 팔짱을 낀 기훈과 승미 사진 크게 보기">
             <span class="stamp-paper"><span class="stamp-window">
-              <img class="stem" src="../assets/postal-botanical.svg" alt="">
-              <span class="city">Seoul</span>
-            </span></span>
-          </span>
-          <button class="postage portrait-groom silver" data-open-photo type="button" aria-label="승미를 바라보는 기훈의 사진 크게 보기">
-            <span class="stamp-paper"><span class="stamp-window">
-              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="승미를 바라보는 기훈" width="1536" height="1152">
+              <img class="stamp-photo" src="photos/garden-sm.webp" srcset="photos/garden.webp 1x" alt="초록빛 정원에서 팔짱을 낀 기훈과 승미" width="480" height="720" fetchpriority="high" draggable="false">
             </span></span>
           </button>
-          <button class="postage portrait-bride silver" data-open-photo type="button" aria-label="승미의 미소가 담긴 사진 크게 보기">
+          <button class="postage slot-2 doorway" data-rank="1" data-open-photo data-full="photos/doorway.webp" type="button" aria-label="하얀 문 앞에서 손을 잡고 돌아보는 기훈과 승미 사진 크게 보기">
             <span class="stamp-paper"><span class="stamp-window">
-              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="웃고 있는 승미" width="1536" height="1152">
+              <img class="stamp-photo" src="photos/doorway-sm.webp" alt="하얀 문 앞에서 손을 잡고 돌아보는 기훈과 승미" width="480" height="720" decoding="async" draggable="false">
             </span></span>
           </button>
-          <button class="postage hands" data-open-photo type="button" aria-label="두 사람이 손을 뻗은 사진 크게 보기">
+          <button class="postage slot-3 bloom" data-rank="2" data-open-photo data-full="photos/bloom.webp" type="button" aria-label="꽃 사이에 나란히 앉은 기훈과 승미 사진 크게 보기">
             <span class="stamp-paper"><span class="stamp-window">
-              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="나란히 뻗은 두 사람의 손" width="1536" height="1152">
+              <img class="stamp-photo" src="photos/bloom-sm.webp" alt="꽃 사이에 나란히 앉은 기훈과 승미" width="480" height="720" decoding="async" draggable="false">
+            </span></span>
+          </button>
+          <button class="postage slot-4 dance" data-rank="-2" data-open-photo data-full="photos/dance.webp" type="button" aria-label="저녁 불빛 아래 손을 맞잡고 춤추는 기훈과 승미 사진 크게 보기">
+            <span class="stamp-paper"><span class="stamp-window">
+              <img class="stamp-photo" src="photos/dance-sm.webp" alt="저녁 불빛 아래 손을 맞잡고 춤추는 기훈과 승미" width="480" height="720" decoding="async" draggable="false">
             </span></span>
           </button>
           <span class="postage keepsake wedding-date" aria-hidden="true">
@@ -77,30 +70,40 @@
               <span class="date-label">2027</span>
             </span></span>
           </span>
-          <button class="postage couple" data-open-photo type="button" aria-label="나란히 누운 두 사람의 사진 크게 보기">
+          <button class="postage slot-6 terrace" data-rank="-1" data-open-photo data-full="photos/terrace.webp" type="button" aria-label="정원의 테이블에서 서로를 바라보는 기훈과 승미 사진 크게 보기">
             <span class="stamp-paper"><span class="stamp-window">
-              <img class="stamp-photo" src="../assets/our-moment.jpg" alt="나란히 누워 웃는 기훈과 승미" width="1536" height="1152" fetchpriority="high">
+              <img class="stamp-photo" src="photos/terrace-sm.webp" alt="정원의 테이블에서 서로를 바라보는 기훈과 승미" width="480" height="720" decoding="async" draggable="false">
             </span></span>
           </button>
+          </div>
+          <div class="album-rail" hidden>
+            <button id="all-stamps" type="button" aria-pressed="false" aria-controls="stamp-sheet">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+              <span>모아보기</span>
+            </button>
+            <div class="album-paging">
+              <button type="button" id="back-stamp" aria-label="이전 사진으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+              <span aria-live="polite" aria-atomic="true" id="stamp-position">01 / 05</span>
+              <button type="button" id="forward-stamp" aria-label="다음 사진으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+            </div>
+          </div>
         </div>
-        <div class="cover-title">
-          <p lang="en">The wedding of</p>
-          <h1 id="letter-title"><img src="art/names.svg" alt="Gihun &amp; Seungmi" width="378" height="59" fetchpriority="high"></h1>
-        </div>
+        <script>
+          // Reserve the final layout before the gallery script arrives.
+          document.getElementById('stamp-sheet').dataset.view = 'fan';
+        </script>
         <div class="cover-details">
           <p class="couple-kr">이기훈 <span>·</span> 한승미</p>
-          <time datetime="2027-03-28T11:30:00+09:00">2027년 3월 28일 일요일 오전 11시 30분</time>
+          <a href="#ceremony"><time datetime="2027-03-28T11:30:00+09:00">2027년 3월 28일 일요일 오전 11시 30분</time></a>
           <a href="#location">더채플앳청담 6층 채플홀</a>
         </div>
-        <a class="cover-next" href="#invitation"><span>초대의 글</span>
-          <svg aria-hidden="true" viewBox="0 0 22 17"><path d="M3 5l8 7 8-7"/></svg>
-        </a>
+        <a class="cover-next" href="#invitation" aria-label="초대의 글"><svg aria-hidden="true" viewBox="0 0 24 32"><path d="M12 1v29M5 23l7 7 7-7"/></svg></a>
       </div>
     </header>
 
     <header class="hero hero--photo" aria-labelledby="photo-title">
       <div class="photo-masthead"><span>GIHUN &amp; SEUNGMI</span><span>03.28</span></div>
-      <div class="hero__photograph"><img src="../assets/our-moment.jpg" alt="마주 보며 웃는 기훈과 승미의 소중한 한 순간" width="1536" height="1152"></div>
+      <div class="hero__photograph"><img src="photos/bloom-sm.webp" alt="꽃 사이에 나란히 앉은 기훈과 승미" width="480" height="720" loading="lazy"></div>
       <div class="photo-caption">
         <p class="hero__script">Our day,<br><em>our forever.</em></p>
         <h1 class="hero__names" id="photo-title">이기훈 <span>·</span> 한승미</h1>
@@ -117,10 +120,9 @@
     </header>
 
     <section class="section invitation-section" id="invitation" aria-labelledby="invitation-title">
-      <p class="eyebrow">INVITATION</p>
-      <h2 id="invitation-title">초대의 글</h2>
-      <span class="letter-flower" aria-hidden="true"></span>
-      <p class="invitation-copy">함께하는 다섯 번째 봄,<br>저희 두 사람의 새로운 시작을<br>축복해 주시면 감사하겠습니다.</p>
+      <h2 id="invitation-title">함께하는 다섯 번째 봄</h2>
+      <span class="bow-divider" aria-hidden="true"><svg class="bow" viewBox="0 0 64 46" aria-hidden="true"><path d="M31 18C20 6 8 2 5 9c-4 10 14 15 26 10C47 2 57 0 59 9c2 9-12 15-26 10M31 20C26 27 24 39 8 37c2-2 3-3 4-6-4 4-10 5-11 3m32-14c12 9 0 20 23 22l-3-6 9 1M31 20q-5-8 4-4l-1 5-5-1z"/><path d="M6 10c6 4 8 4 22 8m8 0c9-3 15-4 21-9M28 19C20 26 21 32 12 31m24-11c11 5 6 14 17 16" opacity=".74"/></svg></span>
+      <p class="invitation-copy">저희 두 사람의 새로운 시작을<br>축복해 주시면 감사하겠습니다.</p>
       <p class="signature" id="letter-signature">
         <span class="signature-print">이기훈 · 한승미 <span>드림</span></span>
         <svg class="written-signature" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 58" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -185,7 +187,7 @@
       <div class="section-heading"><p class="eyebrow">OUR MOMENT</p><h2 id="moments-title">우리의 한 장면</h2></div>
       <div class="print-stage">
       <figure class="moment">
-        <button class="moment__open" type="button" id="open-photo" data-open-photo aria-label="우리의 사진 크게 보기"><img src="../assets/our-moment.jpg" alt="함께 누워 손을 뻗으며 웃는 기훈과 승미" width="1536" height="1152" loading="lazy"><span class="moment__expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span></button>
+        <button class="moment__open" type="button" id="open-photo" data-open-photo data-full="photos/garden.webp" aria-label="정원에서 찍은 두 사람의 사진 크게 보기"><img src="photos/garden-sm.webp" alt="초록빛 정원에서 팔짱을 낀 기훈과 승미" width="480" height="720" loading="lazy"></button>
         <figcaption><span>기훈과 승미</span><span>Our moment</span></figcaption>
       </figure>
       </div>
@@ -193,49 +195,54 @@
     </section>
 
     <section class="section date-section" id="ceremony" aria-labelledby="date-title">
-      <div class="ceremony-heading"><p class="eyebrow">SAVE THE DATE</p><h2 id="date-title">예식 일시</h2></div>
-      <div class="date-folio">
-        <img class="paper-only calendar-print" src="art/calendar.svg" alt="" loading="lazy">
-        <p class="date-lockup" aria-hidden="true">03<span>/</span>28</p>
-        <p class="date-full"><time datetime="2027-03-28T11:30:00+09:00">2027년 3월 28일 일요일<br>오전 11시 30분</time></p>
+      <div class="ceremony-heading">
+        <h2 id="date-title">예식 안내</h2>
+        <span lang="en">March <i>2027</i></span>
       </div>
-      <table class="calendar" aria-label="2027년 3월 달력, 28일 결혼식">
-        <caption>MARCH 2027</caption>
-        <thead><tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead>
-        <tbody>
-          <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
-          <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
-          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
-          <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
-          <tr><td class="wedding-day"><span aria-label="28일 결혼식">28</span></td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr>
-        </tbody>
-      </table>
+      <div class="week" role="group" aria-label="2027년 3월 25일부터 31일까지, 28일 일요일 결혼식">
+        <span>목<b>25</b></span><span>금<b>26</b></span><span>토<b>27</b></span>
+        <span class="wedding-day">일<b>28<svg aria-hidden="true" viewBox="0 0 58 54"><path pathLength="1" d="M38 6C20 1 2 15 3 33c2 19 32 21 45 7C61 27 51 5 33 4c-10-.5-20 5-25 12"/></svg></b></span>
+        <span>월<b>29</b></span><span>화<b>30</b></span><span>수<b>31</b></span>
+      </div>
+      <p class="date-full"><time datetime="2027-03-28T11:30:00+09:00">2027년 3월 28일 일요일<br>오전 11시 30분</time></p>
       <p class="countdown" id="countdown">기훈과 승미, 함께하는 첫날</p>
       <button class="button button--outline" type="button" id="save-calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 2v6m8-6v6M5 10h14m-7 3v5m-2.5-2.5h5"/></svg>일정 저장하기</button>
     </section>
 
     <section class="section location-section" id="location" aria-labelledby="location-title">
-      <p class="eyebrow">LOCATION</p>
       <h2 id="location-title">오시는 길</h2>
-      <img class="paper-only printed-map" src="art/map.svg" loading="lazy" alt="강남구청역 3-1번 출구에서 학동사거리 방향으로 570m 직진 후 왼쪽에 더채플앳청담이 있습니다.">
-      <div class="venue-card">
-        <svg class="venue-mark" viewBox="0 0 48 58" aria-hidden="true"><path d="M9 52V23L24 8l15 15v29M4 52h40M18 52V35a6 6 0 0 1 12 0v17M24 1v13m-5-7h10M8 24h32"/></svg>
+      <div class="place">
         <h3>더채플앳청담 <small>6층 채플홀</small></h3>
-        <p id="venue-address">서울특별시 강남구 선릉로 757</p>
-        <button class="text-button" type="button" id="copy-address">주소 복사 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9v10H7zM4 13H3V3h10v1"/></svg></button>
+        <div><span id="venue-address">서울특별시 강남구 선릉로 757</span>
+          <button type="button" id="copy-address" aria-label="주소 복사"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="1.5"/><path d="M5 15H3V2h11v2"/></svg>복사</button>
+        </div>
       </div>
       <div class="map-links"><a class="button" href="https://map.naver.com/p/search/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EC%B2%AD%EB%8B%B4" target="_blank" rel="noopener noreferrer">네이버 지도 <span aria-hidden="true">↗</span><span class="visually-hidden">(새 창)</span></a><a class="button button--outline" href="https://map.kakao.com/?q=%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EC%B2%AD%EB%8B%B4" target="_blank" rel="noopener noreferrer">카카오맵 <span aria-hidden="true">↗</span><span class="visually-hidden">(새 창)</span></a></div>
-      <dl class="paper-only directions">
-        <dt>지하철</dt><dd>강남구청역 3-1번 출구에서<br>학동사거리 방면 570m 직진 후 좌측</dd>
-        <dt>버스</dt><dd>간선 301, 342, 472 · 지선 3011, 4312<br>영동고교 앞 하차 후 <span>학동사거리 방면 100m</span></dd>
-        <dt>셔틀</dt><dd>강남구청역 3번 출구 앞에서 탑승</dd>
-        <dt>주차</dt><dd>1시간 30분 무료 주차</dd>
-      </dl>
+      <div class="journey">
+        <details open>
+          <summary>지하철 · 셔틀버스</summary>
+          <div class="journey-text">
+            <p><b>강남구청역 3-1번 출구</b>에서 학동사거리 방향으로 570m 직진하면 왼쪽에 예식장이 있습니다.</p>
+            <p>셔틀버스는 <b>강남구청역 3번 출구 앞</b>에서 탑승하실 수 있습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>버스</summary>
+          <div class="journey-text"><p><b>영동고교 앞</b>에서 내려 학동사거리 방향으로 100m 걸어오세요.</p><p>간선 301, 342, 472<br>지선 3011, 4312</p></div>
+        </details>
+        <details>
+          <summary>주차 안내 <small>1시간 30분 무료</small></summary>
+          <div class="journey-text"><p>예식에 참석하시는 하객은 1시간 30분 동안 무료로 주차하실 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>약도 보기</summary>
+          <img class="printed-map" src="art/map.svg" width="276" height="184" loading="lazy" alt="강남구청역 3-1번 출구와 학동사거리 사이의 더채플앳청담 약도">
+        </details>
+      </div>
     </section>
 
     <section class="section guest-photo-section" id="wedding-snap" aria-labelledby="guest-photo-title">
-      <div class="snap-heading"><p class="eyebrow">WEDDING SNAP</p>
-      <h2 id="guest-photo-title">당신의 시선으로<br>담은 하루</h2></div>
+      <h2 id="guest-photo-title">당신이 담은 우리의 하루</h2>
       <div class="guest-camera" aria-hidden="true">
         <svg viewBox="0 0 160 112">
           <path d="M25 34h24l8-13h43l9 13h24a9 9 0 0 1 9 9v48a9 9 0 0 1-9 9H25a9 9 0 0 1-9-9V43a9 9 0 0 1 9-9Z"/>
@@ -247,37 +254,36 @@
         </svg>
         <span class="guest-camera__caption">Through your eyes</span>
       </div>
-      <p class="guest-photo-copy">저희가 미처 보지 못한 웃음과<br>함께 나눈 따뜻한 순간들.</p>
-      <p class="guest-photo-copy">당신이 담아 주신 사진과 영상을 보내 주세요.<br>소중한 하루를 오래도록 간직하겠습니다.</p>
+      <p class="guest-photo-copy">저희가 미처 보지 못한 순간들을<br>사진과 영상으로 나눠 주세요.</p>
       <button class="button guest-photo-button" id="open-guest-upload" type="button">사진·영상 보내기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h5l2 3h3v13H4Z"/><circle cx="12" cy="13" r="4"/></svg></button>
     </section>
 
     <footer class="closing">
-      <img class="paper-only closing-heart" src="art/heart.svg" loading="lazy" width="27" height="24" alt="">
-      <p class="closing__script">With love,</p>
-      <p class="closing__names">기훈 <span>&amp;</span> 승미</p>
+      <button type="button" class="closing-image" data-open-photo data-full="photos/dance.webp" aria-label="저녁 불빛 아래 두 사람의 사진 크게 보기">
+        <img src="photos/dance.webp" width="1200" height="1800" alt="저녁 불빛 아래 손을 맞잡고 춤추는 기훈과 승미" loading="lazy">
+      </button>
+      <p class="closing__script" lang="en">With love,</p>
       <p class="closing__message">함께해 주시는 마음,<br>오래도록 간직하겠습니다.</p>
       <button class="button button--outline" type="button" id="share-invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/></svg>청첩장 공유하기</button>
-      <p class="closing__date">MARCH 28, 2027</p>
-      <img class="paper-only closing-signature" src="art/names.svg" alt="" width="230" height="36" loading="lazy">
       <a class="back-top" href="#top">처음으로 <span aria-hidden="true">↑</span></a>
     </footer>
-    <details class="design-archive">
-      <summary>청첩장 시안 보기</summary>
-      <nav class="design-switcher" aria-label="청첩장 시안 선택">
-        <a href="?design=letter" data-design-link="letter">우표</a>
-        <a href="?design=photo" data-design-link="photo">사진</a>
-        <a href="?design=emboss" data-design-link="emboss">여백</a>
-      </nav>
-    </details>
   </main>
 
-  <dialog class="photo-dialog" id="photo-dialog" aria-label="기훈과 승미의 사진">
-    <button class="photo-dialog__close" type="button" id="close-photo" aria-label="사진 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-    <img src="../assets/our-moment.jpg" alt="함께 누워 손을 뻗으며 웃는 기훈과 승미의 원본 사진" width="1536" height="1152">
-    <button class="photo-dialog__color" id="photo-color" type="button" aria-pressed="false">원본 색감 보기</button>
-    <p>Our moment, forever.</p>
+  <dialog class="photo-dialog" id="photo-dialog" aria-label="기훈과 승미의 웨딩 사진">
+    <div class="album-header">
+      <span id="photo-number" role="status" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" id="close-photo" aria-label="사진 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="album-stage">
+      <img alt="" width="1200" height="1800" draggable="false">
+    </div>
+    <div class="album-controls">
+      <button type="button" id="prev-photo" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" id="photo-color" aria-pressed="true">흑백으로 보기</button>
+      <button type="button" id="next-photo" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
   </dialog>
+
   <dialog class="guest-upload-dialog" id="guest-upload-dialog" aria-labelledby="guest-upload-title" aria-describedby="guest-upload-description">
     <form id="guest-upload-form" class="guest-upload-form">
       <header class="guest-upload-header">
@@ -309,9 +315,9 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=15"></script>
+  <script src="interactions.js?v=17"></script>
+  <script src="script.js?v=17"></script>
   <script src="config.js?v=11"></script>
   <script src="guest-upload.js?v=11"></script>
-  <script src="interactions.js?v=15"></script>
 </body>
 </html>

@@ -1,192 +1,106 @@
-/* The guest navigation stays within the invitation's mobile column. */
-.invitation-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  width: min(100%, 480px);
-  height: 64px;
-  margin-inline: auto;
-  padding-inline: 8px;
-  color: #483539;
-  background: #f7f1e6;
-  border-bottom: 1px solid #cbbdad;
-  font-family: var(--sans);
+:root {
+  --bar:54px;
+  --wine:#832d3c;
+  --type:Georgia,"Times New Roman",serif;
+  --english:"Cormorant Garamond","Times New Roman",Georgia,serif;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Batang,serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  scroll-padding-top:var(--bar);
 }
-.invitation-nav a {
-  position: relative;
-  display: grid;
-  min-height: 44px;
-  place-items: center;
-  font-size: 12px;
-}
-.invitation-nav a[aria-current="location"]::after {
-  position: absolute;
-  bottom: 4px;
-  width: 15px;
-  height: 2px;
-  background: #875354;
-  content: "";
-}
-.design-archive { padding: 4px 20px 14px; text-align: center; background: var(--paper); }
-.design-archive summary {
-  display: inline-flex;
-  gap: 7px;
-  align-items: center;
-  min-height: 44px;
-  color: var(--muted);
-  cursor: pointer;
-  font: 11px var(--sans);
-}
-.design-archive summary::-webkit-details-marker { display: none; }
-.design-archive summary::after { content: "+"; }
-.design-archive[open] summary::after { content: "−"; }
-.design-archive .design-switcher {
-  position: static;
-  justify-content: center;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  backdrop-filter: none;
-}
-.letter-flower {
-  display: block;
-  width: 50px;
-  height: 48px;
-  margin: 18px auto 0;
-  background: #927659;
-  -webkit-mask: url("../assets/postal-botanical.svg") center / contain no-repeat;
-  mask: url("../assets/postal-botanical.svg") center / contain no-repeat;
-}
-/* Ink and paper follow the printed invitation. Alternate covers keep their layout. */
-.paper-only { display: none; }
 [data-design=letter] {
-  --paper: #fff;
-  --paper-light: #fff;
-  --ink: #534a47;
-  --muted: #6d635f;
-  --line: #e4dedb;
-  --stone: #fff;
-  --wine: #98464f;
-  --type: "Courier New", "Liberation Mono", Courier, monospace;
-  --serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", Batang, serif;
-  scroll-padding-top: 64px;
+  --paper:#fff; --paper-light:#fff; --ink:#392f2d; --muted:#746764;
+  --line:#e7dcda; --stone:#fff;
 }
-[data-design=letter] body {background: #fff; word-break: keep-all}
-[data-design=letter] .paper-only {display: block}
-[data-design=letter] .invitation-page { box-shadow: none; }
-[data-design=letter] .invitation-page::before {display: none}
-[data-design=letter] .invitation-nav {
-  background: rgba(255,255,255,.97);
-  color: var(--ink);
-  font-family: var(--serif);
-  border-bottom: 1px solid #eeeae8;
-  padding-inline: 4%;
+body {word-break:keep-all; background:#f5f3f2; padding:0}
+[data-design=letter] .invitation-page {box-shadow:none}
+[data-design=letter] .invitation-page::before {display:none}
+.invitation-nav {
+  position:sticky; top:0; z-index:20;
+  width:min(100%,480px); margin:auto;
+  height:var(--bar); display:flex; padding:0 6%; gap:min(6.5vw,30px);
+  justify-content:space-between; align-items:center;
+  color:var(--muted); background:rgba(255,255,255,.97);
+  font:400 12.5px/1.4 var(--sans); letter-spacing:-.025em;
 }
-[data-design=letter] .invitation-nav a {font-size: 13px}
-[data-design=letter] .invitation-nav [aria-current] {color: var(--wine); font-weight: 600}
-[data-design=letter] .invitation-nav a[aria-current]::after { background: var(--wine); height: 1px; bottom: 0; width: 20px; }
-[data-design=letter] :is(a,button,summary):focus-visible { outline: 2px solid var(--wine); outline-offset: 3px }
-[data-design=letter] .section {padding: 70px clamp(22px, 8%, 42px); background: var(--paper)}
-[data-design=letter] .section::before, [data-design=letter] .closing::after {
-  content:""; position:absolute; height:1px; top:0; left:9%; right:9%; background:var(--line);
+.invitation-nav a {min-height:44px;display:grid;place-items:center}
+.invitation-nav a:first-child {margin-right:auto;min-width:44px;justify-items:start}
+.invitation-nav [aria-current] {color:var(--wine);font-weight:500}
+.bow {width:35px;height:32px;stroke-width:1.65;color:var(--wine)}
+@media(min-width:480px) {.invitation-nav {padding-inline:30px}}
+:root :is(a,button,summary):focus-visible {outline:2px solid var(--wine);outline-offset:2px}
+.invitation-page .section {padding:72px 8%;text-align:center}
+.invitation-page .section h2 {font:500 clamp(20px,5.7vw,25px)/1.6 var(--serif);letter-spacing:-.055em;margin:0}
+.invitation-page .button {
+  min-height:50px; justify-content:center; border-radius:3px; box-sizing:border-box; font: 500 14px/1.5 var(--sans); letter-spacing:-.015em;
+  color:white; background:var(--wine); border-color:var(--wine);
 }
-[data-design=letter] .section h2 {
-  margin: 20px 0 0; font-size: clamp(20px, 5.4vw, 24px); line-height: 1.64; letter-spacing: -.045em;
+.invitation-page .button--outline {background:transparent;color:var(--wine);border-color:#c7a7aa}
+.invitation-page .button:hover {background:#732735;color:white}
+.invitation-page .button--outline:hover {background:#fcf6f4;color:var(--wine)}
+.invitation-page .button svg {width:18px;height:18px}
+/* A note, then the week of the ceremony. */
+.invitation-page .invitation-section {padding:76px 5% 54px}
+.bow-divider {display:flex; align-items:center; justify-content:center;gap:11px; margin:20px 0 23px}
+.bow-divider::before,.bow-divider::after {content:"";width:34px;height:1px;background:#dfc4c4}
+.bow-divider svg {height:29px;width:39px;stroke-width:1.4}
+.invitation-page .invitation-copy {margin:0; font-size:clamp(14px,3.9vw,17px);line-height:2.15;letter-spacing:-.035em}
+.invitation-page .signature {margin-top:29px}
+.invitation-page .written-signature {color:var(--ink);width:min(50%,155px)}
+[data-design=letter] .moments-section:not(:target) {display:none}
+.invitation-page .date-section {margin:0 6%; padding:44px 5% 48px; border-block:1px solid var(--line)}
+.ceremony-heading {display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:12px}
+.invitation-page .ceremony-heading h2 {font:500 13px var(--sans);color:var(--muted);letter-spacing:-.03em}
+.ceremony-heading span {font:400 clamp(29px,8vw,36px)/1.3 var(--english);letter-spacing:-.04em;color:var(--wine)}
+.ceremony-heading i {font-size:.78em}
+.week {display:grid;grid-template-columns:repeat(7,1fr);margin:32px -3.5% 29px}
+.week span {color:var(--muted);font:12px/1.4 var(--sans)}
+.week b {display:grid;place-items:center;position:relative;font:400 20px/1 var(--english);color:var(--ink);height:45px;margin-top:6px}
+.week .wedding-day,.week .wedding-day b {color:var(--wine);font-weight:600}
+.week svg {position:absolute;width:106%;height:100%;max-width:54px;stroke-width:1.45;transform:rotate(-10deg)}
+@media(prefers-reduced-motion:no-preference) {
+  .week.inked path {stroke-dasharray:1;animation:circle-date .92s .06s ease-in-out backwards}
+  @keyframes circle-date {from{stroke-dashoffset:1} to{stroke-dashoffset:0}}
 }
-[data-design=letter] .eyebrow {
-  color: var(--wine);
-  font: 13px/1.4 var(--type);
-  text-transform: uppercase;
-  letter-spacing: .115em;
+.invitation-page .date-full {font:500 17px/1.92 var(--serif);letter-spacing:-.035em;margin:0}
+.invitation-page .countdown {margin:13px 0 26px;font:13px/1.7 var(--sans);letter-spacing:-.02em;color:var(--muted)}
+.invitation-page .countdown strong {color:var(--wine);font:500 18px/1 var(--type);padding:0 2px}
+.invitation-page .location-section {background:#fff;padding:72px 8% 36px}
+.place {margin:28px auto 21px}
+.place h3 {font:600 18px/1.6 var(--serif);letter-spacing:-.04em;margin:0}
+.place h3 small {font-size:15px;font-weight:400;padding-left:3px}
+.place>div {display:flex;align-items:center;justify-content:center;gap:6px;font:13px/1.5 var(--sans);color:var(--muted);letter-spacing:-.015em}
+#copy-address {min-height:44px;display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--wine);background:none;border:0;padding:0 4px}
+#copy-address svg {width:15px;height:15px}
+.invitation-page .map-links .button {justify-content:center;font-size:13.5px;gap:6px;padding-inline:6px}
+.journey {margin:32px 0 0; text-align:left;border-top:1px solid var(--line);font-family:var(--sans)}
+.journey details {border-bottom:1px solid var(--line)}
+.journey summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;min-height:58px;font-size:14px;letter-spacing:-.03em;font-weight:500}
+.journey summary small {font-size:12px;font-weight:400;color:var(--wine)}
+.journey summary::-webkit-details-marker {display:none}
+.journey summary::after {margin:0 5px 4px auto;content:"";width:7px;height:7px;border-bottom:1px solid var(--wine);border-right:1px solid var(--wine);transform:rotate(45deg)}
+.journey details[open] summary::after {transform:rotate(225deg);margin-bottom:-2px}
+.journey-text {color:var(--muted);font-size:13.5px;line-height:1.85;letter-spacing:-.02em;padding:0 3px 21px 0}
+.journey-text p+p {margin-top:11px}
+.journey-text b {color:var(--wine);font-weight:500}
+.printed-map {margin:5px auto 28px;width:100%}
+.invitation-page .guest-photo-section {padding:56px 8% 70px; background:white;display:flex;flex-direction:column;align-items:center}
+.invitation-page .guest-camera {order:-1;width:77px;height:auto;background:transparent;padding:0;outline:none;margin:0 0 23px;border:0;box-shadow:none;transform:none;color:var(--wine)}
+.invitation-page .guest-camera svg {width:100%;height:auto;stroke-width:1.7;margin:0}
+.guest-camera__caption {display:none}
+.invitation-page .guest-photo-copy {font-size:15px;letter-spacing:-.04em;color:var(--muted);margin:19px 0 0;line-height:2}
+.invitation-page .guest-photo-button {margin-top:29px}
+.invitation-page .closing {text-align:center;background:white;color:var(--ink);padding:0 0 max(25px,env(safe-area-inset-bottom))}
+.closing-image {display:block;border:none;padding:0;background:transparent;cursor:zoom-in;width:100%}
+.closing-image img {width:100%;height:auto;aspect-ratio:4/4.5;object-fit:cover;object-position:50% 58%}
+.invitation-page .closing__script {margin:48px 0 16px;color:var(--wine);font:italic 400 41px/1 var(--english);letter-spacing:-.045em}
+.invitation-page .closing__message {font-size:15px;line-height:2;letter-spacing:-.025em;margin:20px auto 30px;color:var(--ink)}
+.closing .button {width:84%;margin:auto}
+.closing .back-top {margin:16px auto 0;width:fit-content;min-height:44px;display:flex;align-items:center;gap:7px;color:var(--muted);font:12px var(--sans)}
+@media(max-width:350px){
+  .invitation-nav {gap:5vw;font-size:12px}
+  .place>div {font-size:12px;gap:3px}
+  .invitation-page .date-section {margin:0 5%;padding-inline:3%}
+  .invitation-page .date-full {font-size:15px}
+  .invitation-page .guest-photo-copy {font-size:14px}
 }
-[data-design=letter] .button {
-  min-height: 49px; font-size: 13.5px; letter-spacing: .02em;
-  color: white; background: var(--wine); border-color: var(--wine);
-}
-[data-design=letter] .button--outline {
-  background: #fff; border-color: #cbbebb; color: var(--ink);
-}
-[data-design=letter] .button:hover {background: #873740}
-[data-design=letter] .button--outline:hover {background: #faf7f6; border-color: var(--wine); color: var(--wine)}
-[data-design=letter] .section .button:not(.map-links .button),
-[data-design=letter] .closing .button {max-width: 290px; margin-inline: auto}
-[data-design=letter] .section.invitation-section {padding: 77px 5% 84px}
-[data-design=letter] .letter-flower {
-  background: var(--wine); margin-top: 23px;
-  width: 24px; height: 21px;
-  -webkit-mask-image: url("art/heart.svg"); mask-image: url("art/heart.svg");
-}
-[data-design=letter] .invitation-copy {margin-top: 32px; font-size: clamp(14px, 4vw, 17px); letter-spacing: -.03em; line-height: 2.25;}
-[data-design=letter] .signature {margin-top: 34px}
-[data-design=letter] .written-signature {width: min(65%, 171px); color: var(--ink)}
-/* The cover stamps open the original. Keep previous photo links reachable. */
-[data-design=letter] .moments-section:not(:target) {display: none}
-[data-design=letter] .ceremony-heading h2,
-[data-design=letter] .location-section > h2,
-[data-design=letter] .calendar {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
-}
-[data-design=letter] .date-lockup {display: none}
-[data-design=letter] .calendar-print {
-  width: min(96%, 317px); aspect-ratio: 209.5 / 202; margin: 45px auto 36px;
-}
-[data-design=letter] .date-full {font: 500 clamp(15px, 4.2vw, 18px)/1.95 var(--serif); letter-spacing: -.03em; margin: 0}
-[data-design=letter] .countdown {font: 13px/1.6 var(--serif); margin: 22px 0 27px; color: var(--muted)}
-[data-design=letter] .countdown strong {font: 18px/1 var(--type); color: var(--wine); vertical-align: -.05em}
-[data-design=letter] .printed-map {width: 100%; max-width: 372px; aspect-ratio: 276/184; margin: 37px auto 32px}
-[data-design=letter] .venue-card {padding:0; margin:0 0 14px; border:0; background:none}
-[data-design=letter] .venue-mark {display: none}
-[data-design=letter] .venue-card h3 {font-size: 18px; letter-spacing: -.02em; font-weight: 600}
-.venue-card h3 small {font-size: .84em; margin-left: .2em; font-weight: 400}
-[data-design=letter] #venue-address {font: 14px/1.5 var(--sans); color: var(--muted); margin-top: 12px}
-[data-design=letter] #copy-address {color: var(--wine); padding: 6px; font: 12px var(--sans)}
-[data-design=letter] .map-links .button {justify-content:center; font-size:13px}
-[data-design=letter] .directions {
-  display:grid;
-  grid-template-columns: max-content 1fr;
-  gap: 20px clamp(15px,5vw,25px);
-  text-align:left; margin: 38px 0 0;
-  font: 400 clamp(13px,3.55vw,15px)/1.85 var(--sans);
-  letter-spacing: -.028em;
-}
-.directions dt {font-weight:500; color:var(--wine)}
-.directions dd {margin:0}
-.directions dd span {display: inline-block}
-[data-design=letter] .guest-camera {
-  color: var(--wine); background: transparent; border: 0; outline: 0;
-  transform: none; padding: 0; width: 82px; margin: 31px auto;
-}
-[data-design=letter] .guest-camera svg {width: 100%; height:auto; margin: 0; stroke-width: 1.65}
-[data-design=letter] .guest-camera__caption {display: none}
-[data-design=letter] .guest-photo-copy {
-  line-height: 2.05; font-size: clamp(13px, 3.68vw, 15px);
-  letter-spacing: -.04em; color:var(--ink); margin: 0;
-}
-[data-design=letter] .guest-photo-copy + .guest-photo-copy {margin-top:13px}
-[data-design=letter] .guest-photo-button {margin-top:35px}
-[data-design=letter] .guest-upload-dialog {background: #fff; color: var(--ink)}
-[data-design=letter] .guest-upload-dialog .button {border-color: var(--wine)}
-[data-design=letter] .closing {
-  position:relative; padding: 76px 8% 8px; background: #fff; color:var(--ink);
-  display:flex; flex-direction:column; align-items:center;
-}
-[data-design=letter] .closing__names, [data-design=letter] .closing__script {display:none}
-[data-design=letter] .closing__message {font-size: 15px; line-height: 2; letter-spacing: -.02em; color: var(--ink); margin-bottom: 0}
-[data-design=letter] .closing-signature {width: 215px; height:auto; order: 2; margin: 32px auto 0}
-[data-design=letter] .closing__date {order: 3; margin: 15px 0 35px; color:var(--ink); font: 11px var(--type); letter-spacing:.1em}
-[data-design=letter] .closing .button {order: 4}
-[data-design=letter] .back-top {order: 5; margin-top:16px; font-size:12px}
-[data-design=letter] .design-archive {border-top: 1px solid #f3eeee; padding-block: 5px 12px}
-@media(min-width:600px) {
-  [data-design=letter] body {padding: 12px 0 40px; background:#f6f5f4}
-  [data-design=letter] .invitation-page {box-shadow: 0 10px 25px #534a470a}
-  [data-design=letter] .invitation-nav {padding-inline: 12px}
-}
-@media print {
-  .invitation-nav, .design-archive, .cover-next {display: none}
-}
+@media print {.invitation-nav,.album-rail,.cover-next {display:none}}

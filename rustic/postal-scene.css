@@ -46,45 +46,35 @@
   background: #f5eee6;
 }
 .stamp-photo {
-  position: absolute;
-  left: var(--cx,50%);
-  top: var(--cy,50%);
-  transform: translate(-50%,-50%) rotate(var(--angle,0deg));
-  width: var(--zoom,180%);
-  height: auto;
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--focus, 50%);
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--across, 50%) var(--focus, 50%);
 }
-.stamp-photo:not([src$="/our-moment.jpg"]) {
-  inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none;
-}
-.silver .stamp-photo { filter: grayscale(1) contrast(.95) }
+.terrace {--zoom: 1.06; --focus: 59%}
+.doorway {--zoom: 1.24; --focus: 56%}
+.bloom {--zoom: 1.98; --focus: 42%}
+.garden {--zoom: 1.51; --focus: 29%}
+.dance {--zoom: 1.58; --focus: 60%}
 button.postage {cursor: zoom-in}
 @media(hover:hover) and (pointer:fine) {
   button.postage:hover .stamp-paper {transform: translateY(-3px)}
 }
 button.postage:active .stamp-paper {transform: scale(.97)}
-/* Photo crops in the four windows. */
-.spring {--tilt: -3.2deg; --delay: 20ms; --x: 51%; --y: 8%; --turn: -19deg}
-.portrait-groom {--tilt: 1.85deg; --delay: 175ms; --x: 4%; --y: 22%; --turn: 12deg;
-  --zoom: 335%; --angle: 180deg; --cx: 96%; --cy: 91.5%}
-.portrait-bride {--tilt: -3.4deg; --delay: 100ms; --x: -32%; --y: 22%; --turn: 20deg;
-  --zoom: 350%; --angle: 180deg; --cx: -8%; --cy: 95.5%}
-.hands {--tilt: 3.2deg; --delay: 295ms; --x: 30%; --y: -25%; --turn: 14deg;
-  --zoom: 357%; --cx: 66%; --cy: 98%}
+/* Keep the stamp angles independent of which picture occupies each cell. */
+.slot-1 {--tilt: -3.2deg; --delay: 20ms; --x: 51%; --y: 8%; --turn: -19deg}
+.slot-2 {--tilt: 1.85deg; --delay: 175ms; --x: 4%; --y: 22%; --turn: 12deg}
+.slot-3 {--tilt: -3.4deg; --delay: 100ms; --x: -32%; --y: 22%; --turn: 20deg}
+.slot-4 {--tilt: 3.2deg; --delay: 295ms; --x: 30%; --y: -25%; --turn: 14deg}
 .wedding-date {--tilt: -2.6deg; --delay: 725ms; --x: 7%; --y: -10%; --turn: -12deg;
   --lift: 1.19; --press: .94; --duration: 405ms; z-index: 1}
-.couple {--tilt: 3.6deg; --delay: 380ms; --x: -32%; --y: -16%; --turn: -15deg;
-  --zoom: 183%; --cx: 50%; --cy: 50%}
+.slot-6 {--tilt: 3.6deg; --delay: 380ms; --x: -32%; --y: -16%; --turn: -15deg}
 .keepsake .stamp-window {
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   container-type: inline-size;
 }
-.spring .stamp-window {color:var(--wine);background:#f4eee6; gap:3%}
-.spring .stamp-window::before {
-  content:""; position:absolute; inset:4%; border:.6px solid #b58f7e;
-}
-.stem {width:72%; height:68%;object-fit:contain}
-.city { text-transform: uppercase; font: 9px/1.2 var(--type); font-size:11cqw; letter-spacing:.18em; padding-left:.18em; }
 .wedding-date .stamp-window {background:#883740; color:#fffaf0; gap:6%}
 .date-label {font:10px/1 var(--type);font-size:12.5cqw;text-transform:uppercase;letter-spacing:.16em;padding-left:.16em}
 .stamp-day {
@@ -114,20 +104,118 @@ button.postage:active .stamp-paper {transform: scale(.97)}
 }
 
 
-/* The capture is a loose gathering of stamps. Each takes a different route
-   to its cell, then the wedding date lands with a short press. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  [data-stamps] .postage {
-    --loose: translate(var(--x),var(--y)) rotate(var(--turn)) scale(var(--lift,1.055));
-    --rest: translate(0,0) rotate(var(--tilt)) scale(1);
-    transform: var(--loose);
-  }
-  [data-stamps=landing] .postage {
-    animation: settle-stamp var(--duration,610ms) var(--delay) both;
-  }
-  @keyframes settle-stamp {
-    0% {transform:var(--loose); animation-timing-function:cubic-bezier(.35,0,.15,1)}
-    70% {transform:translate(0,1px) rotate(var(--tilt)) scale(var(--press,.975)); animation-timing-function:cubic-bezier(.22,.72,.25,1)}
-    100% {transform:var(--rest)}
-  }
+/* The same photos work as a swipable stack and a sheet of five stamps. */
+.stamp-album {
+  width:100%;
+  overflow:hidden;
+  --print-width:min(65vw,303px);
+  --print-width:min(65vw,303px,31.5svh);
+  --deck-height:calc(var(--print-width) * 1.3 + 32px);
 }
+.stamp-sheet[data-view] {
+  --space: min(4vw,18px);
+  width: 100%;
+  margin:auto;
+  height:var(--deck-height);
+  padding:0;
+  position:relative;
+  display:block;
+  touch-action: pan-y pinch-zoom;
+}
+.stamp-sheet[data-view] .postage {
+  display:block; position:absolute; top:50%; left:50%;
+  width:var(--print-width);
+  touch-action:pan-y pinch-zoom;
+  transform:translate(-50%,-50%) translateX(var(--left,0%)) translateY(var(--down,0%)) rotate(var(--tilt)) scale(var(--scale,1));
+  filter:drop-shadow(0 .6px .9px #4d322340) drop-shadow(0 7px 8px #5536281f);
+}
+.stamp-sheet.is-live .postage {
+  transition: transform .56s cubic-bezier(.21,.78,.22,1), width .56s cubic-bezier(.21,.78,.22,1), opacity .3s ease;
+}
+.stamp-sheet.is-live .stamp-window {transition: inset .5s ease}
+.stamp-sheet.is-live .stamp-photo {
+  transition:transform .56s cubic-bezier(.21,.78,.22,1), transform-origin .56s ease, object-position .56s ease;
+}
+.stamp-sheet[data-view=fan] .postage {
+  --left:0%;--down:0%;--tilt:-1.75deg;
+  --scale:1;
+  z-index:4;
+  transform: translate(-50%,-50%) translateX(calc(var(--left) + var(--drag,0px))) translateY(var(--down)) rotate(var(--tilt)) scale(var(--scale));
+}
+.stamp-sheet[data-view=fan] :is([data-rank="-1"],[data-rank="1"]) {
+  --down:4%;--scale:.87; z-index:2; cursor:pointer;
+}
+.stamp-sheet[data-view=fan] [data-rank="-1"] {--left:-93%; --tilt:-11deg}
+.stamp-sheet[data-view=fan] [data-rank="1"] {--left:93%; --tilt:10deg}
+.stamp-sheet[data-view=fan] :is([data-rank="2"],[data-rank="-2"],.wedding-date) {
+  z-index:0; --scale:.7; opacity:0; --down:5%; pointer-events:none;
+}
+.stamp-sheet[data-view=fan] [data-rank="-2"] {--left:-161%;--tilt:-17deg}
+.stamp-sheet[data-view=fan] [data-rank="2"] {--left:161%;--tilt:17deg}
+.stamp-sheet[data-view=fan] .wedding-date {--scale:.2;--down:20%;--tilt:-15deg}
+.stamp-sheet[data-view=fan] .stamp-paper {
+  -webkit-mask-image:url('art/large-stamp.svg');
+  mask-image:url('art/large-stamp.svg');
+  background:white;
+}
+.stamp-sheet[data-view=fan] .stamp-window {inset:3.7% 4.8%}
+.stamp-sheet[data-view=fan] .stamp-photo {--zoom:1; --focus:50%}
+.stamp-sheet[data-view=fan] .garden .stamp-photo {--focus:30%}
+.stamp-sheet[data-view=fan] .dance .stamp-photo {--focus:63%}
+.stamp-sheet[data-view=fan] .doorway .stamp-photo {--focus:70%}
+.stamp-sheet[data-view=grid] .postage {
+  width:min(25.8vw,121px,calc((var(--deck-height) - 40px) * .36));
+}
+.stamp-sheet[data-view=grid] :is(.slot-1,.slot-2,.slot-3) {--down:-56%}
+.stamp-sheet[data-view=grid] :is(.slot-4,.slot-6,.wedding-date) {--down:56%}
+.stamp-sheet[data-view=grid] :is(.slot-1,.slot-4) {--left:-117%}
+.stamp-sheet[data-view=grid] :is(.slot-3,.slot-6) {--left:117%}
+.stamp-sheet.is-live .wedding-date {transition:opacity .16s ease}
+.stamp-sheet[data-view=grid] .wedding-date {animation:date-press .43s .33s both}
+.stamp-sheet.is-dragging .postage {transition:none}
+@keyframes date-press {
+  0% {opacity:0; transform:translate(-50%,-50%) translateY(56%) rotate(-13deg) scale(1.25)}
+  64% {opacity:1;transform:translate(-50%,-50%) translateY(56%) rotate(-2.6deg) scale(.94)}
+  100% {opacity:1;transform:translate(-50%,-50%) translateY(56%) rotate(-2.6deg) scale(1)}
+}
+.album-rail {
+  width:min(87%,400px);
+  display:flex;
+  min-height:44px;
+  justify-content:space-between;
+  align-items:center;
+  margin:auto;
+  color:var(--wine);
+}
+.album-rail button {
+  display:flex; align-items:center;gap:7px;justify-content:center;min-width:44px;
+  background:transparent; border:0; padding:0; min-height:44px; font:12px var(--sans);
+}
+#all-stamps {padding-inline:6px}
+#all-stamps svg {width:15px; height:15px}
+#all-stamps[aria-pressed=true] svg {fill:var(--wine)}
+.album-paging {display:flex; align-items:center;margin-right:-8px}
+.album-paging svg {height:14px;width:14px;stroke-width:1.65}
+#stamp-position {font:12px/1.3 'Georgia',serif; min-width:52px;letter-spacing:.13em}
+.stamp-album:has([data-view=grid]) .album-paging {visibility:hidden}
+@media(prefers-reduced-motion:no-preference) {
+  .stamp-sheet.is-arriving .postage[data-rank="0"] {animation:press-main .78s cubic-bezier(.18,.7,.22,1) both}
+  .stamp-sheet.is-arriving .postage:is([data-rank="1"],[data-rank="-1"]) {animation:fan-out .97s .09s cubic-bezier(.2,.72,.21,1) both}
+}
+@keyframes press-main {
+  0% {transform:translate(-50%,-42%) rotate(-8deg) scale(1.035)}
+  70% {transform:translate(-50%,-50%) rotate(-1deg) scale(.982)}
+}
+@keyframes fan-out {
+  0% {transform:translate(-50%,-50%) rotate(0deg) scale(.88)}
+}
+@media(max-height:740px) {
+  .stamp-album {--print-width:min(62vw,31vh);--print-width:min(62vw,31svh)}
+}
+@media(max-height:610px) {
+  .stamp-album {--print-width:min(57vw,30vh);--print-width:min(57vw,30svh);--deck-height:calc(var(--print-width) * 1.3 + 24px)}
+  .album-rail button {min-height:40px}
+}
+@media(orientation:landscape) and (max-height:500px) {.stamp-album {--print-width:200px}}
+
+.stamp-sheet[data-view] + .album-rail[hidden] {display:flex!important;visibility:hidden}
