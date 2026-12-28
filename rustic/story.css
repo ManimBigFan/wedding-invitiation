@@ -1,0 +1,537 @@
+/* Each story has a separate sheet. Only the sheet moves, never its scroll anchor. */
+.invitation-page .invitation-section.story-section {
+  --story-ink:#44322d;
+  --story-wine:#6a2231;
+  padding:clamp(42px,13%,68px) 0 20px;
+  color:var(--story-ink);
+  container-type:inline-size;
+}
+.story-book {
+  position:relative;
+  isolation:isolate;
+  margin-inline:5.5%;
+}
+.story-card {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  width:100%;
+  aspect-ratio:1 / 1;
+  padding:8% 7.3% 8.5%;
+  gap:1em;
+  background:linear-gradient(125deg,#faf7f1 0%,#faf5ee 60%,#f9f2ea 100%);
+  box-shadow:0 1px 2px #54252b1a,0 5px 14px #54252b0b;
+}
+.story-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:url("art/cotton.svg") center/320px 480px;
+  opacity:.038;
+  mix-blend-mode:multiply;
+}
+.story-book #story-title {
+  width:49%;
+  margin:0 auto 10%;
+  mix-blend-mode:multiply;
+}
+#story-title img {width:100%; transform:rotate(-5deg)}
+.story-page {text-align:left; scroll-margin-top:16px; display:flow-root}
+.story-page:nth-child(even) {text-align:right}
+.story-page + .story-page {margin-top:8%}
+#moments-title img {
+  margin-inline:auto;
+  width:45.18%;
+  transform:rotate(-5deg);
+  mix-blend-mode:multiply;
+}
+#moments-title img[src="art/our-moments.svg"] {width:51.55%}
+.stamp-gallery .gallery-title {margin-bottom:6%}
+.story-heading {
+  display:flex;
+  align-items:center;
+  gap:7%;
+  min-height:32cqw;
+}
+.story-page:nth-child(even) .story-heading {flex-direction:row-reverse}
+.story-print {
+  position:relative;
+  flex:0 0 41%;
+  aspect-ratio:1;
+  filter:drop-shadow(.3px .7px .5px #43251c33) drop-shadow(1px 2px 4px #43251c11);
+}
+.story-childhood {aspect-ratio:auto;filter:none}
+.story-childhood svg {display:block;width:85%;height:auto;margin-inline:auto;stroke:none;pointer-events:none}
+.story-crop {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:#f8f4ec;
+}
+.story-crop,
+.anniversary-prints figure::before,
+.anniversary-prints figure > div {
+  -webkit-mask:url("art/story-cut.svg") center/100% 100% no-repeat;
+  mask:url("art/story-cut.svg") center/100% 100% no-repeat;
+}
+.story-crop img {
+  position:absolute;
+  max-width:none;
+  width:var(--size,100%);
+  height:auto;
+  left:var(--x,0);
+  top:var(--y,0);
+  -webkit-user-drag:none;
+}
+.story-page h3 {
+  font:500 clamp(17px,5.07cqw,24px)/1.5 var(--serif);
+  letter-spacing:-.052em;
+  color:var(--story-wine);
+  text-wrap:balance;
+}
+.story-page h3 span {
+  display:block;
+  font:500 clamp(10px,2.72cqw,12px)/1.4 "Helvetica Neue",Arial,var(--sans);
+  color:#754e46;
+  text-transform:uppercase;
+  letter-spacing:.17em;
+  margin-bottom:.76em;
+  white-space:nowrap;
+}
+.story-page:nth-child(even) h3 span {margin-right:-.17em}
+.story-heading,.story-copy {flex-shrink:0}
+.story-page p {
+  font:400 clamp(13px,3.95cqw,18px)/1.88 var(--serif);
+  letter-spacing:-.042em;
+  color:var(--story-ink);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.story-closing {display:inline-block}
+.story-page p+p {margin-top:.85em}
+.story-section ~ .stamp-gallery {padding-top:clamp(34px,10.5%,52px)}
+@container (max-width:355px) {
+  .story-card {padding-inline:6.5%}
+  .story-page h3 span {letter-spacing:.13em}
+  .story-heading {gap:5%}
+  .story-page h3 {font-size:16px}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .story-page.approaching:not(:focus-within) .story-card {opacity:0}
+  .story-page.rising .story-card {
+    animation:story-rise 1.05s cubic-bezier(.23,.66,.22,1) var(--start,0ms) backwards;
+  }
+  .story-scraps .story-page.rising .story-copy {
+    animation:ink-rise .8s cubic-bezier(.22,.7,.24,1) calc(var(--start,0ms) + 145ms) backwards;
+  }
+  @keyframes story-rise {
+    from {translate:0 clamp(74px,11.2vh,99px);opacity:0}
+    50% {opacity:1}
+    to {translate:0 0;opacity:1}
+  }
+  @keyframes ink-rise {
+    from {translate:0 26px;opacity:0}
+    to {translate:0 0;opacity:1}
+  }
+}
+@media print {
+  .story-page {break-inside:avoid}
+}
+
+/* Folded letters and loose prints, opt-in via ?story=notes. */
+@font-face {
+  font-family:"Fifth Spring Notes";
+  src:url("fonts/fifth-spring-notes.woff?v=3") format("woff");
+  font-display:swap;
+}
+.story-notes {
+  margin-inline:-1%;
+  padding-block:3% 2%;
+}
+.story-notes .story-page + .story-page {margin-top:16%}
+.story-notes .story-card {
+  display:block;
+  aspect-ratio:auto;
+  background:none;
+  box-shadow:none;
+  padding:0;
+}
+.story-notes .story-card::before {content:none}
+.story-notes .story-heading {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  isolation:isolate;
+  width:68%;
+  min-height:69cqw;
+  padding:7.5% 8% 8% 5%;
+  gap:4cqw;
+  background:
+    linear-gradient(91deg,transparent 41%,#8353370b 47%,#73432313 49.6%,#fffefa70 50.4%,transparent 56%),
+    linear-gradient(179deg,transparent 45%,#fffef95c 49.7%,#97766110 50.3%,transparent 55%),
+    linear-gradient(115deg,#fcf8ef,#faf5ee 57%,#f5ede2);
+  box-shadow:0 1px 1px #5335252b,0 4px 10px #5a322410;
+}
+.story-notes .story-page:nth-child(even) .story-heading {
+  flex-direction:column;
+  align-items:flex-end;
+  margin-left:auto;
+  padding-inline:8% 5%;
+}
+.story-notes .story-heading::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:url('art/cotton.svg') center/290px 435px;
+  mix-blend-mode:multiply;
+  opacity:.045;
+}
+.story-notes .story-page h3 {font-size:clamp(16px,4.65cqw,22px)}
+.story-notes .story-page h3 span {
+  margin-bottom:.47em;
+  font-size:clamp(9px,2.5cqw,12px);
+}
+.story-notes .story-page p {
+  font:400 5.45cqw/1.42 "Fifth Spring Notes",var(--serif);
+  letter-spacing:0;
+  color:#392c29;
+}
+.story-notes .story-page p+p {margin-top:.67em}
+.story-copy .note-break {display:none}
+.story-notes .story-copy .note-break {display:inline}
+.story-notes .story-closing {display:inline}
+.story-notes .story-copy {width:100%}
+.story-notes .note-photos {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  right:1%;
+  width:37%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.story-notes .story-page:nth-child(even) .note-photos {right:auto;left:1%}
+.story-notes .story-print {
+  box-sizing:border-box;
+  width:100%;
+  flex:none;
+  filter:none;
+  aspect-ratio:1;
+  transform:rotate(4deg);
+}
+.story-notes .story-print:not(.story-childhood) {
+  background:#fffdf8;
+  padding:4.4%;
+  box-shadow:0 1px 2px #30190c45,1px 4px 9px #3825161c;
+}
+.story-notes .story-crop {
+  position:relative;
+  inset:auto;
+  width:100%;
+  aspect-ratio:1;
+  -webkit-mask:none;
+  mask:none;
+}
+.story-notes .story-childhood {
+  z-index:1;
+  width:83%;
+  aspect-ratio:auto;
+  transform:translate(-7%,3%) rotate(2deg);
+}
+.story-notes .story-childhood svg {width:100%}
+.story-notes .note-extra {
+  margin-top:-5%;
+  transform:translateX(-3%) rotate(-4deg);
+  aspect-ratio: .94;
+}
+.story-notes .note-extra img {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover;
+  object-position:50% 30%;
+  clip-path:inset(4%);
+}
+.story-notes .story-page:nth-child(even) .story-print:first-child {
+  transform:translateX(4%) rotate(-5deg);
+}
+.story-notes .story-page:nth-child(even) .note-extra {
+  margin-top:2%;
+  transform:translateX(-3%) rotate(4deg);
+}
+.story-notes .story-page:nth-child(even) .note-extra img {object-position:50% 5%}
+.story-notes .story-page:nth-child(n+3) .story-heading {min-height:62cqw}
+.story-notes .story-page:nth-child(n+3) .note-photos {width:40%;right:-1%}
+
+
+/* Fifth Spring Hand, extended from Nanum Handwriting Dahaeng. */
+@font-face {
+  font-family:"Dahaeng";
+  src:url("fonts/fifth-spring-hand.woff?v=7") format("woff");
+  font-display:swap;
+}
+/* Rose ivory runs just to the end of the scrapbook. */
+.invitation-page .invitation-section.story-scraps {
+  --scrap-stock:#fffdf6;
+  --torn-paper:#fffdf9;
+  background-color:var(--story-paper,#f4e6e0);
+  padding-bottom:15%;
+}
+[data-story-paper=ivory] .story-scraps {--story-paper:#faf5ec}
+.story-scraps::before {
+  background:url("art/cotton.svg") center / 360px 540px;
+  opacity:.095;
+}
+.story-scraps .story-book #story-title {
+  mix-blend-mode:normal;
+  margin-bottom:9%;
+}
+.story-scraps .story-page {text-align:left}
+.story-scraps .story-page + .story-page {margin-top:11.5%}
+.story-scraps .story-card {
+  display:block;
+  padding:0;
+  aspect-ratio:auto;
+  background:none;
+  box-shadow:none;
+}
+.story-scraps .story-card::before {content:none}
+.portrait-pair {
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.portrait-print {
+  position:relative;
+  flex:none;
+  width:46%;
+  aspect-ratio:.83;
+}
+.portrait-print--school {
+  --edge:url("art/tear-school.svg");
+  --backing:url("art/trim-school.svg");
+  transform:rotate(-4deg);
+}
+.portrait-print--garden {
+  --edge:url("art/tear-garden.svg?v=2");
+  --backing:url("art/trim-garden.svg?v=2");
+  margin-left:-9%;
+  transform:rotate(3deg);
+}
+.portrait-print--garden .paper-portrait {
+  filter:brightness(1.105) saturate(.86) hue-rotate(-5deg);
+}
+.paper-portrait {
+  display:block;
+  width:100%;
+  height:100%;
+  stroke:none;
+  pointer-events:none;
+}
+.portrait-pair .portrait-print {
+  filter:var(--paper-lift);
+}
+.paper-cut::before,.scrap-heart::after {
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.paper-cut::before,.paper-cut > :is(.story-crop,.paper-portrait),.scrap-heart::after {
+  -webkit-mask:var(--edge) center / 100% 100% no-repeat;
+  mask:var(--edge) center / 100% 100% no-repeat;
+}
+.paper-cut::before {
+  background:var(--torn-paper);
+  -webkit-mask-image:var(--backing,var(--edge));
+  mask-image:var(--backing,var(--edge));
+}
+.paper-cut > :is(.story-crop,.paper-portrait) {
+  transform:var(--torn-offset);
+}
+.story-scraps .story-copy {
+  position:relative;
+  z-index:1;
+  margin:-12% 0 0 5%;
+  transform:rotate(-1.15deg);
+}
+.story-scraps .story-copy :is(h3,p) {
+  font:400 var(--size-hand,5.68cqw)/7.65cqw var(--hand,"Dahaeng"),"Fifth Spring Notes",var(--serif);
+  letter-spacing:0;
+  color:#392c28;
+}
+.story-scraps .story-copy h3,
+.story-scraps .paper-ink {
+  background:var(--scrap-stock);
+  padding:.55cqw 2cqw .75cqw;
+  box-shadow:0 1px 1px #1e0d0b21;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.story-scraps .story-copy h3 {
+  font-size:calc(var(--size-hand,5.68cqw) * 1.16);
+  color:var(--story-wine);
+  line-height:8.2cqw;
+  padding:.45cqw 2.25cqw .8cqw;
+  width:fit-content;
+  transform:rotate(-1.65deg);
+  margin:0 0 2.55cqw -.1em;
+}
+.story-scraps .story-copy h3 span {display:none}
+.story-scraps .story-page p+p {margin-top:2.45cqw;transform:rotate(.85deg)}
+
+/* One spread of small keepsake prints before the wedding album. */
+.story-scraps .anniversary-page .story-copy {margin:0 0 0 5%}
+.story-scraps .anniversary-page h3 {transform:rotate(.35deg);margin-bottom:0}
+.anniversary-prints {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:3.9cqw 3.6cqw;
+  margin:7cqw 2.5% 7.4cqw;
+}
+.anniversary-prints figure {
+  position:relative;
+  transform:rotate(-2.7deg);
+  filter:drop-shadow(0 .22cqw .32cqw #563b331a);
+}
+/* A second, offset tear exposes small flecks of paper at the edge. */
+.anniversary-prints figure::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--torn-paper);
+  transform:translateY(.24cqw) rotate(var(--paper-turn,90deg));
+}
+.anniversary-prints figure:nth-child(2) {
+  --paper-turn:180deg;
+  transform:translateY(2%) rotate(2.1deg);
+}
+.anniversary-prints figure:nth-child(3) {
+  --paper-turn:270deg;
+  transform:rotate(1.8deg);
+}
+.anniversary-prints figure:nth-child(4) {
+  transform:translateY(1%) rotate(-2.25deg);
+}
+.anniversary-prints figure > div {position:relative;aspect-ratio:1;overflow:hidden}
+.anniversary-prints figure > div img {width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.anniversary-prints figure:nth-child(2) > div img {transform:none}
+.anniversary-prints figure:nth-child(3) > div img {
+  object-position:50% 65%;
+  transform-origin:58% 50%;
+  transform:scale(1.65);
+}
+.anniversary-prints figcaption {
+  position:absolute;
+  z-index:1;
+  width:39.2%;
+  left:-8%;
+  bottom:-6.35%;
+  pointer-events:none;
+}
+.anniversary-prints figure:nth-child(even) figcaption {left:auto;right:-8%}
+.anniversary-prints figcaption img {display:block;width:100%;height:auto}
+.story-scraps .scrap-heart {
+  --edge:url("art/tear-heart.svg");
+  position:absolute;
+  aspect-ratio:1;
+  filter:drop-shadow(.3px .8px .55px #69313742) drop-shadow(.6px 1.8px 1.6px #6f27351a);
+}
+.scrap-heart::before {
+  inset:-4.5%;
+  background:#fff;
+}
+.scrap-heart::after {
+  inset:max(1.6px,7.7%);
+  background:var(--claret-paper);
+  background-size:250% auto;
+  transform:translate(-.15px,-.25px);
+}
+.portrait-pair .heart-left {left:3%;top:14%;width:9.5%;transform:rotate(-21deg)}
+.portrait-pair .heart-small {left:10%;top:27%;width:5.8%;transform:rotate(12deg)}
+.portrait-pair .heart-right {right:3.8%;top:10%;width:9.5%;transform:rotate(15deg)}
+
+/* Alternate the cutouts by exactly half a cycle, including their paper edges. */
+.portrait-toggle {display:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .portrait-toggle {
+    display:block;
+    position:absolute;
+    inset:5% 10% 8%;
+    background:transparent;
+    border:0;
+    cursor:pointer;
+  }
+  .portrait-pair {--step:620ms}
+  .portrait-pair .portrait-print--school {--toward:1}
+  .portrait-pair .portrait-print--garden {--toward:-1}
+  .portrait-pair :is(.portrait-print--garden,.heart-right) {--beat:var(--step)}
+  .portrait-pair .heart-small {--beat:100ms}
+  .portrait-pair.is-bouncing :is(.portrait-print,.scrap-heart) {
+    animation:paper-hop calc(2 * var(--step)) ease-in-out var(--beat,0ms) infinite;
+  }
+  .portrait-pair.is-bouncing .scrap-heart {animation-name:paper-beat}
+  /* Ease out on takeoff, accelerate into the landing, then settle. */
+  @keyframes paper-hop {
+    0%,68%,100% {translate:0 0;rotate:0deg}
+    9% {translate:0 .65%;rotate:calc(-1deg * var(--toward));animation-timing-function:ease-out}
+    28% {translate:calc(1.6% * var(--toward)) -4.8%;rotate:calc(5deg * var(--toward));animation-timing-function:ease-in}
+    47% {translate:0 .65%;rotate:calc(1deg * var(--toward))}
+    56% {translate:0 -.65%;rotate:calc(-.7deg * var(--toward))}
+  }
+  @keyframes paper-beat {
+    0%,9%,53%,100% {scale:1;translate:0 0}
+    28% {scale:1.12;translate:0 -10%}
+  }
+}
+
+/* Pair the two paper hearts above the point where the portraits meet. */
+.portrait-pair .heart-middle,
+.portrait-pair[data-move="4"] :is(.heart-left,.heart-right) {display:none}
+.portrait-pair[data-move="4"] .heart-small {
+  left:44.4%;
+  top:-2%;
+  width:4.6%;
+  transform:rotate(-13deg);
+}
+.portrait-pair[data-move="4"] .heart-middle {
+  display:block;
+  left:49.5%;
+  top:-10%;
+  width:7.2%;
+  transform:rotate(11deg);
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .portrait-pair[data-move="4"] {--meeting-cycle:2.5s}
+  .portrait-pair.is-bouncing[data-move="4"] .portrait-print {
+    animation:meet-in-middle var(--meeting-cycle) ease-in-out infinite;
+  }
+  .portrait-pair.is-bouncing[data-move="4"] :is(.heart-small,.heart-middle) {
+    transform-origin:50% 80%;
+    animation:heart-pop var(--meeting-cycle) ease-in-out infinite both;
+  }
+  .portrait-pair.is-bouncing[data-move="4"] .heart-middle {
+    animation-delay:calc(var(--meeting-cycle) * .08);
+  }
+  @keyframes meet-in-middle {
+    0%,87%,100% {translate:0 0;rotate:0deg}
+    12% {translate:calc(-1% * var(--toward)) 0;rotate:calc(-2deg * var(--toward))}
+    34%,54% {translate:calc(10% * var(--toward)) -1%;rotate:calc(14deg * var(--toward))}
+    42% {translate:calc(9% * var(--toward)) -.5%;rotate:calc(12deg * var(--toward))}
+    79% {translate:0 0;rotate:calc(-1.3deg * var(--toward))}
+  }
+  @keyframes heart-pop {
+    0%,21% {opacity:0;scale:.35;animation-timing-function:ease-out}
+    27.5% {opacity:1;scale:1.09}
+    32%,54% {opacity:1;scale:1}
+    66%,100% {opacity:0;scale:.88}
+  }
+}

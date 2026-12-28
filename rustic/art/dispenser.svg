@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 480" width="240" height="480">
+  <defs>
+    <!-- A folded, brushed-metal recess with narrow polished edges. -->
+    <linearGradient id="edge" x1="0" x2=".25" y2="1">
+      <stop stop-color="#ffeada"/><stop offset=".08" stop-color="#aa8a74"/>
+      <stop offset=".2" stop-color="#594132"/><stop offset=".4" stop-color="#271912"/>
+      <stop offset=".52" stop-color="#d1b89d"/><stop offset=".55" stop-color="#fff1cc"/>
+      <stop offset=".68" stop-color="#6d4734"/><stop offset=".91" stop-color="#2b1915"/>
+      <stop offset="1" stop-color="#bb8a66"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".065" x2=".87" y2=".9">
+      <stop stop-color="#4a281f"/><stop offset=".08" stop-color="#8c6957"/>
+      <stop offset=".145" stop-color="#cfaa8a"/><stop offset=".23" stop-color="#765342"/>
+      <stop offset=".41" stop-color="#352018"/><stop offset=".47" stop-color="#2b1711"/>
+      <stop offset=".535" stop-color="#86614c"/><stop offset=".63" stop-color="#e5cbb2"/>
+      <stop offset=".7" stop-color="#b4886b"/><stop offset=".87" stop-color="#4f3226"/>
+      <stop offset="1" stop-color="#261812"/>
+    </linearGradient>
+    <linearGradient id="sides">
+      <stop stop-color="#23110d"/><stop offset=".012" stop-color="#835a46"/>
+      <stop offset=".028" stop-color="#d7ab8f" stop-opacity=".07"/>
+      <stop offset=".96" stop-color="#cba984" stop-opacity=".05"/>
+      <stop offset=".983" stop-color="#e6c09b"/><stop offset=".993" stop-color="#533623"/>
+      <stop offset="1" stop-color="#1a0b08"/>
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="#b5805f"/><stop offset=".14" stop-color="#e8cdb8"/>
+      <stop offset=".25" stop-color="#fffdf2"/><stop offset=".34" stop-color="#c7a68d"/>
+      <stop offset=".64" stop-color="#795a42"/><stop offset=".82" stop-color="#bd9883"/>
+      <stop offset="1" stop-color="#fff1d9"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" x2="0" y2="1">
+      <stop stop-color="#110c08"/><stop offset=".08" stop-color="#261913"/>
+      <stop offset=".19" stop-color="#6a5141"/><stop offset=".37" stop-color="#a08873"/>
+      <stop offset=".64" stop-color="#806252"/><stop offset=".93" stop-color="#d8c4ab"/>
+      <stop offset=".966" stop-color="#e6d7c5"/><stop offset="1" stop-color="#b99c84"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" x2="0" y2="1">
+      <stop stop-color="#100907"/><stop offset=".03" stop-color="#2a1e16"/>
+      <stop offset=".11" stop-color="#635247"/><stop offset=".3" stop-color="#9b8776"/>
+      <stop offset=".6" stop-color="#bfac98"/><stop offset=".85" stop-color="#d3c1ae"/>
+      <stop offset=".97" stop-color="#decdbd"/><stop offset="1" stop-color="#f3e9dc"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" x2=".98" y2=".04">
+      <stop stop-color="#18100c" stop-opacity=".45"/>
+      <stop offset=".05" stop-color="#32251c" stop-opacity=".08"/>
+      <stop offset=".21" stop-color="#ffefda" stop-opacity=".23"/>
+      <stop offset=".4" stop-color="#fff2df" stop-opacity=".07"/>
+      <stop offset=".8" stop-color="#3a291e" stop-opacity=".14"/>
+      <stop offset=".95" stop-color="#251510" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#1e140e" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" x2="0" y2="1">
+      <stop stop-color="#fff7ea"/><stop offset=".13" stop-color="#f4e9d8"/>
+      <stop offset=".7" stop-color="#d5bba3"/><stop offset="1" stop-color="#aa8d76"/>
+    </linearGradient>
+    <linearGradient id="mouth" x1="0" x2="0" y2="1">
+      <stop stop-color="#0d0806"/><stop offset=".65" stop-color="#100b08"/>
+      <stop offset="1" stop-color="#37271a"/>
+    </linearGradient>
+    <filter id="brush" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".031 .88" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect x=".5" y=".5" width="239" height="479" rx="3.5" fill="url(#rim)" stroke="url(#edge)"/>
+  <rect x="1" y="1" width="238" height="478" rx="3" fill="url(#sides)"/>
+  <path d="M2 2H238" stroke="url(#shine)" stroke-width="1.3"/>
+  <path d="M3 478H237" stroke="#2c160f" opacity=".8"/>
+  <path d="M2.5 2.5L12.5 13M237.5 2.5L227.5 13M2.5 477.5L12.5 467M237.5 477.5L227.5 467" stroke="#372016" stroke-width=".7" opacity=".55"/>
+  <rect x="9.5" y="9.5" width="221" height="461" rx="5.5" fill="#2c1912" stroke="url(#shine)" stroke-width=".9"/>
+  <rect x="11.5" y="11.5" width="217" height="457" rx="4" fill="url(#wall)" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M12.5 13L25 34V452L12.5 466Z" fill="#30190e" opacity=".17"/>
+  <path d="M228 13L215 34V452L228 466Z" fill="#f7e4cf" opacity=".12"/>
+  <path d="M25 34H215V452H25Z" fill="url(#base)"/>
+  <path d="M25 34H215V452H25Z" fill="url(#reflection)"/>
+  <path d="M25 35V452L13 465M215 35V452L227 465" fill="none" stroke="#291912" stroke-opacity=".59" stroke-width="1"/>
+  <path d="M25 452H215L227 466Q227 467 224 467H16Q13 467 13 466Z" fill="url(#floor)"/>
+  <path d="M25 452H215L227 466H13Z" fill="url(#reflection)" opacity=".8"/>
+  <rect x="11.5" y="11.5" width="217" height="457" rx="4" fill="none" stroke="url(#shine)" stroke-width="1"/>
+  <rect x="2" y="2" width="236" height="476" rx="3" filter="url(#brush)" opacity=".18" style="mix-blend-mode:soft-light"/>
+
+  <!-- The top lip stays in front of the paper at y=30. -->
+  <path d="M13 13H227L215 36H25Z" fill="url(#mouth)"/>
+  <path d="M15 15H225V20H15Z" fill="#241912"/>
+  <path d="M27 23H213V38H27Z" fill="#090504"/>
+  <path d="M27 23H213M27 38H213" stroke="url(#shine)" stroke-width=".8" opacity=".55"/>
+  <path d="M25 38H215" stroke="#e3c7aa" stroke-width=".75" opacity=".36"/>
+  <path d="M14 13H226" stroke="#fff3dd" stroke-opacity=".36"/>
+</svg>

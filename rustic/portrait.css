@@ -1,0 +1,284 @@
+/* Vertical keepsakes. ?cover=booth retains the recessed dispenser. */
+.portrait-set {display:none}
+[data-cover=portrait][data-design=letter] {
+  --claret:#64202a;
+  --vellum:#fbefdc;
+}
+[data-cover=portrait] .post-cover :is(.cover-kicker,.dispenser) {display:none}
+[data-design=letter][data-cover=portrait].press-enabled .print-stage::after {content:none}
+[data-design=letter][data-cover=portrait] .print-stage {background:var(--claret)}
+[data-design=letter][data-cover=portrait] .post-cover::before {content:none}
+[data-design=letter][data-cover=portrait] .post-cover {
+  position:relative;
+  top:auto;
+  background:var(--claret) url("art/claret-paper.webp") center / cover no-repeat;
+  --ivory:var(--vellum);
+  gap:0;
+  justify-content:center;
+  padding:max(24px,env(safe-area-inset-top)) 0 max(6px,env(safe-area-inset-bottom));
+}
+[data-cover=portrait] .portrait-set {
+  order:-1;
+  position:relative;
+  width:100%;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+/* One coordinate system for all three prints, the satin and the seal.
+   100 units is one open stamp width. The full-size portrait is 174 × 240. */
+.stamp-column {
+  position:relative;
+  width:min(30%,14.65vh,148px);
+  width:min(30%,14.65svh,148px);
+  aspect-ratio:100 / 420;
+  isolation:isolate;
+}
+.impression {
+  position:absolute;
+  left:-37%;
+  top:50%;
+  margin-top:-120%;
+  width:174%;
+  aspect-ratio:145 / 200;
+  filter:drop-shadow(.55px 1.25px .85px #290a0b73) drop-shadow(1.8px 4px 4.5px #22080a52);
+}
+.impression:nth-of-type(1) {z-index:3;transform:translate(3%,0) rotate(3deg) scale(.64)}
+.impression:nth-of-type(2) {z-index:2;transform:translate(-24%,-55%) rotate(-8deg) scale(.6)}
+.impression:nth-of-type(3) {z-index:1;transform:translate(30%,55%) rotate(7deg) scale(.6)}
+/* The bow sits on the band. The loop solver and the photograph share
+   a knot at (17,56), measured from the middle of the portrait. */
+.silk-tie {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  display:none;
+}
+.silk-tie svg {position:absolute;width:0;height:0}
+.silk-band {position:absolute;left:-150%;width:400%;top:38.09524%;height:auto}
+.silk-bow,.silk-knot {
+  position:absolute;
+  width:178%;
+  max-width:none;
+  top:50.36%;
+  left:-22.14%;
+  transform-origin:50.08% 30.62%;
+  transform:rotate(-8deg);
+  filter:url(#satin-edge) drop-shadow(.5px 1.3px 1.05px #33180e94);
+}
+/* The moving strip uses its own RGB palette in interactions.js. */
+[data-ribbon="burgundy"] :is(.silk-bow,.silk-knot) {
+  filter:url(#satin-edge) url(#wine-satin) drop-shadow(.5px 1.3px 1.05px #26000995);
+}
+.silk-knot {
+  opacity:0;
+  clip-path:polygon(46.4% 28.6%,47.5% 27.5%,49.6% 27.3%,50.4% 26.4%,51.6% 26.6%,53.7% 27.9%,53.9% 32.4%,53.1% 34.9%,50% 34.5%,49% 33.6%,46.6% 32.1%);
+}
+/* One ink color on the paper and the burgundy cover. The original
+   postmark provides just the dry ink texture and lettering. */
+.wedding-cancel {
+  position:absolute;
+  width:172%;
+  left:-84.5%;
+  top:75.6%;
+  z-index:5;
+  color:#f7deb9;
+  opacity:.89;
+  pointer-events:none;
+}
+.cancel-print {
+  display:block;
+  width:69.7674%;
+  margin-left:auto;
+  transform:rotate(-4deg);
+  background:currentColor;
+  -webkit-mask:url("art/cheongdam.webp") center / contain no-repeat;
+  mask:url("art/cheongdam.webp") center / contain no-repeat;
+}
+.cancel-mark {display:block;width:100%;height:auto;visibility:hidden}
+.cancel-waves {
+  position:absolute;
+  width:45%;
+  height:auto;
+  left:1.5%;
+  top:33.5%;
+  transform:rotate(-3deg);
+}
+.cotton-paper {
+  position:absolute;
+  display:block;
+  inset:0;
+  background:linear-gradient(104deg,#ebddc5 0%,#faeed8 43%,#f0e2cb 95%);
+  -webkit-mask:url("art/portrait-cut.svg") center/100% 100% no-repeat;
+  mask:url("art/portrait-cut.svg") center/100% 100% no-repeat;
+}
+.cotton-paper::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("art/cotton.svg") center/245px 367.5px;
+  mix-blend-mode:multiply;
+  opacity:.065;
+}
+.impression:nth-of-type(2) .cotton-paper::after {background-position:left top}
+.print-ink {
+  position:absolute;
+  inset:5.8% 7.8%;
+  display:block;
+  overflow:hidden;
+  mix-blend-mode:multiply;
+}
+.print-ink img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  max-width:none;
+  position:relative;
+  filter:grayscale(.13) contrast(1.035) brightness(1.065);
+}
+.impression:nth-of-type(1) img {width:148%;height:148%;left:-24%;top:-9%}
+.impression:nth-of-type(2) img {width:128%;height:128%;left:-17.75%;top:-15.25%}
+.impression:nth-of-type(3) img {width:175%;height:175%;left:-37.5%;top:-38%}
+[data-cover=portrait] .cover-heading {
+  width:min(64%,33svh,313px);
+  margin-top:clamp(23px,4svh,44px);
+}
+[data-cover=portrait] .cover-heading h1 {margin:0}
+[data-cover=portrait] .cover-heading img {opacity:.96}
+[data-cover=portrait] .cover-details {
+  margin-top:clamp(14px,2.45svh,28px);
+  max-width:92%;
+  font-size:clamp(.875rem,3.7vw,1rem);
+  line-height:1.78;
+}
+[data-cover=portrait] .cover-details .cover-date {
+  font-size:clamp(1.2rem,5.5vw,1.6rem);
+  letter-spacing:.10em;
+  margin-bottom:clamp(4px,.95svh,12px);
+}
+[data-cover=portrait] .cover-next {margin:clamp(4px,1.4svh,16px) 0 0}
+[data-cover=portrait] .cover-next svg {width:16px}
+/* Leave the finished keepsake visible in print, with reduced motion, on
+   short screens or without the scroll controller. */
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:560px) {
+  @supports (overflow:clip) and (position:sticky) {
+    [data-design=letter][data-cover=portrait].press-enabled .print-stage::after {
+      content:"";
+      height:min(108vh,1080px);
+      height:min(108svh,1080px);
+    }
+    [data-design=letter][data-cover=portrait].press-enabled .post-cover {
+      position:sticky;
+      top:0;
+    }
+    .press-enabled .silk-tie {display:block}
+    .press-enabled .post-cover:not(.laid-out) .impression:nth-of-type(1) {transform:rotate(-2deg)}
+    .press-enabled .post-cover:not(.laid-out) .impression:nth-of-type(2) {transform:translate(-9.2%,-4.2%) rotate(-13deg) scale(.95)}
+    .press-enabled .post-cover:not(.laid-out) .impression:nth-of-type(3) {transform:translate(9.8%,3.3%) rotate(11deg) scale(.95)}
+    .press-enabled .post-cover:not(.laid-out) .print-ink img {filter:grayscale(1) contrast(1.035) brightness(1.065)}
+    .press-enabled .post-cover:not(.laid-out) .wedding-cancel {opacity:0}
+  }
+}
+@media (max-height:675px) {
+  .stamp-column {width:min(30%,max(14.15svh,78px))}
+  [data-design=letter][data-cover=portrait] .post-cover {padding-block:14px 0}
+  [data-cover=portrait] .cover-heading {width:min(65%,215px);margin-top:20px}
+  [data-cover=portrait] .cover-details {margin-top:12px;line-height:1.7}
+  [data-cover=portrait] .cover-details .cover-date {font-size:19px;margin-bottom:4px}
+  [data-cover=portrait] .cover-next {margin-top:0}
+}
+@media screen and (min-width:481px) {
+  /* Continue the same paper across the desktop, with the prints kept at phone scale. */
+  [data-design=letter][data-cover=portrait] .invitation-page {overflow:visible}
+  [data-design=letter][data-cover=portrait] body {overflow-x:clip;container-type:inline-size}
+  [data-design=letter][data-cover=portrait] .print-stage {
+    margin-inline:calc((100% - 100vw) / 2);
+    margin-inline:calc((100% - 100cqw) / 2);
+  }
+}
+@media print {
+  [data-cover=portrait] .print-stage {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* The inscriptions and the four rosettes share a fixed axis on each edge.
+   They are siblings of the animated stack so they never follow the roll. */
+.cover-sides {
+  --caption-inset:8.6%;
+  position:absolute;
+  inset:0;
+  max-width:480px;
+  margin-inline:auto;
+  z-index:2;
+  pointer-events:none;
+  user-select:none;
+}
+.cover-sides span {
+  position:absolute;
+  white-space:nowrap;
+  text-transform:uppercase;
+  top:50%;
+  color:#f4d5b7;
+  font:400 clamp(11px,2.96vw,13px)/1.2 "Baskerville","Times New Roman",serif;
+  letter-spacing:.225em;
+  padding-left:.225em;
+  text-shadow:0 1px 1px #400b0a55;
+}
+.cover-sides span:first-child {left:var(--caption-inset);transform:translate(-50%,-50%) rotate(-90deg)}
+.cover-sides span:nth-child(2) {right:var(--caption-inset);transform:translate(50%,-50%) rotate(90deg)}
+.cover-sides::before,.cover-sides::after {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 calc(var(--caption-inset) - 5px);
+  width:10px;
+  --rosette:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4d7b0' d='M8 0l.87 6.02 4.8-3.69L10 7.12 16 8l-6 .85 3.67 4.82L8.87 10 8 16l-.83-6-4.84 3.67L6 8.85 0 8l6-.88-3.67-4.79 4.84 3.69Z'/%3E%3C/svg%3E");
+  background:var(--rosette) center top / contain no-repeat,
+             var(--rosette) center bottom / contain no-repeat;
+  opacity:.84;
+}
+.cover-sides::after {left:auto;right:calc(var(--caption-inset) - 5px)}
+
+/* ?cover=birds is the earlier three-stamp design, with the same side type. */
+[data-keepsake=birds][data-design=letter] .post-cover {
+  background:
+    radial-gradient(ellipse 67% 63% at 99% 11%,#ac492348,transparent 99%),
+    radial-gradient(ellipse 66% 45% at 10% 81%,#a338263a,transparent 97%),
+    radial-gradient(ellipse at 38% 33%,#511117,#601919 62%,#421012 120%);
+}
+[data-keepsake=birds][data-design=letter] .post-cover::before {
+  content:"";
+  background:url("art/cotton.svg") center top / 427px 640.5px repeat;
+  mix-blend-mode:soft-light;
+  opacity:.36;
+  pointer-events:none;
+}
+[data-keepsake=birds] .stamp-column {
+  display:grid;
+  gap:clamp(12px,2.25svh,25px);
+  width:min(29.6vw,14.15svh,146px);
+  aspect-ratio:auto;
+}
+[data-keepsake=birds] .impression {
+  position:relative;
+  top:auto;
+  left:auto;
+  margin:0;
+  width:100%;
+  filter:drop-shadow(.4px 1px 1.2px #21040599) drop-shadow(1.2px 4px 4px #1b040431);
+}
+[data-keepsake=birds] .impression:first-child {transform:rotate(-.85deg)}
+[data-keepsake=birds] .impression:nth-child(2) {transform:rotate(1.05deg)}
+[data-keepsake=birds] .impression:nth-child(3) {transform:rotate(-1.18deg)}
+[data-keepsake=birds] .cotton-paper::after {opacity:.09}
+[data-keepsake=birds] .impression:nth-child(2) .cotton-paper::after {opacity:.21}
+[data-keepsake=birds] .print-ink img {filter:grayscale(1) contrast(1.035) brightness(1.06)}
+[data-keepsake=birds] .impression:nth-child(2) .print-ink {inset:0}
+[data-keepsake=birds] .impression:nth-child(2) img {
+  width:100%;height:100%;left:0;top:0;filter:none;object-fit:contain;
+}
+[data-keepsake=birds] .wedding-cancel {display:none}
+@media (max-height:675px) {
+  [data-keepsake=birds] .stamp-column {gap:12px;width:min(28vw,max(13.55svh,76px))}
+}

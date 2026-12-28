@@ -1,0 +1,89 @@
+@font-face {font-family:"Yeonji";src:url("fonts/yeonjiche.woff") format("woff");font-display:swap}
+@font-face {font-family:"Mongdol";src:url("fonts/mongdol.woff") format("woff");font-display:swap}
+@font-face {font-family:"Mingyeong";src:url("fonts/ye-ppeun-mingyeongche.woff") format("woff");font-display:swap}
+
+/* Match the printed widths and the baseline spacing so switching won't shift the photos. */
+[data-writing="1"] {--hand:"Yeonji";--size-hand:6.37cqw}
+[data-writing="2"] {--hand:"Mongdol";--size-hand:6.88cqw}
+[data-writing="3"] {--hand:"Dahaeng";--size-hand:5.99cqw}
+[data-writing="4"] {--hand:"Mingyeong";--size-hand:6.44cqw}
+.writing-example {
+  font:400 var(--size-hand)/7.95cqw var(--hand),"Fifth Spring Notes",var(--serif);
+}
+.writing-bar,.writing-sheet {
+  color:#6a2231;
+  font:400 14px/1.5 -apple-system,BlinkMacSystemFont,var(--sans);
+  background:#fffcf6;
+}
+.writing-bar {
+  position:fixed;
+  z-index:35;
+  margin:auto;
+  width:min(100%,480px);
+  inset:auto 0 0;
+  display:flex;
+  justify-content:center;
+  gap:clamp(3px,1.6vw,9px);
+  padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 15px #43132812;
+  border-top:1px solid #6a22311c;
+}
+.writing-bar button,.writing-sheet button {
+  border:0;
+  padding:0;
+  background:transparent;
+  border-radius:50%;
+}
+.writing-bar [data-writing],.writing-sheet header button {width:44px;height:44px;display:grid;place-items:center}
+.writing-bar [data-writing] {
+  font:18px/1 Georgia,serif;
+  border:1px solid #6a223131;
+}
+.writing-bar [aria-pressed=true] {background:#742435;border-color:#742435;color:white}
+.writing-bar button:last-child {padding-inline:14px;border-radius:24px;background:#f6e6e3;font-size:13px}
+.writing-sheet {
+  border:0;
+  padding:12px 0 5px;
+  width:min(calc(100% - 24px),414px);
+  max-height:91vh;
+  max-height:91dvh;
+  overscroll-behavior:contain;
+  border-radius:16px;
+  box-shadow:0 10px 40px #30131633;
+  margin:auto;
+}
+.writing-sheet::backdrop {background:#301a1fb3}
+.writing-sheet header {display:flex;justify-content:space-between;align-items:center;padding:0 9px 0 22px}
+.writing-sheet h2 {font:500 20px/1.4 var(--serif);letter-spacing:-.04em}
+.writing-sheet p {font-size:clamp(11px,3.15vw,13px);color:#746463;padding:0 16px 17px 22px}
+.writing-list {container-type:inline-size;background:#f4e6e0}
+.writing-list button {
+  display:flex;
+  align-items:center;
+  width:100%;
+  padding:4.65cqw 4cqw;
+  text-align:left;
+  border-radius:0;
+  border-top:1px solid #6a22311c;
+}
+.writing-list button:focus-visible {outline-offset:-3px}
+.writing-list button:hover {background:#efdbd6}
+.writing-name {
+  display:grid;
+  justify-items:center;
+  gap:1.4cqw;
+  flex:0 0 24%;
+  font-size:clamp(11px,3.3cqw,14px);
+}
+.writing-name b {font:400 18px Georgia,serif}
+.writing-example {
+  transform:rotate(-1deg);
+  display:grid;
+  justify-items:start;
+  gap:1.2cqw;
+  padding-left:2cqw;
+  white-space:nowrap;
+}
+.writing-example span {padding:.25cqw 1.7cqw;background:#fffdf6;box-shadow:0 1px 1px #1e0d0b16}
+.writing-example span:first-child {font-size:1.16em;line-height:8.6cqw}
+.writing-example span+span {color:#392c28}

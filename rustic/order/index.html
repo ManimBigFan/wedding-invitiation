@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ee">
+<meta name="robots" content="noindex,nofollow">
+<title>사진 순서 편집 · 기훈과 승미</title>
+<link rel="stylesheet" href="order.css">
+<script src="order.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <img class="seal" src="../art/lovebirds.svg" alt="">
+  <div><h1>사진 순서 편집</h1><p class="subtitle">기훈과 승미의 사진첩 <span id="total"></span></p></div>
+  <div class="tools">
+    <button id="undo" disabled title="되돌리기" aria-label="되돌리기"><svg viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 1 1 0 12H9M9 5l-5 5 5 5" transform="translate(0 -1)"/></svg></button>
+    <button id="reset" disabled>처음으로</button>
+  </div>
+</header>
+<div class="tips">
+  <p>두 장을 차례로 누르면 자리가 바뀌어요. <br>한 장만 옮길 땐 길게 눌러 끌어보세요.</p>
+  <button id="compact" aria-pressed="false">한눈에</button>
+</div>
+<div id="grid" role="group" aria-label="사진을 두 장 골라 자리 바꾸기" aria-busy="true"></div>
+<p id="load" role="status">사진을 불러오고 있어요.</p>
+</main>
+<footer>
+  <div class="bar">
+    <div id="message" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button id="preview" disabled><svg viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>미리보기</button>
+      <button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>순서 복사</button>
+    </div>
+    <p class="note" id="note">복사한 순서를 채팅에 붙여넣으면 청첩장에 반영할 수 있어요.</p>
+  </div>
+</footer>
+<dialog id="proof" aria-label="청첩장 미리보기">
+  <div class="proofBar"><button id="back">편집으로</button><strong>미리보기</strong><button id="copyLink">링크 복사</button></div>
+  <iframe title="편집한 순서로 보는 청첩장"></iframe>
+</dialog>
+<dialog id="manual" aria-labelledby="manTitle">
+  <h2 id="manTitle">직접 복사하기</h2>
+  <p>아래 내용을 길게 눌러 복사해 주세요.</p>
+  <textarea readonly rows="4" aria-label="복사할 내용"></textarea>
+  <button id="close">닫기</button>
+</dialog>
+</body>
+</html>

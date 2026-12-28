@@ -78,17 +78,17 @@
     if ([401, 403, 410].includes(httpStatus) || /EXPIRED|INVALID_TOKEN/.test(code)) {
       return userError('전송을 이어갈 수 있는 시간이 지났어요. 실패한 파일을 목록에서 뺀 뒤 다시 선택해 주세요.');
     }
-    if (httpStatus === 429) return userError('잠시 요청이 많아요. 조금 뒤에 다시 올려 주세요.');
+    if (httpStatus === 429) return userError('잠시 요청이 많아요. 조금 뒤에 다시 보내 주세요.');
     if (httpStatus === 507 || /STORAGE_FULL|QUOTA/.test(code)) {
       return userError('지금은 사진을 받을 공간이 부족해요. 신랑·신부에게 알려 주세요.');
     }
-    return userError('사진을 보내지 못했어요. 잠시 후 다시 올려 주세요.');
+    return userError('사진을 보내지 못했어요. 잠시 후 다시 보내 주세요.');
   }
 
   function connectionError() {
     return userError(navigator.onLine === false
-      ? '인터넷 연결이 끊겼어요. 연결을 확인한 뒤 다시 올려 주세요.'
-      : '연결이 원활하지 않아 보내지 못했어요. 연결을 확인한 뒤 다시 올려 주세요.');
+      ? '인터넷 연결이 끊겼어요. 연결을 확인한 뒤 다시 보내 주세요.'
+      : '연결이 원활하지 않아 보내지 못했어요. 연결을 확인한 뒤 다시 보내 주세요.');
   }
 
   function normalizedType(file) {
@@ -122,8 +122,8 @@
     cancelButton.disabled = busy;
     submitButton.disabled = busy || !pending.length || !baseUrl;
     submitButton.textContent = busy ? '보내는 중…'
-      : pending.some(item => item.state === 'failed') ? '다시 올리기'
-      : queue.length && !pending.length ? '전달 완료' : '올리기';
+      : pending.some(item => item.state === 'failed') ? '다시 보내기'
+      : queue.length && !pending.length ? '전달 완료' : '보내기';
     form.setAttribute('aria-busy', String(busy));
     fileList.querySelectorAll('.guest-file-remove').forEach(button => {
       const item = queue.find(entry => String(entry.localId) === button.dataset.fileId);
@@ -231,7 +231,9 @@
     progress.hidden = true;
     renderQueue();
     const messages = [];
-    if (added) messages.push(`${added}개를 선택했어요. ‘올리기’를 누르면 전달됩니다.`);
+    if (added) messages.push(baseUrl
+      ? `${added}개를 선택했어요. ‘보내기’를 누르면 전달됩니다.`
+      : `${added}개를 선택했어요. 현재는 전송할 수 없어요.`);
     if (duplicates) messages.push(`이미 선택한 ${duplicates}개는 한 번만 담았어요.`);
     messages.push(...errors);
     if (messages.length) setStatus(messages.join(' '), errors.size ? 'error' : 'info');
@@ -271,7 +273,7 @@
     previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
-    if (!baseUrl) setStatus('사진을 보내는 기능을 준비하고 있어요. 잠시 후 다시 방문해 주세요.', 'error');
+    if (!baseUrl) setStatus('미리보기에서는 전송할 수 없어요.');
     requestAnimationFrame(() => {
       if (!nameInput.value) nameInput.focus({ preventScroll: true });
       else if (nameInput.readOnly) fileInput.focus({ preventScroll: true });
@@ -305,7 +307,7 @@
       if (!response.ok) throw responseError(response.status, body);
       if (!body || typeof body.token !== 'string' || !body.token || !Array.isArray(body.files)
         || body.files.length !== items.length || body.files.some(file => !file?.id || !file?.type)) {
-        throw userError('전송 준비를 마치지 못했어요. 잠시 후 다시 올려 주세요.');
+        throw userError('전송 준비를 마치지 못했어요. 잠시 후 다시 보내 주세요.');
       }
       items.forEach((item, index) => {
         item.id = body.files[index].id;
@@ -353,8 +355,8 @@
         }
       });
       xhr.addEventListener('error', () => reject(connectionError()));
-      xhr.addEventListener('timeout', () => reject(userError('전송에 시간이 오래 걸려 멈췄어요. 연결을 확인한 뒤 다시 올려 주세요.')));
-      xhr.addEventListener('abort', () => reject(userError('전송이 멈췄어요. 다시 올리기를 눌러 주세요.')));
+      xhr.addEventListener('timeout', () => reject(userError('전송에 시간이 오래 걸려 멈췄어요. 연결을 확인한 뒤 다시 보내 주세요.')));
+      xhr.addEventListener('abort', () => reject(userError('전송이 멈췄어요. 다시 보내기를 눌러 주세요.')));
       xhr.send(item.file);
     });
   }
@@ -363,12 +365,12 @@
     event.preventDefault();
     if (busy) return;
     if (!baseUrl) {
-      setStatus('사진을 보내는 기능을 준비하고 있어요. 잠시 후 다시 방문해 주세요.', 'error');
+      setStatus('미리보기에서는 전송할 수 없어요.');
       return;
     }
     const guestName = nameInput.value.replace(/\s+/g, ' ').trim();
     if (!guestName || [...guestName].length > 40) {
-      nameInput.setCustomValidity('성함 또는 닉네임을 40자 이내로 입력해 주세요.');
+      nameInput.setCustomValidity('성함 또는 별명을 40자 이내로 입력해 주세요.');
       nameInput.setAttribute('aria-invalid', 'true');
       nameInput.reportValidity();
       nameInput.focus();
@@ -424,7 +426,7 @@
         setStatus(`사진·영상 ${completed}개를 잘 받았습니다. 소중한 순간을 함께해 주셔서 고맙습니다.`, 'success');
         cancelButton.focus({ preventScroll: true });
       } else if (completed) {
-        setStatus(`전체 ${queue.length}개 중 ${completed}개를 받았습니다. ${remaining}개는 보내지 못했어요. ‘다시 올리기’를 누르면 실패한 파일만 다시 보냅니다.`, 'error');
+        setStatus(`전체 ${queue.length}개 중 ${completed}개를 받았습니다. ${remaining}개는 보내지 못했어요. ‘다시 보내기’를 누르면 실패한 파일만 다시 보냅니다.`, 'error');
         submitButton.focus({ preventScroll: true });
       } else {
         const reason = queue.find(item => item.error)?.error || '사진을 보내지 못했어요.';

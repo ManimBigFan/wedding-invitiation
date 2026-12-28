@@ -1,221 +1,480 @@
-/* Separate paper edges let each stamp land at its own angle.
-   The original photo is never changed, and there is no print on the photos. */
+/* The paper stays legible if the reader turns off motion. */
+@font-face {
+  font-family:"Spring Letter";
+  src:url("fonts/spring-letter.woff") format("woff");
+  font-weight:400;
+  font-style:normal;
+  font-display:block;
+}
+.invitation-page .invitation-section,.invitation-page .stamp-gallery {
+  background-color:#faf5ec;
+  isolation:isolate;
+  overflow:hidden;
+  overflow:clip;
+  text-align:center;
+}
+.invitation-section::before,.stamp-gallery::before,.date-section::before,.post-cover::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2378736b' filter='url(%23g)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+  opacity:.14;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.invitation-page .invitation-section {padding:13.3% 0 9%}
+.letter-scene {
+  --inside:0;
+  --pull:79%;
+  --lift:-35.5%;
+  --back-depth:.744;
+  --v-depth:.43;
+  --edge:-1.7%;
+  --seal:21.7%;
+  width:91.5%;
+  aspect-ratio:1 / 1.68;
+  container-type:inline-size;
+  margin-inline:auto;
+  position:relative;
+  isolation:isolate;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+/* In the short-card study the lower paper margin matches the sides.
+   Leave a narrow strip of claret lining between the card and seal. */
+[data-fold=short] .letter-scene {
+  --pull:100%;
+  --lift:-34.4%;
+  --back-depth:.817;
+  --v-depth:.59;
+  --edge:-1.65%;
+  --seal:21.1%;
+  aspect-ratio:1 / 1.73;
+}
+[data-fold=short] .love-letter {min-height:65.9%}
+.envelope-stack {
+  position:absolute;
+  inset:0;
+  transform:translateY(calc(var(--inside) * var(--lift))) rotate(-.42deg);
+}
+.envelope-part,.envelope-rim::after {
+  position:absolute;
+  left:-11.55%;
+  bottom:var(--edge);
+  width:123.1%;
+  max-width:none;
+  height:auto;
+  user-select:none;
+  pointer-events:none;
+}
+.envelope-inside {
+  transform-origin:50% 97.65%;
+  transform:scaleY(var(--back-depth));
+  filter:drop-shadow(.6px 2px 1.25px #39150f42) drop-shadow(3px 9px 10px #4715092e);
+}
+.envelope-rim {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  filter:drop-shadow(.4px -1.2px 1.8px #4f150e54);
+  pointer-events:none;
+}
+/* The photograph splits at the fold. Only the V above the wax is
+   compressed. The bottom panel and the monogram keep their proportions. */
+.envelope-front {
+  transform-origin:50% 67.26%;
+  transform:scaleY(var(--v-depth));
+  clip-path:polygon(0 39%,9.15% 42%,13.6% 42.94%,15.5% 43.8%,17.5% 45.2%,39.7% 67.26%,59.9% 67.26%,82.5% 45%,84.5% 43.65%,86.6% 42.8%,90.7% 41.9%,100% 39.4%,100% 69%,0 69%);
+}
+.envelope-rim::after {
+  content:"";
+  aspect-ratio:1;
+  background:url("art/claret-envelope.webp") center/contain no-repeat;
+  clip-path:inset(67.5% 0 0);
+}
+.sheet-window {
+  position:absolute;
+  inset:-5% 0 1%;
+  overflow:hidden;
+  z-index:1;
+}
+.love-letter {
+  position:absolute;
+  top:4.81%;
+  left:5%;
+  width:90%;
+  min-height:87%;
+  padding:16% 0 12%;
+  color:#442e29;
+  background:#fef7ed;
+  box-shadow:0 1px 1px #4d251e45,1.75px 4px 7px #48292026,4px 10px 26px #693b2521,inset 0 1px #fffdf7;
+  font:400 5.2cqw/1.485 "Spring Letter","Nanum Pen Script",cursive;
+  letter-spacing:0;
+  transform:translateY(calc(var(--inside) * var(--pull))) rotate(calc(.98deg - var(--inside) * .25deg));
+  isolation:isolate;
+}
+/* The complete pen border stays just above the envelope pocket. */
+.leaf-frame,
+.love-letter::before,
+.love-letter::after {
+  position:absolute;
+  pointer-events:none;
+  user-select:none;
+}
+.leaf-frame {
+  z-index:-3;
+  left:2%;
+  top:0;
+  width:96%;
+  height:auto;
+  margin-top:2%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 1.4% 98%,transparent),linear-gradient(to right,transparent,#000 1.6% 98.4%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,#000 1.4% 98%,transparent),linear-gradient(to right,transparent,#000 1.6% 98.4%,transparent);
+  mask-composite:intersect;
+}
+.love-letter::before,
+.love-letter::after {
+  content:"";
+  inset:0;
+}
+.love-letter::before {
+  z-index:-2;
+  background:url("art/cotton.svg") center/300px 450px;
+  mix-blend-mode:multiply;
+  opacity:.065;
+}
+.love-letter::after {
+  z-index:-1;
+  background:
+    linear-gradient(to top,rgba(79,32,19,.18),transparent 35%) 0 calc(var(--inside) * 100%) / 100% 200% no-repeat,
+    linear-gradient(120deg,#fffefa14,transparent 48%,#50270c0e);
+}
+.invitation-page .love-letter h2 {
+  margin:0 0 .68em;
+  font:inherit;
+  font-size:1.45em;
+  line-height:1.2;
+  letter-spacing:.005em;
+  color:#742634;
+  transform:rotate(-1.6deg);
+}
+.love-letter p {font:inherit;margin:0;letter-spacing:inherit}
+.love-letter p:nth-of-type(1) {transform:rotate(-.48deg)}
+.love-letter p+p {margin-top:.86em;transform:rotate(.12deg)}
+.letter-signed {margin-top:.7em;line-height:1.3;color:#702631;transform:rotate(-1deg)}
+.letter-signed span {font-family:var(--type);font-size:.69em;vertical-align:6%}
+.letter-scene.font-fallback .love-letter {font:400 3.33cqw/2.15 var(--serif);letter-spacing:-.025em}
+.letter-scene.font-fallback .love-letter h2 {margin-bottom:.98em}
+@supports not (font-size:1cqw) {
+  .love-letter {font-size:min(4.76vw,23px)}
+}
+
+.wax-impression {
+  display:block;
+  position:absolute;
+  z-index:4;
+  width:18.8%;
+  left:40.5%;
+  bottom:var(--seal);
+  transform:translateY(50%) rotate(-5deg);
+  filter:drop-shadow(.3px 1px .75px #30040bbd) drop-shadow(1px 3px 2.6px #33061273);
+  pointer-events:none;
+}
+
+/* The same paper, tooth cut, and image window used on the cover. */
+.invitation-page .stamp-gallery {padding:clamp(38px,10.8vw,54px) 0 clamp(40px,12.5vw,66px)}
+.gallery-title {position:relative;color:#5b2028;margin:0 auto 2.4%}
+.stamp-carousel {position:relative}
 .stamp-sheet {
-  width: min(96%, 390px);
-  width: min(96%, 390px, 43svh);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  gap: 16px 5.7%;
-  gap: clamp(11px,2.15svh,20px) 5.7%;
-  margin: auto 0;
-  padding: 40px 0 42px;
-  padding: clamp(26px,4.4svh,42px) 0 clamp(26px,4.8svh,47px);
-  isolation: isolate;
+  display:flex;
+  align-items:center;
+  gap:5%;
+  overflow:auto;
+  padding:4% 17.5%;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  -webkit-user-select:none;
+  user-select:none;
+  scrollbar-width:none;
 }
+.stamp-cell {position:relative;flex:0 0 100%;scroll-snap-align:center}
 .postage {
-  -webkit-appearance: none; appearance: none;
-  display: block;
-  position: relative;
-  aspect-ratio: 10 / 13;
-  align-self: center;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  transform: rotate(var(--tilt));
-  filter: drop-shadow(.25px .65px .6px #42251761) drop-shadow(1px 4px 5px #5135231d);
-  user-select: none;
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:145 / 200;
+  padding:0;
+  border:0;
+  background:none;
+  appearance:none;
+  -webkit-appearance:none;
+  filter:drop-shadow(.6px 1.25px .95px #57341c40) drop-shadow(1.5px 4.4px 6px #67391e20);
+  cursor:inherit;
 }
-@supports not (aspect-ratio: 10/13) {
-  .postage::after {display:block; content:""; padding-top:130%}
+.postage .cotton-paper {pointer-events:none}
+/* Keep the original 2:3 photo above the paper stock and its grain. */
+.postage .print-ink {inset:5.4125% 9%;mix-blend-mode:normal;z-index:1}
+.postage .print-ink img {filter:none;object-fit:contain;pointer-events:none}
+.postage.lights .print-ink img {object-fit:cover;object-position:50% 50%}
+.stamp-carousel.ready .stamp-sheet {
+  display:block;
+  position:relative;
+  padding:0;
+  width:100%;
+  aspect-ratio:1 / 1.005;
+  overflow:visible;
+  touch-action:pan-y pinch-zoom;
+  scroll-snap-type:none;
+  cursor:grab;
 }
-.stamp-paper {
-  display: block;
-  position: absolute;
-  inset: 0;
-  background: #fffefa;
-  -webkit-mask: url('art/perforations.svg') center / 100% 100% no-repeat;
-  mask: url('art/perforations.svg') center / 100% 100% no-repeat;
-  transition: transform .25s ease;
+.stamp-carousel[data-mode=single] .stamp-cell {
+  scroll-snap-align:none;
+  will-change:transform;
+  -webkit-touch-callout:none;
 }
-.stamp-window {
-  overflow: hidden;
-  display: block;
-  position: absolute;
-  inset: 6.1% 7.9%;
-  background: #f5eee6;
+.stamp-carousel[data-mode=single] .postage {
+  pointer-events:none;
+  -webkit-user-drag:none;
 }
-.stamp-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center var(--focus, 50%);
-  transform: scale(var(--zoom, 1));
-  transform-origin: var(--across, 50%) var(--focus, 50%);
+.stamp-carousel.ready .stamp-cell {position:absolute;left:17.5%;width:65%;top:5.4%}
+.stamp-carousel[data-mode=single] .stamp-cell:not(.current) {cursor:pointer}
+.stamp-sheet.dragging,.stamp-carousel .stamp-sheet.dragging .stamp-cell {cursor:grabbing}
+.stamp-controls:not([hidden]) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2%;
+  color:#722b34;
+  margin-top:1.9%;
 }
-.terrace {--zoom: 1.06; --focus: 59%}
-.doorway {--zoom: 1.24; --focus: 56%}
-.bloom {--zoom: 1.98; --focus: 42%}
-.garden {--zoom: 1.51; --focus: 29%}
-.dance {--zoom: 1.58; --focus: 60%}
-button.postage {cursor: zoom-in}
-@media(hover:hover) and (pointer:fine) {
-  button.postage:hover .stamp-paper {transform: translateY(-3px)}
-}
-button.postage:active .stamp-paper {transform: scale(.97)}
-/* Keep the stamp angles independent of which picture occupies each cell. */
-.slot-1 {--tilt: -3.2deg; --delay: 20ms; --x: 51%; --y: 8%; --turn: -19deg}
-.slot-2 {--tilt: 1.85deg; --delay: 175ms; --x: 4%; --y: 22%; --turn: 12deg}
-.slot-3 {--tilt: -3.4deg; --delay: 100ms; --x: -32%; --y: 22%; --turn: 20deg}
-.slot-4 {--tilt: 3.2deg; --delay: 295ms; --x: 30%; --y: -25%; --turn: 14deg}
-.wedding-date {--tilt: -2.6deg; --delay: 725ms; --x: 7%; --y: -10%; --turn: -12deg;
-  --lift: 1.19; --press: .94; --duration: 405ms; z-index: 1}
-.slot-6 {--tilt: 3.6deg; --delay: 380ms; --x: -32%; --y: -16%; --turn: -15deg}
-.keepsake .stamp-window {
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  container-type: inline-size;
-}
-.wedding-date .stamp-window {background:#883740; color:#fffaf0; gap:6%}
-.date-label {font:10px/1 var(--type);font-size:12.5cqw;text-transform:uppercase;letter-spacing:.16em;padding-left:.16em}
-.stamp-day {
-  display: grid;
-  position: relative;
+.stamp-controls button {
+  width:48px;
+  height:46px;
+  display:grid;
   place-items:center;
-  width:78%;
-  aspect-ratio: 23.5/20;
-  font: 25px/.95 var(--english);
-  font-size: 32cqw;
-  padding: 0 0 6%;
+  background:none;
+  border:0;
+  padding:0;
 }
-.stamp-day::before {
-  position: absolute; inset:0; content:""; background: currentColor;
-  -webkit-mask: url('art/heart.svg') center / contain no-repeat;
-  mask: url('art/heart.svg') center / contain no-repeat;
+.stamp-controls svg {width:24px;height:auto;stroke-width:.95}
+.stamp-controls button:active {opacity:.55}
+.stamp-count {font:500 18px/1 var(--type);font-variant-numeric:lining-nums tabular-nums;color:#976b67;letter-spacing:.065em;word-spacing:.06em;min-width:74px}
+.stamp-count b {font-weight:500;color:#67212a}
+
+/* The selected view is local to this album. */
+.album-views:not([hidden]) {
+  position:relative;
+  display:inline-flex;
+  align-items:stretch;
+  margin:0 0 2.8%;
+  isolation:isolate;
 }
-@media(max-height:740px) {
-  .stamp-sheet {width:min(95%,285px); width:min(95%,44svh); padding-block:23px 27px; gap:13px 5%}
+.album-views button {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:50px;
+  min-height:44px;
+  padding:0;
+  border:0;
+  background:none;
+  color:#93857b;
+  transition:color .24s;
 }
-@media(max-height:625px) {
-  .stamp-sheet {width:min(91%,239px); padding-block:18px 20px; gap:10px 5%}
+.album-views svg {width:18px;height:18px;stroke-width:1.26}
+.album-views button:first-child svg {width:22px}
+.album-views button[aria-pressed=true] {color:#752230}
+.album-views button[aria-pressed=true] svg {stroke-width:1.6}
+.album-views::after {
+  content:"";
+  position:absolute;
+  left:14px;
+  bottom:1px;
+  width:22px;
+  height:1.5px;
+  background:#812c37;
+}
+.stamp-carousel[data-mode=all] .album-views::after {transform:translateX(50px)}
+.stamp-carousel[data-mode=all] .stamp-sheet {
+  margin:3.75% auto 0;
+  width:88%;
+  height:auto;
+  aspect-ratio:auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:5.75%;
+  row-gap:clamp(20px,6.3vw,32px);
+  cursor:default;
+  touch-action:auto;
+}
+.stamp-carousel[data-mode=all] .stamp-cell {
+  position:relative;
+  width:100%;
+  min-width:0;
+  inset:auto;
+  transform:rotate(var(--tilt,0deg));
+}
+.stamp-sheet > :nth-child(6n+1) {--tilt:-1.85deg}
+.stamp-sheet > :nth-child(6n+2) {--tilt:1.25deg}
+.stamp-sheet > :nth-child(6n+3) {--tilt:-1.1deg}
+.stamp-sheet > :nth-child(6n+4) {--tilt:1.6deg}
+.stamp-sheet > :nth-child(6n+5) {--tilt:-2deg}
+.stamp-sheet > :nth-child(6n+6) {--tilt:1.4deg}
+@media (prefers-reduced-motion:no-preference) {
+  .album-views::after {transition:transform .38s cubic-bezier(.21,.74,.2,1)}
+  .stamp-carousel.switched .stamp-sheet {animation:lay-out .36s ease both}
+  @keyframes lay-out {from{opacity:.18;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* A map saved directly from the venue page in NAVER Map. Marker positions
+   refer to the source image, not to the size of the visible window. */
+.invitation-page .location-section {padding-inline:6%}
+.venue-preview {margin:0 0 15px}
+.venue-map-frame {
+  position:relative;
+  aspect-ratio:640 / 508;
+  border-radius:2px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#f1eee9;
+  container-type:inline-size;
+}
+.venue-map-open {
+  position:absolute;
+  display:block;
+  inset:0;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y pinch-zoom;
+}
+:root .venue-map-frame a:focus-visible {outline-offset:-2px}
+.venue-map-open.magnified {cursor:grab;touch-action:pinch-zoom}
+.venue-map-open.panning {cursor:grabbing}
+.venue-map-frame::after {content:"";position:absolute;inset:0;border:1px solid #5e352318;pointer-events:none}
+.map-sheet {
+  position:absolute;
+  left:-89.0625%;
+  top:-70.27559%;
+  width:203.125%;
+  aspect-ratio:1300 / 936;
+  pointer-events:none;
+}
+.map-sheet img {width:100%;height:100%}
+.venue-pin,.venue-station {
+  position:absolute;
+  width:0;
+  height:0;
+  white-space:nowrap;
+  font:500 clamp(12px,3.95cqw,15px)/1.35 var(--serif);
+  letter-spacing:-.035em;
+}
+.venue-pin {left:65%;top:50%;z-index:1}
+.venue-station {left:72%;top:81%;font:500 clamp(10.5px,3.63cqw,14px)/1.35 var(--sans)}
+/* The map label and scrapbook use the same printed paper and exposed fibres. */
+.map-sheet,.story-scraps {
+  --torn-paper:#fff9ec;
+  --claret-paper:#722231 url("art/claret-paper.webp") 17% 44% / 155% auto;
+  --torn-offset:translate(-.5px,-.8px) scale(.985,.987);
+  --paper-lift:drop-shadow(.3px .7px .6px #42261847) drop-shadow(1px 2.5px 2.5px #41231926);
+}
+.map-sheet span span {
+  position:absolute;
+  display:block;
+  isolation:isolate;
+  filter:var(--paper-lift);
+}
+.venue-pin span {
+  --edge:url("art/tear-place.svg");
+  left:0;
+  bottom:.94em;
+  padding:.51em 1.09em .54em;
+  transform:translateX(-50%) rotate(-2.25deg);
+  transform-origin:50% 115%;
+  color:#fff8e9;
+}
+.venue-station span {
+  --edge:url("art/tear-exit.svg");
+  right:1em;
+  top:0;
+  padding:.52em 1.15em .52em .9em;
+  transform:translateY(-50%) rotate(1.4deg);
+  transform-origin:right center;
+  color:#453328;
+}
+:where(.map-sheet) span span::before,:where(.map-sheet) span span::after {
+  content:"";
+  position:absolute;
+  inset:-2px -3px;
+  z-index:-1;
+  background:var(--torn-paper);
+  -webkit-mask:var(--edge) center / 100% 100% no-repeat;
+  mask:var(--edge) center / 100% 100% no-repeat;
+}
+.venue-pin span::before,.venue-pin span::after {bottom:-.58em}
+.venue-pin span::after {
+  background:var(--claret-paper);
+  transform:var(--torn-offset);
+}
+.venue-station span::before,.venue-station span::after {right:-.44em}
+.venue-station span::before {background:#e5d2b7}
+.venue-station span::after {
+  background:linear-gradient(97deg,#fff5e3dd,#fff9ebec 65%,#fcecd6d6),url("art/cotton.svg") 68% 42% / 190px auto;
+  transform:translate(0,-.7px);
+}
+.venue-pin::before,.venue-station::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  transform:translate(-50%,-50%);
+  width:.67em;
+  height:.67em;
+  background:#7c2029;
+  border-radius:50%;
+  box-shadow:0 0 0 1.5px #fffaf0,0 1px 3px #39111c4a;
+}
+.venue-station::before {background:#72772b;width:.55em;height:.55em}
+.map-source {
+  position:absolute;
+  left:0;
+  bottom:0;
+  padding:3px 6px;
+  font:400 12px/1.25 Arial,sans-serif;
+  letter-spacing:-.015em;
+  background:#ffffffdf;
+  color:#373737;
+}
+.map-scales:not([hidden]) {
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  box-shadow:0 1px 5px #36221430;
+  border-radius:3px;
+}
+.map-scales button {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  background:transparent;
+  border:none;
+  color:#3c3837;
+}
+.map-scales button+button {border-top:1px solid #ece9e4}
+.map-scales svg {width:17px;height:17px;stroke-width:1.6}
+.map-scales button:disabled {opacity:.32}
+@media (prefers-reduced-motion:no-preference) {
+  .venue-map-open.zooming .map-sheet {transition:top .26s ease,left .26s ease,width .26s ease}
 }
 @media print {
-  .postage {filter:none}
-  .stamp-paper, .stamp-window {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .envelope-stack,.love-letter {transform:none}
+  .envelope-part,.love-letter,.postage {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .stamp-carousel.ready .stamp-sheet {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 4%;aspect-ratio:auto}
+  .stamp-carousel.ready .stamp-cell {position:relative;inset:auto;width:100%;transform:none!important;opacity:1!important}
+  .stamp-controls:not([hidden]),.album-views:not([hidden]),.map-scales:not([hidden]) {display:none}
 }
-
-
-/* The same photos work as a swipable stack and a sheet of five stamps. */
-.stamp-album {
-  width:100%;
-  overflow:hidden;
-  --print-width:min(65vw,303px);
-  --print-width:min(65vw,303px,31.5svh);
-  --deck-height:calc(var(--print-width) * 1.3 + 32px);
-}
-.stamp-sheet[data-view] {
-  --space: min(4vw,18px);
-  width: 100%;
-  margin:auto;
-  height:var(--deck-height);
-  padding:0;
-  position:relative;
-  display:block;
-  touch-action: pan-y pinch-zoom;
-}
-.stamp-sheet[data-view] .postage {
-  display:block; position:absolute; top:50%; left:50%;
-  width:var(--print-width);
-  touch-action:pan-y pinch-zoom;
-  transform:translate(-50%,-50%) translateX(var(--left,0%)) translateY(var(--down,0%)) rotate(var(--tilt)) scale(var(--scale,1));
-  filter:drop-shadow(0 .6px .9px #4d322340) drop-shadow(0 7px 8px #5536281f);
-}
-.stamp-sheet.is-live .postage {
-  transition: transform .56s cubic-bezier(.21,.78,.22,1), width .56s cubic-bezier(.21,.78,.22,1), opacity .3s ease;
-}
-.stamp-sheet.is-live .stamp-window {transition: inset .5s ease}
-.stamp-sheet.is-live .stamp-photo {
-  transition:transform .56s cubic-bezier(.21,.78,.22,1), transform-origin .56s ease, object-position .56s ease;
-}
-.stamp-sheet[data-view=fan] .postage {
-  --left:0%;--down:0%;--tilt:-1.75deg;
-  --scale:1;
-  z-index:4;
-  transform: translate(-50%,-50%) translateX(calc(var(--left) + var(--drag,0px))) translateY(var(--down)) rotate(var(--tilt)) scale(var(--scale));
-}
-.stamp-sheet[data-view=fan] :is([data-rank="-1"],[data-rank="1"]) {
-  --down:4%;--scale:.87; z-index:2; cursor:pointer;
-}
-.stamp-sheet[data-view=fan] [data-rank="-1"] {--left:-93%; --tilt:-11deg}
-.stamp-sheet[data-view=fan] [data-rank="1"] {--left:93%; --tilt:10deg}
-.stamp-sheet[data-view=fan] :is([data-rank="2"],[data-rank="-2"],.wedding-date) {
-  z-index:0; --scale:.7; opacity:0; --down:5%; pointer-events:none;
-}
-.stamp-sheet[data-view=fan] [data-rank="-2"] {--left:-161%;--tilt:-17deg}
-.stamp-sheet[data-view=fan] [data-rank="2"] {--left:161%;--tilt:17deg}
-.stamp-sheet[data-view=fan] .wedding-date {--scale:.2;--down:20%;--tilt:-15deg}
-.stamp-sheet[data-view=fan] .stamp-paper {
-  -webkit-mask-image:url('art/large-stamp.svg');
-  mask-image:url('art/large-stamp.svg');
-  background:white;
-}
-.stamp-sheet[data-view=fan] .stamp-window {inset:3.7% 4.8%}
-.stamp-sheet[data-view=fan] .stamp-photo {--zoom:1; --focus:50%}
-.stamp-sheet[data-view=fan] .garden .stamp-photo {--focus:30%}
-.stamp-sheet[data-view=fan] .dance .stamp-photo {--focus:63%}
-.stamp-sheet[data-view=fan] .doorway .stamp-photo {--focus:70%}
-.stamp-sheet[data-view=grid] .postage {
-  width:min(25.8vw,121px,calc((var(--deck-height) - 40px) * .36));
-}
-.stamp-sheet[data-view=grid] :is(.slot-1,.slot-2,.slot-3) {--down:-56%}
-.stamp-sheet[data-view=grid] :is(.slot-4,.slot-6,.wedding-date) {--down:56%}
-.stamp-sheet[data-view=grid] :is(.slot-1,.slot-4) {--left:-117%}
-.stamp-sheet[data-view=grid] :is(.slot-3,.slot-6) {--left:117%}
-.stamp-sheet.is-live .wedding-date {transition:opacity .16s ease}
-.stamp-sheet[data-view=grid] .wedding-date {animation:date-press .43s .33s both}
-.stamp-sheet.is-dragging .postage {transition:none}
-@keyframes date-press {
-  0% {opacity:0; transform:translate(-50%,-50%) translateY(56%) rotate(-13deg) scale(1.25)}
-  64% {opacity:1;transform:translate(-50%,-50%) translateY(56%) rotate(-2.6deg) scale(.94)}
-  100% {opacity:1;transform:translate(-50%,-50%) translateY(56%) rotate(-2.6deg) scale(1)}
-}
-.album-rail {
-  width:min(87%,400px);
-  display:flex;
-  min-height:44px;
-  justify-content:space-between;
-  align-items:center;
-  margin:auto;
-  color:var(--wine);
-}
-.album-rail button {
-  display:flex; align-items:center;gap:7px;justify-content:center;min-width:44px;
-  background:transparent; border:0; padding:0; min-height:44px; font:12px var(--sans);
-}
-#all-stamps {padding-inline:6px}
-#all-stamps svg {width:15px; height:15px}
-#all-stamps[aria-pressed=true] svg {fill:var(--wine)}
-.album-paging {display:flex; align-items:center;margin-right:-8px}
-.album-paging svg {height:14px;width:14px;stroke-width:1.65}
-#stamp-position {font:12px/1.3 'Georgia',serif; min-width:52px;letter-spacing:.13em}
-.stamp-album:has([data-view=grid]) .album-paging {visibility:hidden}
-@media(prefers-reduced-motion:no-preference) {
-  .stamp-sheet.is-arriving .postage[data-rank="0"] {animation:press-main .78s cubic-bezier(.18,.7,.22,1) both}
-  .stamp-sheet.is-arriving .postage:is([data-rank="1"],[data-rank="-1"]) {animation:fan-out .97s .09s cubic-bezier(.2,.72,.21,1) both}
-}
-@keyframes press-main {
-  0% {transform:translate(-50%,-42%) rotate(-8deg) scale(1.035)}
-  70% {transform:translate(-50%,-50%) rotate(-1deg) scale(.982)}
-}
-@keyframes fan-out {
-  0% {transform:translate(-50%,-50%) rotate(0deg) scale(.88)}
-}
-@media(max-height:740px) {
-  .stamp-album {--print-width:min(62vw,31vh);--print-width:min(62vw,31svh)}
-}
-@media(max-height:610px) {
-  .stamp-album {--print-width:min(57vw,30vh);--print-width:min(57vw,30svh);--deck-height:calc(var(--print-width) * 1.3 + 24px)}
-  .album-rail button {min-height:40px}
-}
-@media(orientation:landscape) and (max-height:500px) {.stamp-album {--print-width:200px}}
-
-.stamp-sheet[data-view] + .album-rail[hidden] {display:flex!important;visibility:hidden}

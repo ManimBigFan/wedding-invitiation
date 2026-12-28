@@ -40,34 +40,6 @@
   }));
   window.addEventListener('popstate', () => applyDesign(new URLSearchParams(location.search).get('design')));
 
-  const contents = document.querySelector('.invitation-nav');
-  if (contents) {
-    const stops = [...contents.querySelectorAll('a[href^="#"]')].map(link => ({
-      link,
-      section: document.getElementById(link.hash.slice(1))
-    })).filter(stop => stop.section);
-    let activeLink;
-    let navFrame = 0;
-    function markReadingPosition() {
-      navFrame = 0;
-      const readingLine = contents.getBoundingClientRect().bottom + 24;
-      const current = stops.reduce((last, stop) =>
-        stop.section.getBoundingClientRect().top <= readingLine ? stop : last, stops[0]);
-      if (!current || current.link === activeLink) return;
-      activeLink?.removeAttribute('aria-current');
-      current.link.setAttribute('aria-current', 'location');
-      activeLink = current.link;
-    }
-    function queueNavUpdate() {
-      if (!navFrame) navFrame = requestAnimationFrame(markReadingPosition);
-    }
-    window.addEventListener('scroll', queueNavUpdate, { passive: true });
-    window.addEventListener('resize', queueNavUpdate);
-    window.addEventListener('pageshow', queueNavUpdate);
-    document.addEventListener('wedding:designchange', queueNavUpdate);
-    queueNavUpdate();
-  }
-
   async function copyText(text, successMessage) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -90,6 +62,43 @@
     }
   }
 
+  // Only add account information approved for invitation guests.
+  const accounts = {
+    groom: [
+      {role:'신랑', name:'이기훈', bank:'', number:''},
+      {role:'신랑 아버지', name:'', bank:'', number:''},
+      {role:'신랑 어머니', name:'', bank:'', number:''}
+    ],
+    bride: [
+      {role:'신부', name:'한승미', bank:'', number:''},
+      {role:'신부 아버지', name:'', bank:'', number:''},
+      {role:'신부 어머니', name:'', bank:'', number:''}
+    ]
+  };
+  for (const [side, family] of Object.entries(accounts)) {
+    const list = document.getElementById(side + '-accounts');
+    for (const {role, name, bank, number} of family) {
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = [role, name].filter(Boolean).join(' ');
+      const info = document.createElement('span');
+      const digits = number.replace(/[-\s]/g, '');
+      row.append(label, info);
+      if (name && bank && /^\d+$/.test(digits)) {
+        info.textContent = bank + ' ' + number;
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.textContent = '복사';
+        copy.setAttribute('aria-label', label.textContent + ' 계좌번호 복사');
+        copy.addEventListener('click', () => copyText(digits, label.textContent + ' 계좌번호를 복사했습니다.'));
+        row.append(copy);
+      } else {
+        info.textContent = '계좌 등록 예정';
+      }
+      list.append(row);
+    }
+  }
+
   document.getElementById('copy-address').addEventListener('click', () => {
     copyText(document.getElementById('venue-address').textContent.trim(), '예식장 주소를 복사했습니다.');
   });
@@ -97,6 +106,10 @@
   document.getElementById('share-invitation').addEventListener('click', async () => {
     const url = new URL(location.href);
     url.hash = '';
+    url.searchParams.delete('motion');
+    url.searchParams.delete('view');
+    url.searchParams.delete('album');
+    url.searchParams.delete('photo');
     const data = { title: '이기훈 · 한승미의 결혼식에 초대합니다', text: '2027년 3월 28일 일요일 오전 11시 30분 · 더채플앳청담', url: url.href };
     if (navigator.share) {
       try {
@@ -159,48 +172,68 @@
   });
 
   const dialog = document.getElementById('photo-dialog');
-  const album = [...document.querySelectorAll('.stamp-sheet button[data-open-photo]')];
+  const album = [...document.querySelectorAll('.stamp-sheet .postage[data-full]')];
   const stage = dialog.querySelector('.album-stage');
   const counter = document.getElementById('photo-number');
   const closePhoto = document.getElementById('close-photo');
-  const photoColor = document.getElementById('photo-color');
   const ordinal = n => String(n).padStart(2, '0');
   let photoOpener;
   let previousOverflow;
   let currentPhoto = 0;
-  let pendingPrint;
+  const track = stage.querySelector('.album-track');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const carousel = document.querySelector('.stamp-carousel');
+  // iOS may treat programmatically restored focus as keyboard focus.
+  document.addEventListener('pointerdown', () => carousel.classList.remove('keyboard-nav'), true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Tab') carousel.classList.add('keyboard-nav');
+  }, true);
+  let animation;
   let swipe;
 
-  function chooseColor(color) {
-    dialog.dataset.monochrome = String(!color);
-    photoColor.setAttribute('aria-pressed', String(color));
-    photoColor.textContent = color ? '흑백으로 보기' : '원본 색감 보기';
+
+  const wrap = index => (index + album.length) % album.length;
+  const translate = fraction => 'translate3d(' + (fraction * 100) + '%,0,0)';
+
+  function makeSlide(index) {
+    const photo = album[wrap(index)];
+    const slide = document.createElement('div');
+    slide.className = 'album-slide';
+    slide.classList.toggle('night-crop', photo.classList.contains('lights'));
+    const image = new Image();
+    image.alt = photo.querySelector('img').alt;
+    image.draggable = false;
+    image.src = photo.dataset.full;
+    slide.append(image);
+    return slide;
   }
 
-  function showPrint(index) {
-    currentPhoto = (index + album.length) % album.length;
-    const button = album[currentPhoto];
-    const small = button.querySelector('img');
-    const full = new Image();
-    pendingPrint = full;
-    full.alt = small.alt;
-    full.draggable = false;
+  function updatePosition() {
     counter.textContent = ordinal(currentPhoto + 1) + ' / ' + ordinal(album.length);
+    [...track.children].forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== 1)));
+  }
 
-    // Reuse the cached thumbnail immediately and swap in the decoded original.
-    // A previous request may still finish after the guest has swiped away.
-    const preview = small.cloneNode(false);
-    preview.removeAttribute('class');
-    preview.removeAttribute('srcset');
-    preview.loading = 'eager';
-    stage.replaceChildren(preview);
-    full.onload = async () => {
-      if (pendingPrint !== full) return;
-      try { await full.decode?.(); } catch { /* Some webviews reject decode after load. */ }
-      if (pendingPrint !== full || !dialog.open || !full.naturalWidth) return;
-      stage.replaceChildren(full);
-    };
-    full.src = button.dataset.full;
+  // Rotate only the off-screen slide. The two visible images stay in the DOM
+  // and move together, including across the boundary between 17 and 1.
+  function settle(step, offset = 0) {
+    swipe = null;
+    animation?.cancel();
+    currentPhoto = wrap(currentPhoto + step);
+    if (step > 0) {
+      track.firstElementChild.remove();
+      track.append(makeSlide(currentPhoto + 1));
+    } else if (step < 0) {
+      track.lastElementChild.remove();
+      track.prepend(makeSlide(currentPhoto - 1));
+    }
+    if (step) updatePosition();
+    const remaining = offset + step;
+    track.style.transform = translate(0);
+    if (!reducedMotion.matches && Math.abs(remaining) > .001) {
+      animation = track.animate([{transform: translate(remaining)}, {transform: translate(0)}], {
+        duration: 140 + 170 * Math.abs(remaining), easing: 'cubic-bezier(.2,.72,.25,1)'
+      });
+    }
   }
 
   document.querySelectorAll('[data-open-photo]').forEach(opener => {
@@ -213,48 +246,96 @@
       }
       photoOpener = opener;
       previousOverflow = document.body.style.overflow;
-      chooseColor(true);
-      showPrint(index);
+      currentPhoto = index;
+      track.replaceChildren(makeSlide(index - 1), makeSlide(index), makeSlide(index + 1));
+      updatePosition();
       dialog.showModal();
       document.body.style.overflow = 'hidden';
       closePhoto.focus({ preventScroll: true });
     });
   });
 
-  photoColor.addEventListener('click', () => chooseColor(dialog.dataset.monochrome === 'true'));
-  document.getElementById('prev-photo').addEventListener('click', () => showPrint(currentPhoto - 1));
-  document.getElementById('next-photo').addEventListener('click', () => showPrint(currentPhoto + 1));
+  document.getElementById('prev-photo').addEventListener('click', () => settle(-1));
+  document.getElementById('next-photo').addEventListener('click', () => settle(1));
   dialog.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    showPrint(currentPhoto + (event.key === 'ArrowRight' ? 1 : -1));
+    settle(event.key === 'ArrowRight' ? 1 : -1);
   });
 
-  // A pinch or a zoomed viewport belongs to the browser, never to the album.
+  // Keep zoom controls local to the full-screen viewer, including iOS gestures.
+  const blockZoom = e => {
+    if (e.touches && e.touches.length < 2) return;
+    cancelDrag();
+    if (e.cancelable) e.preventDefault();
+  };
+  for (const type of ['gesturestart','gesturechange','touchstart','touchmove','dblclick']) {
+    dialog.addEventListener(type, blockZoom, {passive:false});
+  }
+  dialog.addEventListener('wheel', e => { if (e.ctrlKey) blockZoom(e); }, {passive:false});
   const zoomed = () => window.visualViewport?.scale > 1.01;
+  function cancelDrag() {
+    if (swipe) settle(0, swipe.offset);
+  }
+
   stage.addEventListener('pointerdown', event => {
-    swipe = event.isPrimary && event.button === 0 && !zoomed()
-      ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+    if (!event.isPrimary || event.button !== 0 || zoomed()) return;
+    const {width, left} = track.parentElement.getBoundingClientRect();
+    // A second swipe can pick up the track before the first one has settled.
+    const start = (track.getBoundingClientRect().left - left) / width + 1;
+    animation?.cancel();
+    track.style.transform = translate(start);
+    swipe = { id:event.pointerId, x:event.clientX, y:event.clientY,
+      time:event.timeStamp, width, start, offset:start };
+    stage.setPointerCapture(event.pointerId);
   });
-  dialog.addEventListener('pointercancel', () => { swipe = null; });
-  dialog.addEventListener('pointerup', event => {
-    const start = swipe;
-    swipe = null;
-    if (!start || start.id !== event.pointerId || zoomed()) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      showPrint(currentPhoto + (dx < 0 ? 1 : -1));
+  stage.addEventListener('pointermove', event => {
+    if (swipe?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    if (!swipe.horizontal) {
+      if (Math.abs(dx) < 3 || Math.abs(dx) <= Math.abs(event.clientY - swipe.y)) return;
+      swipe.horizontal = true;
     }
+    swipe.offset = Math.max(-1, Math.min(1, swipe.start + dx / swipe.width));
+    track.style.transform = translate(swipe.offset);
   });
+  stage.addEventListener('pointerup', event => {
+    if (swipe?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const distance = Math.abs(dx);
+    const flick = distance > 12 && distance / Math.max(1,event.timeStamp - swipe.time) > .35;
+    const horizontal = swipe.horizontal || distance > Math.abs(event.clientY - swipe.y);
+    const change = !zoomed() && horizontal && (distance >= Math.min(64,swipe.width * .15) || flick);
+    settle(change ? -Math.sign(dx) : 0, swipe.offset);
+  });
+  for (const type of ['pointercancel','lostpointercapture']) {
+    stage.addEventListener(type, e => { if (swipe?.id === e.pointerId) cancelDrag(); });
+  }
 
   closePhoto.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     swipe = null;
-    pendingPrint = null;
+    animation?.cancel();
+    track.style.transform = '';
+    track.replaceChildren();
     document.body.style.overflow = previousOverflow;
+    if (photoOpener?.closest('.stamp-carousel[data-mode=single]')) {
+      const cell = album[currentPhoto].closest('.stamp-cell');
+      cell.dispatchEvent(new CustomEvent('album:return',{bubbles:true,detail:currentPhoto}));
+      photoOpener = cell;
+    }
     photoOpener?.focus({ preventScroll: true });
   });
+
+  // Direct links use the same carousel position and viewer as a manual tap.
+  const query = new URLSearchParams(location.search);
+  const requested = Number(query.get('photo'));
+  if (query.get('view') === 'our-moment' && Number.isInteger(requested) &&
+      requested >= 1 && requested <= album.length && typeof dialog.showModal === 'function') {
+    const cell = album[requested - 1].closest('.stamp-cell');
+    cell.dispatchEvent(new CustomEvent('album:return', {bubbles:true, detail:requested - 1}));
+    cell.click();
+  }
 })();

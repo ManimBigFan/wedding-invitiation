@@ -1,53 +1,175 @@
-/* A mobile cover, set around the height of the photograph. */
+/* A single length of perforated ivory paper on a burgundy cover. */
 [data-design=letter] .post-cover {
-  background: #fff;
-  color: var(--ink);
-  min-height: 0;
-  width: 100%;
-  padding: 0;
-}
-.post-edition {
-  width: 100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  --ivory:#fff8ea;
+  width:100%;
+  padding: max(12px,env(safe-area-inset-top)) 0 max(0px,env(safe-area-inset-bottom));
+  min-height:min(100vh,1040px);
+  min-height:min(100svh,1040px);
   justify-content:space-evenly;
-  min-height: min(875px, calc(100vh - var(--bar)));
-  min-height: min(900px, calc(100svh - var(--bar)));
-  padding: 17px 0 max(6px,env(safe-area-inset-bottom));
+  gap:14px;
+  color:var(--ivory);
+  background:radial-gradient(ellipse at 33% 29%,#742034 0%,#66192d 53%,#521122 112%);
+  isolation:isolate;
+  z-index:2;
 }
-.cover-title {width:100%; color:var(--wine); padding: 7px 0 10px}
-.cover-title p {
-  font: 500 10px/1.55 var(--sans);
-  text-transform: uppercase;
-  letter-spacing:.33em;
-  padding-left:.33em;
+.hero.post-cover::before {opacity:.34;mix-blend-mode:soft-light}
+.cover-heading {position:relative;width:77%}
+.cover-kicker {
+  font:400 clamp(10px,2.65vw,12px)/1.5 "Baskerville","Times New Roman",serif;
+  text-transform:uppercase;
+  letter-spacing:.32em;
+  padding-left:.32em;
 }
-.cover-title h1 {
-  font:400 min(11.65vw,56px)/1.1 var(--english);
-  letter-spacing:-.052em;
+.cover-heading h1 {margin:clamp(13px,2.15svh,24px) 0 0}
+.cover-heading img {
+  width:100%;
+  filter:brightness(0) invert(96%) sepia(11%) saturate(418%) hue-rotate(334deg) brightness(104%);
+}
+/* The recessed tray is one fixed surface. Only the connected paper travels. */
+.dispenser {
+  position:relative;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  margin:2px auto;
+  width:min(62%,max(140px,27vh),278px);
+  width:min(62%,max(140px,27svh),278px);
+  aspect-ratio:1 / 2;
+  background:url("art/dispenser.svg") center / 100% 100% no-repeat;
+  border-radius:1.8% / .9%;
+  box-shadow:0 1px 2px #21000b99, 1px 4px 8px #22010b52, 2px 13px 24px -9px #28030a66;
+  isolation:isolate;
+}
+.print-slot {
+  position:absolute;
+  inset:6.25% 0 0;
+  overflow:hidden;
+}
+.photo-roll {
+  width:70%;
+  margin-inline:auto;
+  filter:drop-shadow(1px 2px 1px #21120945) drop-shadow(2px 6px 5px #2c0e0252);
+}
+.photo-roll .film-stamp {aspect-ratio:168 / 138}
+/* A fixed shadow just inside the opening falls across the moving paper. */
+.print-slot::after {
+  content:"";
+  position:absolute;
+  inset:0 14.9% auto;
+  height:8.5%;
+  background:linear-gradient(#0e0906fb,#1f140ed4 7%,#24130875 25%,#351d102b 52%,transparent);
+  pointer-events:none;
+}
+.feed-hint {
+  position:absolute;
+  top:56%;
+  width:100%;
+  display:grid;
+  justify-items:center;
+  gap:10px;
+  color:#4e3830;
+  text-shadow:0 1px 0 #fff6e794;
+  font:normal clamp(9px,1.2svh,12px)/1.3 "Baskerville","Times New Roman",serif;
+  letter-spacing:.30em;
+  text-indent:.30em;
+  text-transform:uppercase;
+}
+.feed-hint svg {
+  width:7%;
+  height:auto;
+  stroke-width:1.3;
+  filter:drop-shadow(0 1px 0 #fff6e77a);
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:560px) {
+  @supports (overflow:clip) and (position:sticky) {
+    [data-design=letter].press-enabled .invitation-page {overflow:clip}
+    /* Keep the extra space below 100svh burgundy as mobile toolbars recede. */
+    [data-design=letter].press-enabled .print-stage {background:#5c1527}
+    [data-design=letter].press-enabled .print-stage::after {
+      content:"";
+      display:block;
+      height:min(58vh,580px);
+      height:min(58svh,580px);
+    }
+    [data-design=letter].press-enabled .post-cover {
+      position:sticky;
+      top:0;
+    }
+    .press-enabled .photo-roll {
+      transform:translate3d(0,calc(-72% * (1 - var(--feed,0))),0);
+      will-change:transform;
+    }
+    .press-enabled .feed-hint {opacity:clamp(0,1.1 - var(--feed,0) * 4,1)}
+  }
+}
+.film-stamp {
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:20 / 15;
+  background:linear-gradient(97deg,#f9f1e1,#fffaee 49%,#f8f1e2);
+  -webkit-mask:var(--punch) center / 100% 100% no-repeat;
+  mask:var(--punch) center / 100% 100% no-repeat;
+  --punch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150' preserveAspectRatio='none'%3E%3Cpath d='M0 0h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4h2.4a2.6 2.6 0 0 0 5.2 0h2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4v2.4a2.6 2.6 0 0 0 0 5.2v2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4h-2.4a2.6 2.6 0 0 0 -5.2 0h-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4v-2.4a2.6 2.6 0 0 0 0 -5.2v-2.4z'/%3E%3C/svg%3E");
+}
+.film-stamp > span {
+  position:absolute;
+  display:block;
+  inset:7.15% 5.35%;
+  overflow:hidden;
+  background:#ece4d5;
+}
+.film-stamp img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% var(--focus);
+  transform-origin:50% var(--focus);
+  transform:scale(var(--zoom,1));
+  filter:grayscale(1) sepia(.12) contrast(.98);
+}
+.film-stamp[data-photo="doorway"] {--focus:43%;--zoom:1.18}
+.film-stamp[data-photo="dance"] {--focus:57%;--zoom:1.12}
+.film-stamp[data-photo="garden"] {--focus:19%;--zoom:1.09}
+.film-stamp::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(104deg,#ffeac608,transparent 65%,#56311c08);
+}
+.cover-details {
+  position:relative;
+  display:grid;
+  justify-items:center;
+  width:max-content;
+  max-width:64%;
+  font:400 clamp(13px,3.7vw,16px)/1.9 var(--serif);
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.cover-details time,.cover-details .cover-date {display:block}
+.cover-details .cover-date {
+  font:400 clamp(21px,5.6vw,26px)/1.32 "Baskerville","Times New Roman",serif;
+  letter-spacing:.085em;
+  padding-left:.085em;
+  margin-bottom:clamp(10px,1.55svh,16px);
   white-space:nowrap;
-  margin: 10px 0 0;
 }
-.cover-title h1 i {font-size:.72em; vertical-align:.075em; margin:0 .025em; color:#ae6160}
-.cover-title h1 em {letter-spacing:-.055em}
-.cover-details {display:grid;gap:4px;justify-items:center;text-align:center;margin-top:10px}
-.couple-kr {font: 500 clamp(17px,4.75vw,22px)/1.55 var(--serif); letter-spacing:.13em; margin:0 0 8px .13em}
-.couple-kr span {padding:0 5px;color:var(--wine)}
-.cover-details a {font:400 clamp(13px,3.55vw,15px)/1.65 var(--serif);letter-spacing:-.015em}
-.cover-next {display:grid;place-items:center;min-height:44px;width:60px;color:var(--wine)}
-.cover-next svg {width:16px; height:24px}
-@media(max-height:740px) {
-  .post-edition {padding-block:7px}
-  .cover-title h1 {font-size:min(11vw,44px);margin-top:6px}
-  .couple-kr {margin-bottom:4px}
-  .cover-details {margin-top:3px;gap:2px}
+.cover-next {
+  position:relative;
+  display:grid;
+  width:46px;height:44px;
+  place-items:center;
+  margin:-8px 0 0;
 }
-@media(max-height:610px) {
-  .post-edition {padding-block:4px}
-  .cover-title {padding:5px 0 3px}
-  .cover-title h1 {font-size:min(11vw,38px)}
-  .cover-details a {font-size:13px}
-  .cover-next {min-height:32px}
-  .cover-next svg {height:18px}
+.cover-next svg {width:18px;height:auto;stroke-width:1.25}
+:root .post-cover a:focus-visible {outline-color:var(--ivory)}
+@media (max-height:630px) {
+  .cover-heading {width:min(73%,264px)}
+  .cover-heading h1 {margin-top:9px}
+  .cover-details {font-size:13px;line-height:1.72}
+  .cover-details .cover-date {font-size:22px;margin-bottom:7px}
+  [data-design=letter] .post-cover {gap:11px;padding:12px 0 0}
+}
+@media print {
+  .cover-next {display:none}
+  .post-cover,.film-stamp {print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
