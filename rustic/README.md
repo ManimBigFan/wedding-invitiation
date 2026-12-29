@@ -42,6 +42,6 @@
 
 앱의 [플랫폼 키]에서 JavaScript 키의 SDK 도메인과 [제품 링크 관리]의 웹 도메인에 `https://gihun-seungmi-270328.kr`을 각각 등록합니다. `rustic/kakao-config.js`의 빈 따옴표 안에는 웹용 JavaScript 키만 입력하세요. 이 저장소는 공개 상태입니다.
 
-- `rustic/kakao-share.js`에서 카카오톡 피드 카드와 `/rustic/share/` 미리보기에 공통으로 쓰는 제목, 설명, 사진, 버튼을 관리합니다. 세로 사진은 `rustic/photos/garden-portrait.jpg`이며 600×800입니다.
+- `rustic/kakao-share.js`에서 카카오톡 피드 카드와 `/rustic/share/` 미리보기에 공통으로 쓰는 제목, 설명, 사진, 버튼을 관리합니다. 세로 사진은 `rustic/photos/garden-portrait-wide.jpg`이며 600×800입니다. `garden.webp`의 두 사람과 부케가 모두 보이도록 구도를 넓히고 오른쪽 가장자리의 정원 배경만 확장했습니다.
 - SDK가 초기화되면 청첩장 하단과 미리보기 화면에 카카오톡 공유 버튼이 나타납니다. 카카오톡에서 실제 카드와 두 링크를 확인하려면 나와의 채팅으로 전송합니다.
 - 일반 링크 복사와 기기 공유는 기존대로 동작하며 가로 미리보기를 사용합니다.
