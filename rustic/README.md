@@ -6,7 +6,7 @@
 
 기본 표지에서 양옆 우표가 펼쳐집니다. 사진을 좌우로 밀거나 옆 사진 또는 화살표를 누르면 한 장씩 넘어갑니다. 모아보기를 누르면 사진 다섯 장이 두 줄로 정렬되고 날짜 우표가 마지막에 찍힙니다. 각 사진을 누르면 전체 구도를 볼 수 있고, 확대 화면에서도 손가락과 방향키로 넘기거나 흑백으로 바꿀 수 있습니다. 동작 줄이기 설정을 지원합니다.
 
-공개용 사진은 `photos/`에 둡니다. 파일 이름은 표지 순서대로 `garden`, `doorway`, `bloom`, `dance`, `terrace`입니다. 원본의 촬영 정보를 제거하고 1200×1800 크기의 WebP와 480×720 크기의 `-sm.webp` 파일로 저장합니다. 사진이 바뀌면 `index.html`에서 사진 설명과 버튼 이름도 확인하세요. 공유 미리보기에는 `photos/garden.webp`에서 두 사람과 부케 전체가 보이는 구도를 사용합니다. 가로 화면의 양옆은 생성한 정원 배경으로 채웠습니다. 루트와 `rustic/`의 HTML 모두 1200×630 크기의 `rustic/photos/garden-bouquet.jpg`를 참조합니다. 사진을 교체할 때는 두 HTML의 `og:image`와 `twitter:image`, 각 사진 설명을 함께 변경합니다.
+공개용 사진은 `photos/`에 둡니다. 파일 이름은 표지 순서대로 `garden`, `doorway`, `bloom`, `dance`, `terrace`입니다. 원본의 촬영 정보를 제거하고 1200×1800 크기의 WebP와 480×720 크기의 `-sm.webp` 파일로 저장합니다. 사진이 바뀌면 `index.html`에서 사진 설명과 버튼 이름도 확인하세요. 공유 미리보기에는 `photos/garden.webp`에서 두 사람과 부케의 꽃 부분을 크게 담은 구도를 사용합니다. 가로 화면의 양옆은 생성한 정원 배경으로 채웠습니다. 루트와 `rustic/`의 HTML 모두 1200×630 크기의 `rustic/photos/garden-bouquet-close.jpg`를 참조합니다. 사진을 교체할 때는 두 HTML의 `og:image`와 `twitter:image`, 각 사진 설명을 함께 변경합니다.
 
 기존 시안 링크는 [기본](https://gihun-seungmi-270328.kr/rustic/?design=letter), [사진](https://gihun-seungmi-270328.kr/rustic/?design=photo), [여백](https://gihun-seungmi-270328.kr/rustic/?design=emboss)으로 유지됩니다.
 
@@ -37,3 +37,11 @@
 정적 파일은 별도 빌드 없이 저장소 `main`에 올리면 GitHub Pages가 배포합니다. 이름·문구·장소는 HTML, 예식 날짜는 `script.js`, HTML 달력과 `art/calendar.svg`를 함께 변경합니다. 서버 배포는 `upload-service/README.md`를 참고하세요.
 
 확인되지 않은 전화번호·계좌·주차 안내·경품 약속은 넣지 않았습니다. RSVP 수집 기능도 없습니다.
+
+## 카카오톡 공유
+
+앱의 [플랫폼 키]에서 JavaScript 키의 SDK 도메인과 [제품 링크 관리]의 웹 도메인에 `https://gihun-seungmi-270328.kr`을 각각 등록합니다. `rustic/kakao-config.js`의 빈 따옴표 안에는 웹용 JavaScript 키만 입력하세요. 이 저장소는 공개 상태입니다.
+
+- `rustic/kakao-share.js`에서 카카오톡 피드 카드와 `/rustic/share/` 미리보기에 공통으로 쓰는 제목, 설명, 사진, 버튼을 관리합니다. 세로 사진은 `rustic/photos/garden-portrait.jpg`이며 600×800입니다.
+- SDK가 초기화되면 청첩장 하단과 미리보기 화면에 카카오톡 공유 버튼이 나타납니다. 카카오톡에서 실제 카드와 두 링크를 확인하려면 나와의 채팅으로 전송합니다.
+- 일반 링크 복사와 기기 공유는 기존대로 동작하며 가로 미리보기를 사용합니다.
