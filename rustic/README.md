@@ -6,7 +6,7 @@
 
 기본 표지에서 양옆 우표가 펼쳐집니다. 사진을 좌우로 밀거나 옆 사진 또는 화살표를 누르면 한 장씩 넘어갑니다. 모아보기를 누르면 사진 다섯 장이 두 줄로 정렬되고 날짜 우표가 마지막에 찍힙니다. 각 사진을 누르면 전체 구도를 볼 수 있고, 확대 화면에서도 손가락과 방향키로 넘기거나 흑백으로 바꿀 수 있습니다. 동작 줄이기 설정을 지원합니다.
 
-공개용 사진은 `photos/`에 둡니다. 파일 이름은 표지 순서대로 `garden`, `doorway`, `bloom`, `dance`, `terrace`입니다. 원본의 촬영 정보를 제거하고 1200×1800 크기의 WebP와 480×720 크기의 `-sm.webp` 파일로 저장합니다. 사진이 바뀌면 `index.html`에서 사진 설명과 버튼 이름도 확인하세요. 공유 미리보기에는 정원에서 두 사람이 팔짱을 낀 사진을 사용합니다. 루트와 `rustic/`의 HTML 모두 1200×630 크기의 `rustic/photos/garden-couple-3369.jpg`를 참조합니다. 사진을 교체할 때는 두 HTML의 `og:image`와 `twitter:image`, 각 사진 설명을 함께 변경합니다.
+공개용 사진은 `photos/`에 둡니다. 파일 이름은 표지 순서대로 `garden`, `doorway`, `bloom`, `dance`, `terrace`입니다. 원본의 촬영 정보를 제거하고 1200×1800 크기의 WebP와 480×720 크기의 `-sm.webp` 파일로 저장합니다. 사진이 바뀌면 `index.html`에서 사진 설명과 버튼 이름도 확인하세요. 공유 미리보기에는 `photos/garden.webp`에서 두 사람과 부케 전체가 보이는 구도를 사용합니다. 가로 화면의 양옆은 생성한 정원 배경으로 채웠습니다. 루트와 `rustic/`의 HTML 모두 1200×630 크기의 `rustic/photos/garden-bouquet.jpg`를 참조합니다. 사진을 교체할 때는 두 HTML의 `og:image`와 `twitter:image`, 각 사진 설명을 함께 변경합니다.
 
 기존 시안 링크는 [기본](https://gihun-seungmi-270328.kr/rustic/?design=letter), [사진](https://gihun-seungmi-270328.kr/rustic/?design=photo), [여백](https://gihun-seungmi-270328.kr/rustic/?design=emboss)으로 유지됩니다.
 
