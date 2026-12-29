@@ -65,14 +65,14 @@
   // Only add account information approved for invitation guests.
   const accounts = {
     groom: [
-      {role:'신랑', name:'이기훈', bank:'', number:''},
-      {role:'신랑 아버지', name:'', bank:'', number:''},
-      {role:'신랑 어머니', name:'', bank:'', number:''}
+      {role:'신랑', name:'이기훈', bank:'토스', number:'1000-5247-2130'},
+      {role:'신랑 아버지', name:'이석재', bank:'농협', number:'481102-56-046811'},
+      {role:'신랑 어머니', name:'김미정', bank:'농협', number:'481102-52-118186'}
     ],
     bride: [
-      {role:'신부', name:'한승미', bank:'', number:''},
-      {role:'신부 아버지', name:'', bank:'', number:''},
-      {role:'신부 어머니', name:'', bank:'', number:''}
+      {role:'신부', name:'한승미', bank:'국민', number:'96766747842'},
+      {role:'신부 아버지', name:'한상호', bank:'신한', number:'1104-10-53559-8'},
+      {role:'신부 어머니', name:'이홍심', bank:'농협', number:'130067-56-009517'}
     ]
   };
   for (const [side, family] of Object.entries(accounts)) {
