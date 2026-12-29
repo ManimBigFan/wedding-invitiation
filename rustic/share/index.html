@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f7f3ec">
-  <title>카카오톡 공유 미리보기 · 기훈과 승미</title>
+  <meta name="description" content="이기훈과 한승미의 결혼식에 초대합니다. 2027년 3월 28일 일요일 오전 11시 30분, 더채플앳청담.">
+  <meta property="og:title" content="이기훈 ❤️ 한승미 결혼합니다.">
+  <meta property="og:description" content="2027년 3월 28일 일요일 오전 11시 30분 · 더채플앳청담 6층 채플홀">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gihun-seungmi-270328.kr/rustic/photos/garden-bouquet-close.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="정원에서 부케를 든 승미와 팔짱을 끼고 선 기훈">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gihun-seungmi-270328.kr/rustic/photos/garden-bouquet-close.jpg">
+  <meta name="twitter:image:alt" content="정원에서 부케를 든 승미와 팔짱을 끼고 선 기훈">
+  <title>이기훈 · 한승미의 결혼식에 초대합니다</title>
   <style>
     *{box-sizing:border-box}[hidden]{display:none!important}
     body{background:#f7f3ec;color:#262321;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0}
     main{width:min(344px,calc(100% - 44px));margin:auto;padding:clamp(18px,4vh,42px) 0}
-    header{text-align:center;font-size:14px;font-weight:600;color:#722c39;letter-spacing:-.03em;margin-bottom:16px}
+    header{text-align:center;letter-spacing:-.025em;margin-bottom:18px}
     article{background:white;border-radius:18px;overflow:hidden;box-shadow:0 5px 24px #47322416}
     img{display:block;aspect-ratio:3/4;width:100%;height:auto;background:#dde4d5}
     .copy{padding:16px}
@@ -21,27 +33,33 @@
     a,button{cursor:pointer;font:inherit;font-size:15px;font-weight:500;text-align:center;text-decoration:none;color:#231f1f;border:0;padding:12px 0;background:#f2f2f2;border-radius:7px}
     nav a{flex:1}
     a:hover{background:#eaeaea}
-    #share-kakao{margin-top:16px;width:100%;background:#fee500}
-    small{display:block;margin:14px 0 0;text-align:center;color:#71675f;font-size:12px;word-break:keep-all}
+    #share-kakao{width:100%;background:#fee500;font-weight:600;min-height:48px}
+    #share-kakao:focus-visible{outline:3px solid #722c39;outline-offset:3px}
+    #kakao-status{font-size:13px;color:#6c3341;margin:10px 0 0}
+    small{display:block;margin:10px 0 0;text-align:center;color:#71675f;font-size:13px;line-height:1.55;word-break:keep-all}
+    @media(max-height:780px){main{padding-top:14px}header{margin-bottom:12px}.copy{padding:12px}p{margin:4px 0 10px}}
     @media(max-width:359px){main{width:calc(100% - 32px)}p{font-size:14px}.copy{padding:13px}}
   </style>
 </head>
 <body>
   <main>
-    <header>카카오톡 공유 미리보기</header>
+    <header>
+      <button id="share-kakao" type="button" hidden>카카오톡으로 세로 카드 보내기</button>
+      <small id="kakao-status" role="status">카카오톡 공유를 준비하고 있어요.</small>
+      <small id="share-hint" hidden>위 버튼을 누르면 아래 카드가 공유돼요.<br>주소만 붙여넣으면 일반 링크로 전송돼요.</small>
+      <noscript><style>#kakao-status{display:none}</style><small>세로 카드를 보내려면 브라우저에서 자바스크립트를 켜 주세요.</small></noscript>
+    </header>
     <article id="share-preview">
-      <img width="600" height="800" alt="정원에서 부케를 든 승미와 팔짱을 끼고 선 기훈">
+      <img src="../photos/garden-portrait.jpg" width="600" height="800" alt="정원에서 부케를 든 승미와 팔짱을 끼고 선 기훈">
       <div class="copy">
-        <h1></h1>
-        <p></p>
-        <nav aria-label="예식 안내"><a></a><a></a></nav>
+        <h1>이기훈 ❤️ 한승미 결혼합니다.</h1>
+        <p>2027년 3월 28일 일요일 오전 11시 30분
+더채플앳청담 6층 채플홀</p>
+        <nav aria-label="예식 안내"><a href="../">청첩장 보기</a><a href="../?view=location#location">위치 보기</a></nav>
       </div>
     </article>
-    <button id="share-kakao" type="button" hidden>카카오톡으로 공유하기</button>
-    <small id="kakao-status" role="status" hidden></small>
-    <small>실제 카카오톡에서는 기기에 따라 표시가 달라질 수 있어요.</small>
   </main>
-  <script src="../kakao-config.js?v=1"></script>
-  <script src="../kakao-share.js?v=1"></script>
+  <script src="../kakao-config.js?v=2"></script>
+  <script src="../kakao-share.js?v=2"></script>
 </body>
 </html>

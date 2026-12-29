@@ -33,23 +33,35 @@
   }
 
   const button = document.getElementById('share-kakao');
+  if (!button) return;
+  const status = document.getElementById('kakao-status');
+  const hint = document.getElementById('share-hint');
+  function unavailable() {
+    if (hint) hint.hidden = true;
+    status.textContent = preview
+      ? '카카오톡 공유를 열 수 없어요. 페이지를 새로고침하거나 Chrome 또는 Safari에서 다시 열어 주세요.'
+      : '카카오톡 공유를 열 수 없어요. 아래에서 일반 링크로 공유할 수 있어요.';
+    status.hidden = false;
+  }
+
   const key = (window.WEDDING_KAKAO_JS_KEY || '').trim();
-  if (!button || !/^[a-f0-9]{32}$/i.test(key) || location.origin !== new URL(root).origin) return;
+  if (!/^[a-f0-9]{32}$/i.test(key) || location.origin !== new URL(root).origin) {
+    if (preview) unavailable();
+    return;
+  }
 
   // Load the SDK only after configuration. Keep the browser share button independent.
   const sdk = document.createElement('script');
   sdk.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';
   sdk.integrity = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj';
   sdk.crossOrigin = 'anonymous';
-  const status = document.getElementById('kakao-status');
-  function unavailable() {
-    status.textContent = preview
-      ? '카카오톡 공유를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'
-      : '카카오톡을 열 수 없어요. 아래의 청첩장 공유하기를 이용해 주세요.';
-    status.hidden = false;
-  }
-  sdk.onerror = () => { if (preview) unavailable(); };
+  const timeout = preview ? setTimeout(unavailable, 10000) : null;
+  sdk.onerror = () => {
+    clearTimeout(timeout);
+    if (preview) unavailable();
+  };
   sdk.onload = () => {
+    clearTimeout(timeout);
     const kakao = window.Kakao;
     try {
       if (!kakao.isInitialized()) kakao.init(key);
@@ -60,12 +72,15 @@
     }
     button.addEventListener('click', () => {
       status.hidden = true;
+      if (hint) hint.hidden = false;
       try {
         kakao.Share.sendDefault(message);
       } catch {
         unavailable();
       }
     });
+    status.hidden = true;
+    if (hint) hint.hidden = false;
     button.hidden = false;
   };
   document.head.appendChild(sdk);
