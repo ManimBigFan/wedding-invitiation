@@ -13,8 +13,8 @@
     button.classList.toggle('is-playing', active);
     button.classList.toggle('is-loading', active && loading);
     caption.textContent = label;
-    button.setAttribute('aria-label', label + ' · 다섯 번째 봄');
-    button.title = '다섯 번째 봄 · ' + label;
+    button.setAttribute('aria-label', label + ' · ' + track.title);
+    button.title = track.title + ' · ' + label;
   }
 
   // Only the initial start can be retried on a gesture. Once playback has
