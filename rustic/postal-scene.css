@@ -329,7 +329,6 @@
 
 /* A map saved directly from the venue page in NAVER Map. Marker positions
    refer to the source image, not to the size of the visible window. */
-.invitation-page .location-section {padding-inline:6%}
 .venue-preview {margin:0 0 15px}
 .venue-map-frame {
   position:relative;

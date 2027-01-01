@@ -1,5 +1,6 @@
 :root {
   --wine:#832d3c;
+  --action-inset:6%;
   --button-radius:3px;
   --button-line:#c7a7aa;
   --button-tint:#fcf6f4;
@@ -173,7 +174,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   margin:clamp(38px,10.8vw,55px) auto 0;
 }
 .calendar-actions {
-  margin:clamp(26px,7vw,37px) 8% 0;
+  margin:clamp(26px,7vw,37px) var(--action-inset) 0;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
@@ -186,7 +187,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .invitation-page .countdown {color:#665952;margin:0;font:inherit;letter-spacing:inherit}
 .invitation-page .countdown strong {color:var(--wine);font:500 1.26em/1 var(--english);margin:0 1px}
 #save-calendar svg {width:16px;height:16px;stroke-width:1.45}
-.invitation-page .location-section {background:var(--paper);padding:72px 8% 36px}
+.invitation-page .location-section {background:var(--paper);padding:72px var(--action-inset) 36px}
 .place {margin:28px auto 21px}
 .place h3 {font:600 18px/1.6 var(--serif);letter-spacing:-.04em;margin:0}
 .place h3 small {font-size:15px;font-weight:400;padding-left:3px}
@@ -280,7 +281,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 
 /* Guest photographs */
 .invitation-page .guest-photo-section {
-  padding: 56px 8% 70px;
+  padding: 56px var(--action-inset) 70px;
   background: var(--paper);
   text-align: center;
 }
@@ -306,7 +307,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .invitation-page .closing__script {margin:48px auto 16px;width:38%;transform:rotate(-5deg);mix-blend-mode:multiply}
 .closing__script img {display:block;width:100%;height:auto}
 .invitation-page .closing__message {font-size:15px;line-height:2;letter-spacing:-.025em;margin:20px auto 30px;color:var(--ink)}
-.closing .button {width:84%;margin:auto}
+.closing .button {width:calc(100% - 2 * var(--action-inset));margin:auto}
 .closing .back-top {margin:16px auto 0;width:fit-content;min-height:44px;display:flex;align-items:center;gap:7px;color:var(--muted);font:12px var(--sans)}
 @media(max-width:350px){
   .place>div {font-size:12px;gap:3px}
@@ -338,7 +339,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .invitation-page .gifts {
   background:#f7ece7 url("art/cotton.svg") center/360px 540px;
   background-blend-mode:soft-light;
-  padding:54px 8% 60px;
+  padding:54px var(--action-inset) 60px;
   color:var(--ink);
 }
 .gifts > p {margin-bottom:26px}
