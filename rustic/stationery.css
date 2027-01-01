@@ -1,5 +1,6 @@
 :root {
   --wine:#832d3c;
+  --button-radius:3px;
   --type:Georgia,"Times New Roman",serif;
   --english:"Cormorant Garamond","Times New Roman",Georgia,serif;
   --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Batang,serif;
@@ -17,7 +18,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .invitation-page .section {padding:72px 8%;text-align:center}
 .invitation-page .section h2 {font:500 clamp(20px,5.7vw,25px)/1.6 var(--serif);letter-spacing:-.055em;margin:0}
 .invitation-page .button {
-  min-height:50px; justify-content:center; border-radius:3px; box-sizing:border-box; font: 500 14px/1.5 var(--sans); letter-spacing:-.015em;
+  min-height:50px; justify-content:center; border-radius:var(--button-radius); box-sizing:border-box; font: 500 14px/1.5 var(--sans); letter-spacing:-.015em;
   color:white; background:var(--wine); border-color:var(--wine);
 }
 .invitation-page .button--outline {background:transparent;color:var(--wine);border-color:#c7a7aa}
@@ -188,12 +189,11 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .snap-invitation p + p {margin-top: 16px}
 .snap-invitation strong {font-weight: 600; color: var(--wine)}
 .invitation-page .guest-photo-button {
-  width: min(12.125rem, 100%);
+  width: min(13.375rem, 100%);
   min-height: 44px;
   margin: 26px auto 0;
   padding: 9px 24px;
   border: 0;
-  border-radius: 999px;
   color: #fff9ef;
   background: var(--wine);
   font: 500 .84375rem/1.55 var(--serif);
@@ -266,4 +266,29 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   padding:15px 0;border-top:1px solid var(--line);font:500 15px/1.55 var(--sans);
 }
 .gifts li span+span {grid-column:1;font-size:14px;font-weight:400;color:var(--muted);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
-.gifts li button {grid-area:1/2/3/3;align-self:center;border:1px solid #832d3c50;background:transparent;border-radius:3px;color:var(--wine);font:500 14px var(--sans);min-width:56px;min-height:44px}
+/* A compact copy button with a full-height touch target. */
+.gifts li button {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  position: relative;
+  isolation: isolate;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: #fff9ef;
+  font: 500 .75rem/1.5 var(--serif);
+  letter-spacing: .025em;
+}
+.gifts li button::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--wine);
+}
+.gifts li button:hover::before,
+.gifts li button:active::before {background: #712334}
