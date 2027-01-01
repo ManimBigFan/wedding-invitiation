@@ -38,27 +38,25 @@
   const hint = document.getElementById('share-hint');
   function unavailable() {
     if (hint) hint.hidden = true;
-    status.textContent = preview
-      ? '카카오톡 공유를 열 수 없어요. 페이지를 새로고침하거나 Chrome 또는 Safari에서 다시 열어 주세요.'
-      : '카카오톡 공유를 열 수 없어요. 아래에서 일반 링크로 공유할 수 있어요.';
+    status.textContent = '카카오톡 공유를 열 수 없어요. 새로고침한 뒤 다시 시도해 주세요.';
     status.hidden = false;
   }
 
   const key = (window.WEDDING_KAKAO_JS_KEY || '').trim();
   if (!/^[a-f0-9]{32}$/i.test(key) || location.origin !== new URL(root).origin) {
-    if (preview) unavailable();
+    unavailable();
     return;
   }
 
-  // Load the SDK only after configuration. Keep the browser share button independent.
+  // Only show the share button when the Kakao SDK is ready.
   const sdk = document.createElement('script');
   sdk.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';
   sdk.integrity = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj';
   sdk.crossOrigin = 'anonymous';
-  const timeout = preview ? setTimeout(unavailable, 10000) : null;
+  const timeout = setTimeout(unavailable, 10000);
   sdk.onerror = () => {
     clearTimeout(timeout);
-    if (preview) unavailable();
+    unavailable();
   };
   sdk.onload = () => {
     clearTimeout(timeout);
@@ -67,7 +65,7 @@
       if (!kakao.isInitialized()) kakao.init(key);
       if (!kakao.isInitialized() || typeof kakao.Share?.sendDefault !== 'function') throw new Error();
     } catch {
-      if (preview) unavailable();
+      unavailable();
       return;
     }
     button.addEventListener('click', () => {

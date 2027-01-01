@@ -103,25 +103,6 @@
     copyText(document.getElementById('venue-address').textContent.trim(), '예식장 주소를 복사했습니다.');
   });
 
-  document.getElementById('share-invitation').addEventListener('click', async () => {
-    const url = new URL(location.href);
-    url.hash = '';
-    url.searchParams.delete('motion');
-    url.searchParams.delete('view');
-    url.searchParams.delete('album');
-    url.searchParams.delete('photo');
-    const data = { title: '이기훈 · 한승미의 결혼식에 초대합니다', text: '2027년 3월 28일 일요일 오전 11시 30분 · 더채플앳청담', url: url.href };
-    if (navigator.share) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
-    }
-    await copyText(url.href, '청첩장 링크를 복사했습니다.');
-  });
-
   const weddingDate = new Date('2027-03-28T11:30:00+09:00');
   const countdown = document.getElementById('countdown');
   function updateCountdown() {

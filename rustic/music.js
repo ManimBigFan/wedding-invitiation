@@ -2,7 +2,6 @@
   'use strict';
   const track = document.getElementById('music-track');
   const button = document.getElementById('music-toggle');
-  const caption = button.querySelector('.music-caption');
   const toast = document.getElementById('toast');
   let timer;
   let firstStart = true;
@@ -12,9 +11,7 @@
     const label = active ? '음악 끄기' : '음악 켜기';
     button.classList.toggle('is-playing', active);
     button.classList.toggle('is-loading', active && loading);
-    caption.textContent = label;
     button.setAttribute('aria-label', label + ' · ' + track.title);
-    button.title = track.title + ' · ' + label;
   }
 
   // Only the initial start can be retried on a gesture. Once playback has

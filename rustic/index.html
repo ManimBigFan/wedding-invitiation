@@ -46,10 +46,10 @@
   <link rel="stylesheet" href="postal-scene.css?v=38">
   <link rel="stylesheet" href="portrait.css?v=15">
   <link rel="stylesheet" href="story.css?v=49">
-  <link rel="stylesheet" href="music.css?v=1">
+  <link rel="stylesheet" href="music.css?v=2">
   <style>
     #share-kakao[hidden], #kakao-status[hidden] {display:none!important}
-    #share-kakao {margin:0 auto 10px;background:#fee500;border-color:#fee500;color:#191600}
+    #share-kakao {margin:0 auto;background:#fee500;border-color:#fee500;color:#191600}
     #share-kakao:hover {background:#f5dc00;border-color:#f5dc00}
     #kakao-status {width:84%;margin:8px auto 14px;font:13px/1.6 var(--sans);color:var(--wine)}
   </style>
@@ -87,13 +87,11 @@
   <audio id="music-track" src="audio/march-28-1130.mp3" title="3월 28일, 열한 시 반" preload="auto" loop></audio>
   <button type="button" id="music-toggle" aria-label="음악 켜기 · 3월 28일, 열한 시 반" aria-controls="music-track" hidden>
     <span class="music-ink" aria-hidden="true">
-      <svg class="music-notes" viewBox="0 0 24 24">
-        <path d="M8.8 17.5V6L20 3.5V15M8.8 9.4 20 6.9" />
-        <ellipse cx="5.9" cy="18" rx="3.1" ry="2.25" transform="rotate(-20 5.9 18)"/>
-        <ellipse cx="17.1" cy="15.5" rx="3.1" ry="2.25" transform="rotate(-20 17.1 15.5)"/>
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path class="music-speaker" d="M3 8.5h3.6l5-4.1v15.2l-5-4.1H3z"/>
+        <path class="music-waves" d="M15.4 8.3a5.3 5.3 0 0 1 0 7.4M18.4 5.4a9.4 9.4 0 0 1 0 13.2"/>
+        <path class="music-muted" d="m15.7 9.4 5.2 5.2m0-5.2-5.2 5.2"/>
       </svg>
-      <svg class="music-pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14"/></svg>
-      <span class="music-caption">음악 켜기</span>
     </span>
   </button>
 
@@ -649,9 +647,8 @@
       </button>
       <p class="closing__script" lang="en"><img src="art/with-love.svg" width="430" height="100" alt="With love,"></p>
       <p class="closing__message">함께해 주시는 마음,<br>오래도록 간직하겠습니다.</p>
-      <button class="button" type="button" id="share-kakao" hidden>카카오톡으로 세로 카드 보내기</button>
+      <button class="button" type="button" id="share-kakao" hidden>카카오톡으로 공유하기</button>
       <p id="kakao-status" role="status" hidden></p>
-      <button class="button button--outline" type="button" id="share-invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/></svg>일반 링크 공유하기</button>
       <a class="back-top" href="#top">처음으로 <span aria-hidden="true">↑</span></a>
     </footer>
   </main>
@@ -702,11 +699,11 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="interactions.js?v=43"></script>
   <script src="postcards.js?v=25"></script>
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=26"></script>
   <script src="config.js?v=11"></script>
   <script src="guest-upload.js?v=12"></script>
-  <script src="music.js?v=3"></script>
+  <script src="music.js?v=4"></script>
   <script src="kakao-config.js?v=e03df19f"></script>
-  <script src="kakao-share.js?v=4"></script>
+  <script src="kakao-share.js?v=5"></script>
 </body>
 </html>
