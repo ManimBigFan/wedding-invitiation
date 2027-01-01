@@ -167,6 +167,64 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .journey-text {color:var(--muted);font-size:13.5px;line-height:1.85;letter-spacing:-.02em;padding:0 3px 21px 0}
 .journey-text p+p {margin-top:11px}
 .journey-text b {color:var(--wine);font-weight:500}
+
+/* Charter service from Dangjin */
+.charter-route {
+  list-style: none;
+  padding: 2px 0 22px;
+  margin: 0;
+  text-align: left;
+  font: 400 13px/1.6 var(--sans);
+  letter-spacing: -.025em;
+  color: var(--muted);
+}
+.charter-route li {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  position: relative;
+}
+.charter-route li:not(:last-child) {padding-bottom: 20px}
+.charter-route .stop-time {
+  display: block;
+  font: 500 15px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--wine);
+}
+.charter-route .stop-place {position: relative; padding-left: 19px}
+.charter-route .stop-place::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--wine);
+  background: var(--paper);
+}
+.charter-route li:last-child .stop-place::before {background: var(--wine)}
+.charter-route li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 4.25rem;
+  top: 11px;
+  bottom: -11px;
+  border-left: 1px solid #832d3c55;
+}
+.charter-route strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.charter-route small {display: block; margin-top: 2px; font-size: 12.5px; word-break: keep-all}
+.charter-route a {display: inline-block; text-decoration: underline; text-decoration-color: #832d3c55; text-underline-offset: 3px}
+.charter-route a::after {content: ""; position: absolute; inset: 0}
+.charter-route a:hover strong {color: var(--wine)}
+
 /* Guest photographs */
 .invitation-page .guest-photo-section {
   padding: 56px 8% 70px;
