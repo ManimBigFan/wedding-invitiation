@@ -103,7 +103,6 @@
     copyText(document.getElementById('venue-address').textContent.trim(), '예식장 주소를 복사했습니다.');
   });
 
-  const weddingDate = new Date('2027-03-28T11:30:00+09:00');
   const countdown = document.getElementById('countdown');
   function updateCountdown() {
     const now = new Date();
@@ -118,39 +117,6 @@
   }
   updateCountdown();
   setInterval(updateCountdown, 60000);
-
-  function icsDate(date) {
-    return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-  }
-  function foldCalendarLine(line) {
-    const encoder = new TextEncoder();
-    let result = '', width = 0;
-    for (const character of line) {
-      const length = encoder.encode(character).length;
-      if (width + length > 75) { result += '\r\n '; width = 1; }
-      result += character;
-      width += length;
-    }
-    return result;
-  }
-  document.getElementById('save-calendar').addEventListener('click', () => {
-    const calendar = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Gihun and Seungmi//Wedding Invitation//KO', 'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT', 'UID:gihun-seungmi-20270328@wedding-invitation', `DTSTAMP:${icsDate(new Date())}`,
-      `DTSTART:${icsDate(weddingDate)}`,
-      'SUMMARY:이기훈 · 한승미 결혼식', 'LOCATION:더채플앳청담 6층 채플홀 - 서울특별시 강남구 선릉로 757',
-      'DESCRIPTION:2027년 3월 28일 일요일 오전 11시 30분\\n더채플앳청담 6층 채플홀', 'END:VEVENT', 'END:VCALENDAR', ''
-    ].map(foldCalendarLine).join('\r\n');
-    const url = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = 'gihun-seungmi-wedding.ics';
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    showToast('일정 파일을 열어 캘린더에 추가해 주세요.');
-  });
 
   const dialog = document.getElementById('photo-dialog');
   const album = [...document.querySelectorAll('.stamp-sheet .postage[data-full]')];

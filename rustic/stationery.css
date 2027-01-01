@@ -23,7 +23,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 
 /* Shared type and shape for actions, including the upload dialog. */
 .invitation-page .button, .guest-upload-form .button,
-#save-calendar, .gifts li button {
+.gifts li button {
   display:flex;
   align-items:center;
   justify-content:center;
@@ -53,7 +53,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .button svg {width:18px;height:18px}
 
 /* A light outline with a full 44px touch target for inline actions. */
-#save-calendar, .gifts li button {
+.gifts li button {
   position:relative;
   isolation:isolate;
   min-width:56px;
@@ -64,7 +64,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   color:var(--wine);
   white-space:nowrap;
 }
-:is(#save-calendar, .gifts li button)::before {
+.gifts li button::before {
   content:"";
   position:absolute;
   inset:6px 0;
@@ -72,7 +72,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   border:1px solid var(--button-line);
   border-radius:inherit;
 }
-:is(#save-calendar, .gifts li button):is(:hover,:active)::before {
+.gifts li button:is(:hover,:active)::before {
   background:var(--button-tint);
   border-color:var(--wine);
 }
@@ -173,20 +173,16 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   letter-spacing:-.027em;
   margin:clamp(38px,10.8vw,55px) auto 0;
 }
-.calendar-actions {
+.invitation-page .countdown {
   margin:clamp(26px,7vw,37px) var(--action-inset) 0;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  padding-top:12px;
+  padding-top:20px;
   border-top:1px solid #b4a49680;
+  text-align:center;
+  color:#665952;
   font:400 clamp(13px,3.35vw,15px)/1.6 var(--sans);
   letter-spacing:-.025em;
 }
-.invitation-page .countdown {color:#665952;margin:0;font:inherit;letter-spacing:inherit}
 .invitation-page .countdown strong {color:var(--wine);font:500 1.26em/1 var(--english);margin:0 1px}
-#save-calendar svg {width:16px;height:16px;stroke-width:1.45}
 .invitation-page .location-section {background:var(--paper);padding:72px var(--action-inset) 36px}
 .place {margin:28px auto 21px}
 .place h3 {font:600 18px/1.6 var(--serif);letter-spacing:-.04em;margin:0}
