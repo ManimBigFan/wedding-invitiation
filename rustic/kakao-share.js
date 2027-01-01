@@ -5,7 +5,7 @@
   const message = {
     objectType: 'feed',
     content: {
-      title: '이기훈 ❤️ 한승미 결혼합니다.',
+      title: '이기훈 ❤️ 한승미 결혼합니다',
       description: '2027년 3월 28일 일요일 오전 11시 30분\n더채플앳청담 6층 채플홀',
       imageUrl: root + 'photos/garden-portrait-center.jpg',
       imageWidth: 600,
