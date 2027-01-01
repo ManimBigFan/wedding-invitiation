@@ -23,7 +23,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 
 /* Shared type and shape for actions, including the upload dialog. */
 .invitation-page .button, .guest-upload-form .button,
-#save-calendar, #copy-address, .gifts li button {
+#save-calendar, .gifts li button {
   display:flex;
   align-items:center;
   justify-content:center;
@@ -53,7 +53,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .button svg {width:18px;height:18px}
 
 /* A light outline with a full 44px touch target for inline actions. */
-#save-calendar, #copy-address, .gifts li button {
+#save-calendar, .gifts li button {
   position:relative;
   isolation:isolate;
   min-width:56px;
@@ -64,7 +64,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   color:var(--wine);
   white-space:nowrap;
 }
-:is(#save-calendar, #copy-address, .gifts li button)::before {
+:is(#save-calendar, .gifts li button)::before {
   content:"";
   position:absolute;
   inset:6px 0;
@@ -72,7 +72,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   border:1px solid var(--button-line);
   border-radius:inherit;
 }
-:is(#save-calendar, #copy-address, .gifts li button):is(:hover,:active)::before {
+:is(#save-calendar, .gifts li button):is(:hover,:active)::before {
   background:var(--button-tint);
   border-color:var(--wine);
 }
@@ -192,6 +192,19 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .place h3 {font:600 18px/1.6 var(--serif);letter-spacing:-.04em;margin:0}
 .place h3 small {font-size:15px;font-weight:400;padding-left:3px}
 .place>div {display:flex;align-items:center;justify-content:center;gap:6px;font:13px/1.5 var(--sans);color:var(--muted);letter-spacing:-.015em}
+#copy-address {
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 44px;
+  height:44px;
+  margin-inline:-8px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--wine);
+}
+#copy-address svg {width:19px;height:19px;stroke-width:1.5}
+#copy-address:active svg {opacity:.65}
 .invitation-page .map-links .button {padding-inline:6px}
 .journey {margin:32px 0 0; text-align:left;border-top:1px solid var(--line);font-family:var(--sans)}
 .journey details {border-bottom:1px solid var(--line)}
