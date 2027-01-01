@@ -188,10 +188,33 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .snap-invitation p + p {margin-top: 16px}
 .snap-invitation strong {font-weight: 600; color: var(--wine)}
 .invitation-page .guest-photo-button {
-  margin: 30px auto 0;
-  min-height: 54px;
-  font-size: 1rem;
-  gap: 9px;
+  width: fit-content;
+  min-width: min(11.5rem, 100%);
+  max-width: 100%;
+  min-height: 44px;
+  margin: 26px auto 0;
+  padding: 9px 24px;
+  gap: 15px;
+  border: 1px solid #712334;
+  border-radius: 999px;
+  color: #fff9ef;
+  background: var(--wine);
+  box-shadow: inset 0 0 0 3px var(--wine), inset 0 0 0 4px #e7c49399, 0 3px 8px #5823301a;
+  font: 500 .84375rem/1.55 var(--serif);
+  letter-spacing: .025em;
+}
+.guest-photo-button::before,
+.guest-photo-button::after {
+  content: "";
+  flex: 0 0 8px;
+  height: 12px;
+  background: #f0d4a6;
+  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+}
+.invitation-page .guest-photo-button:hover,
+.invitation-page .guest-photo-button:active {
+  background: #712334;
+  box-shadow: inset 0 0 0 3px #712334, inset 0 0 0 4px #edcf9ec9, 0 2px 6px #5823301a;
 }
 @media (max-width: 359px) {
   .invitation-page .guest-photo-section {padding-inline: 5%}
