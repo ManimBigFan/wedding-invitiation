@@ -1,6 +1,8 @@
 :root {
   --wine:#832d3c;
   --button-radius:3px;
+  --button-line:#c7a7aa;
+  --button-tint:#fcf6f4;
   --type:Georgia,"Times New Roman",serif;
   --english:"Cormorant Garamond","Times New Roman",Georgia,serif;
   --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Batang,serif;
@@ -17,14 +19,62 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 :root :is(a,button,summary):focus-visible {outline:2px solid var(--wine);outline-offset:2px}
 .invitation-page .section {padding:72px 8%;text-align:center}
 .invitation-page .section h2 {font:500 clamp(20px,5.7vw,25px)/1.6 var(--serif);letter-spacing:-.055em;margin:0}
-.invitation-page .button {
-  min-height:50px; justify-content:center; border-radius:var(--button-radius); box-sizing:border-box; font: 500 14px/1.5 var(--sans); letter-spacing:-.015em;
-  color:white; background:var(--wine); border-color:var(--wine);
+
+/* Shared type and shape for actions, including the upload dialog. */
+.invitation-page .button, .guest-upload-form .button,
+#save-calendar, #copy-address, .gifts li button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font:500 .8125rem/1.5 var(--sans);
+  letter-spacing:-.015em;
+  text-align:center;
+  border-radius:var(--button-radius);
 }
-.invitation-page .button--outline {background:transparent;color:var(--wine);border-color:#c7a7aa}
-.invitation-page .button:hover {background:#732735;color:white}
-.invitation-page .button--outline:hover {background:#fcf6f4;color:var(--wine)}
-.invitation-page .button svg {width:18px;height:18px}
+.invitation-page .button, .guest-upload-form .button {
+  min-height:48px;
+  color:white;
+  background:var(--wine);
+  border-color:var(--wine);
+}
+.invitation-page .button--outline, .guest-upload-form .button--outline {
+  background:transparent;
+  color:var(--wine);
+  border-color:var(--button-line);
+}
+.button:not(.button--outline, :disabled):is(:hover, :active) {background:#732735}
+.button.button--outline:is(:hover, :active) {
+  background:var(--button-tint);
+  border-color:var(--wine);
+  color:var(--wine);
+}
+.button svg {width:18px;height:18px}
+
+/* A light outline with a full 44px touch target for inline actions. */
+#save-calendar, #copy-address, .gifts li button {
+  position:relative;
+  isolation:isolate;
+  min-width:56px;
+  min-height:44px;
+  padding:6px 10px;
+  border:0;
+  background:transparent;
+  color:var(--wine);
+  white-space:nowrap;
+}
+:is(#save-calendar, #copy-address, .gifts li button)::before {
+  content:"";
+  position:absolute;
+  inset:6px 0;
+  z-index:-1;
+  border:1px solid var(--button-line);
+  border-radius:inherit;
+}
+:is(#save-calendar, #copy-address, .gifts li button):is(:hover,:active)::before {
+  background:var(--button-tint);
+  border-color:var(--wine);
+}
 .invitation-page .date-section {
   --rule:rgba(64,50,42,.38);
   position:relative;
@@ -135,35 +185,38 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 }
 .invitation-page .countdown {color:#665952;margin:0;font:inherit;letter-spacing:inherit}
 .invitation-page .countdown strong {color:var(--wine);font:500 1.26em/1 var(--english);margin:0 1px}
-#save-calendar {
-  min-height:44px;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:0;
-  background:none;
-  border:0;
-  color:var(--wine);
-  font:inherit;
-  letter-spacing:inherit;
-}
-#save-calendar svg {width:18px;height:18px;stroke-width:1.45}
-#save-calendar:hover {text-decoration:underline;text-underline-offset:4px}
+#save-calendar svg {width:16px;height:16px;stroke-width:1.45}
 .invitation-page .location-section {background:var(--paper);padding:72px 8% 36px}
 .place {margin:28px auto 21px}
 .place h3 {font:600 18px/1.6 var(--serif);letter-spacing:-.04em;margin:0}
 .place h3 small {font-size:15px;font-weight:400;padding-left:3px}
 .place>div {display:flex;align-items:center;justify-content:center;gap:6px;font:13px/1.5 var(--sans);color:var(--muted);letter-spacing:-.015em}
-#copy-address {min-height:44px;display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--wine);background:none;border:0;padding:0 4px}
-#copy-address svg {width:15px;height:15px}
-.invitation-page .map-links .button {justify-content:center;font-size:13.5px;gap:6px;padding-inline:6px}
+.invitation-page .map-links .button {padding-inline:6px}
 .journey {margin:32px 0 0; text-align:left;border-top:1px solid var(--line);font-family:var(--sans)}
 .journey details {border-bottom:1px solid var(--line)}
-.journey summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;min-height:58px;font-size:14px;letter-spacing:-.03em;font-weight:500}
+.journey summary, .gifts summary {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:58px;
+  cursor:pointer;
+  list-style:none;
+  font:500 .875rem/1.5 var(--sans);
+  letter-spacing:-.025em;
+  color:var(--ink);
+}
 .journey summary small {font-size:12px;font-weight:400;color:var(--wine)}
-.journey summary::-webkit-details-marker {display:none}
-.journey summary::after {margin:0 5px 4px auto;content:"";width:7px;height:7px;border-bottom:1px solid var(--wine);border-right:1px solid var(--wine);transform:rotate(45deg)}
-.journey details[open] summary::after {transform:rotate(225deg);margin-bottom:-2px}
+:is(.journey,.gifts) summary::-webkit-details-marker {display:none}
+:is(.journey,.gifts) summary::after {
+  content:"";
+  width:8px;
+  height:8px;
+  margin:0 4px 4px auto;
+  border:solid var(--wine);
+  border-width:0 1px 1px 0;
+  transform:rotate(45deg);
+}
+:is(.journey,.gifts) details[open] summary::after {transform:rotate(225deg);margin-bottom:-2px}
 .journey-text {color:var(--muted);font-size:13.5px;line-height:1.85;letter-spacing:-.02em;padding:0 3px 21px 0}
 .journey-text p+p {margin-top:11px}
 .journey-text b {color:var(--wine);font-weight:500}
@@ -237,8 +290,8 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
   filter: drop-shadow(0 .75px .65px #33191721) drop-shadow(.5px 3.5px 3.5px #48271f15);
 }
 .snap-camera img {width:100%;height:auto}
-.snap-invitation {
-  font: 400 1rem/1.9 var(--serif);
+.snap-invitation, .gifts > p {
+  font: 400 .9375rem/1.9 var(--serif);
   color: var(--ink);
   margin-top: 20px;
   letter-spacing: -.04em;
@@ -246,22 +299,7 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 }
 .snap-invitation p + p {margin-top: 16px}
 .snap-invitation strong {font-weight: 600; color: var(--wine)}
-.invitation-page .guest-photo-button {
-  width: min(13.375rem, 100%);
-  min-height: 44px;
-  margin: 26px auto 0;
-  padding: 9px 24px;
-  border: 0;
-  color: #fff9ef;
-  background: var(--wine);
-  font: 500 .84375rem/1.55 var(--serif);
-  letter-spacing: .025em;
-}
-.invitation-page .guest-photo-button:hover,
-.invitation-page .guest-photo-button:active {background: #712334}
-@media (max-width: 359px) {
-  .invitation-page .guest-photo-section {padding-inline: 5%}
-}
+.invitation-page .guest-photo-button {width:100%; margin:26px 0 0}
 .invitation-page .closing {text-align:center;background:var(--paper);color:var(--ink);padding:0 0 max(25px,env(safe-area-inset-bottom))}
 .closing-image {display:block;border:none;padding:0;background:transparent;cursor:zoom-in;width:100%}
 .closing-image img {width:100%;height:auto;aspect-ratio:4/4.5;object-fit:cover;object-position:50% 58%}
@@ -300,53 +338,17 @@ body {word-break:keep-all; background:#f5f3f2; padding:0}
 .invitation-page .gifts {
   background:#f7ece7 url("art/cotton.svg") center/360px 540px;
   background-blend-mode:soft-light;
-  padding:54px 7% 60px;
+  padding:54px 8% 60px;
   color:var(--ink);
 }
-.gifts h2 {color:var(--wine)}
-.gifts > p {margin:14px auto 28px;font:400 15px/1.85 var(--serif);letter-spacing:-.035em}
-.gifts details {background:var(--paper);text-align:left;border:1px solid #832d3c26;border-radius:3px}
+.gifts > p {margin-bottom:26px}
+.gifts details {background:var(--paper);text-align:left;border:1px solid #832d3c26;border-radius:var(--button-radius)}
 .gifts details + details {margin-top:10px}
-.gifts summary {
-  display:flex;align-items:center;justify-content:space-between;
-  min-height:58px;padding:0 21px;list-style:none;cursor:pointer;
-  font:500 16px/1.5 var(--serif);color:var(--wine);letter-spacing:-.035em;
-}
-.gifts summary::-webkit-details-marker {display:none}
-.gifts summary::after {
-  content:"";width:9px;height:9px;border:solid currentColor;border-width:0 1.4px 1.4px 0;
-  transform:translateY(-2px) rotate(45deg);
-}
-.gifts details[open] summary::after {transform:translateY(3px) rotate(225deg)}
+.gifts summary {padding:0 18px}
 .gifts ul {padding:0 18px;margin:0;list-style:none}
 .gifts li {
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;
-  padding:15px 0;border-top:1px solid var(--line);font:500 15px/1.55 var(--sans);
+  padding:15px 0;border-top:1px solid var(--line);font:500 .875rem/1.5 var(--sans);letter-spacing:-.025em;
 }
-.gifts li span+span {grid-column:1;font-size:14px;font-weight:400;color:var(--muted);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
-/* A compact copy button with a full-height touch target. */
-.gifts li button {
-  grid-area: 1 / 2 / 3 / 3;
-  align-self: center;
-  position: relative;
-  isolation: isolate;
-  min-width: 56px;
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: var(--button-radius);
-  background: transparent;
-  color: #fff9ef;
-  font: 500 .75rem/1.5 var(--serif);
-  letter-spacing: .025em;
-}
-.gifts li button::before {
-  content: "";
-  position: absolute;
-  inset: 6px 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--wine);
-}
-.gifts li button:hover::before,
-.gifts li button:active::before {background: #712334}
+.gifts li span+span {grid-column:1;font-weight:400;font-variant-numeric:tabular-nums;color:var(--muted);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.gifts li button {grid-area:1 / 2 / 3 / 3;align-self:center}

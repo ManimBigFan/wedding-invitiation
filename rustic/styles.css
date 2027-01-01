@@ -34,7 +34,7 @@
 .guest-upload-field input::placeholder{color:var(--muted);font-size:.875rem}
 .guest-upload-field input:focus-visible{outline:2px solid #75604c;outline-offset:3px}
 .guest-upload-field input[aria-invalid=true]{border-color:#9a4f3d;background:#fff8f3}
-.guest-file-picker{min-height:52px;font-family:var(--serif);cursor:pointer}
+.guest-file-picker{cursor:pointer}
 .guest-file-input:focus-visible+.guest-file-picker{outline:2px solid #75604c;outline-offset:3px}
 .guest-file-input:disabled+.guest-file-picker{opacity:.5;cursor:default;pointer-events:none}
 .guest-field-help{font-size:.75rem;letter-spacing:-.02em;line-height:1.9;color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
@@ -58,11 +58,6 @@
 .guest-upload-progress::-webkit-progress-value{background:var(--ink)}
 .guest-upload-progress::-moz-progress-bar{background:var(--ink)}
 .guest-upload-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 26px 24px;border-top:1px solid var(--line)}
-.guest-upload-form .button{font:500 .9375rem/1.5 var(--sans);min-height:50px;border-radius:3px;color:white;background:var(--wine);border-color:var(--wine)}
-.guest-upload-form .button--outline{color:var(--wine);background:transparent;border-color:#c7a7aa}
-.guest-upload-form .button:enabled:hover{background:#732735;color:white}
-.guest-upload-form .button--outline:hover{background:#fcf6f4;color:var(--wine)}
-.guest-upload-form .guest-file-picker{display:flex;align-items:center;justify-content:center}
 .guest-upload-form button:disabled{opacity:.55;cursor:default;transform:none}
 .guest-upload-form[aria-busy=true]{cursor:progress}
 .guest-upload-form[aria-busy=true] .button{transition:none}
